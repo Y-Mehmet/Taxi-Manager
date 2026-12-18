@@ -1,0 +1,106 @@
+<!doctype html><html lang=tr><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1"><title>Cargo Factory · Bölüm analizi</title>
+<style>
+:root{color-scheme:dark;--bg:#101a2e;--panel:#192840;--line:#30445f;--sky:#80ceff;--mint:#65e4bf;--gold:#ffd181}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#eff6ff;font:15px/1.5 system-ui,sans-serif}main{max-width:1280px;margin:auto;padding:28px}header,nav,.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}h1,h2,p{margin:.25rem 0}h1{font-size:clamp(26px,4vw,38px);letter-spacing:-.035em}h2{font-size:19px}small,p,summary{color:#b7cae0}small{font-size:13px}strong{color:var(--mint)}.kicker{font-weight:750;letter-spacing:.15em;font-size:12px;color:var(--sky)}button,label.file,select,input{border:1px solid #486081;background:#233858;color:white;border-radius:9px;padding:10px 14px;font:inherit;cursor:pointer}label.file{background:var(--mint);color:#0e323a;border:0;font-weight:750}button:hover,select:hover,tbody tr:hover{background:#2b466a}section,.card,details{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:18px;margin:16px 0}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(156px,1fr));gap:10px;margin-top:20px}.card{margin:0}.card b{display:block;font-size:29px;letter-spacing:-.03em;font-variant-numeric:tabular-nums}.warn{color:var(--gold)}#map{display:grid;grid-template-columns:repeat(20,1fr);gap:5px;margin:14px 0}#map button{border:0;background:#253851;font-size:13px;font-weight:650;padding:10px 0}#map .selected{outline:2px solid white}#map button:hover{outline:2px solid var(--sky)}.scroll{max-height:480px;overflow:auto}table{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}td,th{padding:10px 12px;border-bottom:1px solid var(--line)}th{position:sticky;top:0;background:#20324d;color:#cfe4fd}td:first-child,th:first-child{text-align:left}tr.sel{background:#203d59}tbody tr,summary{cursor:pointer}#chart{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:14px 0}.bucket{height:10px;background:#0e1a2d;border-radius:5px;margin:5px 0;overflow:hidden}.bucket i{display:block;height:10px;background:#ffb06c}#message{margin-top:12px}.line{margin:15px 0}.legend{display:flex;gap:12px;font-size:13px;flex-wrap:wrap}.legend span:before{content:"● ";color:var(--c)}[hidden]{display:none!important}summary{font-weight:bold}#empty{padding:22px;border:1px dashed #6182ac;text-align:center;margin-top:16px;border-radius:12px}
+@media(max-width:800px){main{padding:14px}#map{grid-template-columns:repeat(10,1fr)}.card,section{padding:12px}#chart{grid-template-columns:1fr 1fr}nav{justify-content:flex-start}.card b{font-size:23px}}</style>
+<main><header><div><div class=kicker>CARGO FACTORY &nbsp; / &nbsp; PLAYTEST</div><h1>Bölüm analizi</h1></div>
+<nav><label class=file>Veri ekle<input id=files type=file hidden multiple accept=".jsonl,.json,.txt"></label><button id=export>CSV indir</button><button id=clear>Temizle</button></nav></header>
+<p id=message></p><div id=empty>Unity’den aldığın bir veya daha fazla JSONL dosyasını buraya sürükle. Dosyalar yalnızca bu sekmede işlenir.</div>
+<div id=report hidden>
+<div class="bar line"><nav><select aria-label="Sürüm" id=version></select><select aria-label="Hız" id=speed><option value="">Tüm hızlar</option><option value="1">1× başlangıç</option><option value="2">2× başlangıç</option></select></nav>
+<label><input type=checkbox id=replays> Kazanma sonrası tekrarları dahil et</label></div>
+<div class=cards id=kpis></div>
+<section><div class=bar><h2>Bölümlerde takılma</h2><div class=legend><span style="--c:#41b88a">3+ denemede takılan yok</span><span style="--c:#efb458">%25 altı</span><span style="--c:#fd776e">%25 ve üzeri</span><span style="--c:#6383a6">Veri yok</span></div></div>
+<div id=map></div><p>Bir bölüme dokunarak ayrıntılarını aç. Renkler, ilk galibiyetine ulaşamamış ve en az üç deneme yapmış kurulumların oranını gösterir.</p></section>
+<section><div class=bar><h2 id=level></h2><small id=sample></small></div><p id=detail></p><div id=chart></div><div class=scroll><table><thead><tr><th>Sonuç</th><th>Deneme</th><th>Aktif süre</th><th>Hediye ilerlemesi</th><th>Kaçan</th><th>Son dokunuş</th><th>En uzun bekleme</th><th>Hız</th></tr></thead><tbody id=attempts></tbody></table></div></section>
+<section><div class=bar><h2>Karşılaştırma</h2><select aria-label="Sırala" id=sort><option value="level">Bölüm sırası</option><option value="stuck">En çok takılan</option><option value="exits">En çok çıkış</option><option value="mean">En çok deneme</option><option value="lost">En fazla kayıp</option></select></div><div class=scroll><table><thead id=labels></thead><tbody id=rows></tbody></table></div></section></div>
+<details><summary>Nasıl okunur?</summary>
+<p>Bir kurulum bir veri kaynağıdır. Aynı kişinin iki cihazı ayrı sayılır. Aynı kayıt tekrar yüklenirse en güncel kopya kullanılır. İlk denemede geçiş paydası ilk denemesi gözlenen kurulumlardır. Ortalama ve ortanca geçiş denemeleri yalnız ilk kazanımlardan hesaplanır.</p>
+<p>Takılma için üç sonuçlanmış deneme ve henüz kazanılmamış olması aranır. Sürüm ve hız filtreleri ilgili kayıtlara uygulanır. Başka hızda kazanmış kurulum takılmış sayılmaz. 20 saniye boyunca banttan hiç hediye eksilmemesi ayrıca işaretlenir. Bu, düşünme veya bekleme süresi de olabilir.</p>
+<p>Çıkış, menüye dönüşü, bölümden sahne yoluyla ayrılmayı ve uygulamayı kapatmayı içerir. Yeniden başlatmalar ve kesintiler ayrı sayılır. Kesinti, yarım kalan kaydın bir sonraki açılışta bulunmasıdır. Arka plana geçip geri dönmek çıkış sayılmaz. Son görülen bölüm, yüklenen kayıtlardaki son etkinliktir. Oyunu kesin olarak bıraktığını göstermez.</p>
+<p>İlerleme banttan eksilen hediye payıdır. Kaçan hediyeler bu sayıya dahildir. Süre ve ilk dokunuş saniye cinsindendir. Oyunun durduğu zamanlar aktif süreden çıkarılır. Kayıtlar yerel olarak birleştirilir. Temizle düğmesi dosyaları değiştirmez.</p></details>
+</main><script id="dataset" type="application/json">[]</script><script>
+const $=id=>document.getElementById(id),records=new Map(),names={win:'Kazandı',loss:'Kaybetti',quit:'Kapattı',menu:'Menü',restart:'Baştan',interrupted:'Kesinti',scene_exit:'Sahne çıkışı',playing:'Oynuyor',loading:'Yükleniyor',background:'Arka planda'},places={grid:'Saha',tunnel:'Tünel',belt:'Bant',none:'—'}
+const exit=r=>['quit','menu','scene_exit'].includes(r.outcome),win=r=>r.outcome==='win',finished=r=>!['playing','background','loading'].includes(r.outcome)
+const count=(a,f)=>a.filter(f).length,unique=a=>new Set(a.map(r=>r.install)).size,avg=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:null,median=a=>a.length?(a.sort((x,y)=>x-y)[(a.length-1)>>1]+a[a.length>>1])/2:null,pretty=n=>n==null?'—':n.toLocaleString('tr-TR',{maximumFractionDigits:1}),pct=(n,d)=>d?'%'+pretty(100*n/d):'—'
+let selected=0,summary=[],invalid=0
+const numbers='level started updated active revision attempt winsBefore total remaining missed crashes taps column row startSpeed endSpeed firstTap longestGap stalls'.split(' ')
+function add(r){
+ if(!r||typeof r.id!=='string'||!r.id||typeof r.install!=='string'||typeof r.build!=='string'||typeof r.version!=='string'||!Object.hasOwn(names,r.outcome)||!Object.hasOwn(places,r.source)||!numbers.every(k=>Number.isFinite(r[k]))||r.level<1||r.level>106||!Number.isInteger(r.level)){invalid++;return}
+ const prev=records.get(r.id)
+ if(!prev||r.revision>prev.revision||r.revision===prev.revision&&r.updated>=prev.updated)records.set(r.id,r)
+}
+const version=r=>r.version+' / '+r.build
+function refresh(){
+ const v=$('version').value
+ $('version').replaceChildren(...[...new Set([...records.values()].map(version))].sort().reverse().map(v=>new Option(v,v)))
+ if([...records.values()].some(r=>version(r)===v))$('version').value=v
+ render()
+}
+async function read(files){
+ for(const file of files){
+  try{let s=(await file.text()).trim();if(s.startsWith('['))JSON.parse(s).forEach(add);else for(const l of s.split(/\r?\n/)){if(l.trim())try{add(JSON.parse(l))}catch{invalid++}}}catch{invalid++}
+ }
+ refresh()
+}
+function metrics(all,speed='',replay=false){
+ const last=new Map(),won=new Set()
+ for(const r of all){if(!last.has(r.install)||last.get(r.install).updated<=r.updated)last.set(r.install,r)
+ if(win(r)||r.winsBefore>0)won.add(r.install+'-'+r.level)}
+ const a=all.filter(r=>(!speed||r.startSpeed==+speed)&&(replay||!r.winsBefore))
+ const done=a.filter(r=>r.attempt>0&&finished(r))
+ let rows=[]
+ for(let level=1;level<=Math.max(100,...Array.from(new Set(all.map(r=>r.level))));level++){
+  const t=done.filter(r=>r.level===level);if(!t.length)continue
+  const first=t.filter(r=>r.attempt===1),wins=t.filter(r=>win(r)&&!r.winsBefore).map(r=>r.attempt),n=unique(t)
+  const stuck=unique(t.filter(r=>r.attempt>=3&&!won.has(r.install+'-'+level)))
+  rows.push({level,t,n,total:t.length,first:pct(count(first,win),first.length),w:count(t,win),lost:count(t,r=>r.outcome==='loss'),mean:avg(wins),med:median(wins),stuck,exits:count(t,exit),restart:count(t,r=>r.outcome==='restart'),interrupted:count(t,r=>r.outcome==='interrupted'),stall:count(t,r=>r.stalls>0),last:count(t,r=>last.get(r.install)===r),duration:avg(t.map(r=>r.active))})
+ }
+ return {done,rows}
+}
+const columns={level:'Bölüm',n:'Kurulum',total:'Deneme',first:'İlk sefer',w:'Zafer',lost:'Kayıp',mean:'Ort. deneme',med:'Ortanca',stuck:'Takılan',exits:'Çıkış',restart:'Baştan',interrupted:'Kesinti',stall:'20 sn+',last:'Son görülen',duration:'Ort. sn'}
+function render(){
+ const all=[...records.values()].filter(r=>version(r)===$('version').value)
+ const {done,rows}=metrics(all,$('speed').value,$('replays').checked)
+ summary=rows
+ $('empty').hidden=records.size>0;$('report').hidden=!records.size
+ $('message').textContent=(records.size?records.size+' benzersiz kayıt · '+count(all,r=>!finished(r))+' açık · '+count(all,r=>!r.attempt&&finished(r))+' başlamadan kapatıldı':'Dosyalar sunucuya yüklenmez.')+(invalid?' · '+invalid+' geçersiz satır atlandı':'')
+ const first=done.filter(r=>r.attempt===1)
+ $('kpis').innerHTML=[['Kurulum',unique(done)],['Deneme',done.length],['İlk seferde geçiş',pct(count(first,win),first.length)],['İlk zaferde deneme',pretty(avg(done.filter(r=>win(r)&&!r.winsBefore).map(r=>r.attempt)))],['Çıkış',count(done,exit)],['Kesinti',count(done,r=>r.outcome==='interrupted')]].map(([k,v])=>'<div class="card"><small>'+k+'</small><b>'+v+'</b></div>').join('')
+ if(!rows.some(r=>r.level===selected))selected=rows.slice().sort((a,b)=>b.stuck-a.stuck||b.exits-a.exits||b.lost-a.lost)[0]?.level||0
+ $('map').replaceChildren()
+ for(let j=1;j<=Math.max(100,...rows.map(r=>r.level));j++){
+  const r=rows.find(r=>r.level===j),b=document.createElement('button')
+  b.textContent=j;b.disabled=!r;b.className=selected===j?'selected':''
+  if(r){b.style.background=r.stuck?(r.stuck/r.n>=.25?'#a6394b':'#975c1f'):'#146555'
+  b.title=r.stuck+' / '+r.n+' takılan';b.onclick=()=>{selected=j;render()}}
+  $('map').append(b)
+ }
+ const sel=rows.find(r=>r.level===selected),t=sel?.t||[]
+ $('level').textContent=sel?'Bölüm '+selected:'Seçili filtrede veri yok'
+ $('sample').textContent=sel?sel.n+' kurulum · '+t.length+' deneme'+(sel.n<20?' · Küçük örneklem':''):''
+ $('detail').textContent=sel?'İlk galibiyet ortancası '+pretty(sel.med)+'  ·  20 saniye beklenen deneme '+sel.stall+'  ·  Başarısız deneme '+sel.lost+'  ·  İlk dokunuş '+pretty(avg(t.filter(r=>r.firstTap>=0).map(r=>r.firstTap)))+' sn':''
+ $('chart').innerHTML=[0,1,2,3].map(i=>{
+  let value=count(t,r=>exit(r)&&Math.min(3,Math.floor(4*(1-r.remaining/Math.max(1,r.total))))===i)
+  return '<div><small>%'+(i*25)+'–'+(i===3?100:i*25+24)+'</small><div class="bucket"><i style="width:'+100*value/Math.max(1,sel?.exits||0)+'%"></i></div>'+value+' çıkış</div>'
+ }).join('')
+ $('attempts').innerHTML=t.slice().sort((a,b)=>b.updated-a.updated).slice(0,200).map(r=>'<tr>'+[names[r.outcome],r.attempt,pretty(r.active)+' sn',pct(r.total-r.remaining,r.total),r.missed,places[r.source]+(r.row?' ('+r.column+', '+r.row+')':''),pretty(r.longestGap)+' sn',r.startSpeed+'× → '+r.endSpeed+'×'].map(v=>'<td>'+v+'</td>').join('')+'</tr>').join('')
+ const key=$('sort').value
+ rows.sort((a,b)=>key==='level'?a.level-b.level:(b[key]||0)-(a[key]||0)||a.level-b.level)
+ $('labels').innerHTML='<tr>'+Object.values(columns).map(v=>'<th>'+v+'</th>').join('')+'</tr>'
+ $('rows').innerHTML=rows.map(r=>'<tr class="'+(r.level===selected?'sel':'')+'" data-level="'+r.level+'">'+Object.keys(columns).map(k=>'<td>'+(k==='first'?r.first:pretty(r[k]))+'</td>').join('')+'</tr>').join('')
+}
+$('rows').onclick=e=>{const tr=e.target.closest('tr');if(tr){selected=+tr.dataset.level;render();$('level').scrollIntoView({block:'center'})}}
+$('export').onclick=()=>{
+ if(!summary.length)return
+ const csv=[Object.values(columns).join(';'),...summary.map(r=>Object.keys(columns).map(k=>k==='first'?r[k]:pretty(r[k])).join(';'))].join('\r\n')
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\uFEFF'+csv],{type:'text/csv;charset=utf-8'}));a.download='CargoFactory.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1500)
+}
+$('clear').onclick=()=>{records.clear();invalid=0;refresh()}
+$('files').onchange=e=>{read([...e.target.files]);e.target.value=''}
+for(const id of ['version','speed','sort','replays'])$(id).onchange=render
+document.ondragover=e=>e.preventDefault()
+document.ondrop=e=>{e.preventDefault();read(e.dataTransfer.files)}
+JSON.parse($('dataset').textContent).forEach(add)
+refresh()
+</script></html>

@@ -1,4 +1,4 @@
-﻿using UnityEngine;
+using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
 using System.Collections.Generic;
@@ -36,6 +36,35 @@ public class JokerCard : MonoBehaviour
     public void Initialize(JokerType type)
     {
         jokerType = type;
+        var symbol = type switch {
+            JokerType.DoubleBookkeeping => "Present",
+            JokerType.Bribery => "Santa",
+            JokerType.HighOperatingExpenses => "Tree",
+            JokerType.OffshoreAccounts => "House",
+            JokerType.CollisionInsurance => "Sled",
+            _ => "Gift1"
+        };
+        foreach (var image in GetComponentsInChildren<Image>(true))
+        {
+            if (image.name == "Image_Character")
+            {
+                image.sprite = YuleUI.SpriteFor(symbol);
+                image.preserveAspect = true;
+                image.rectTransform.sizeDelta = new Vector2(195,195);
+                image.rectTransform.anchorMin = image.rectTransform.anchorMax = Vector2.one * .5f;
+                image.rectTransform.pivot = Vector2.one * .5f;
+                image.rectTransform.anchoredPosition = Vector2.zero;
+            }
+            if (image.name == "Character_BackGround_Blue" || image.name == "Image_Character (1)")
+                image.enabled = false;
+        }
+        if (cardBackground)
+        {
+            cardBackground.sprite = YuleUI.SpriteFor("Night");
+            cardBackground.type = Image.Type.Sliced;
+        }
+        if (nameText) nameText.color = new Color32(51,36,102,255);
+        if (statusText) statusText.enableAutoSizing = true;
         cost = JokerSystem.Instance != null ? JokerSystem.Instance.GetJokerCost(type) : 0;
 
         // Set card info
@@ -88,13 +117,13 @@ public class JokerCard : MonoBehaviour
             else if (isOwned)
             {
                 // Owned but inactive (replaced by another joker in same category)
-                statusText.text = "Inactive (Replaced)";
+                statusText.text = "Renew";
                 statusText.color = Color.gray;
             }
             else
             {
                 // Not owned
-                statusText.text = "Not Owned";
+                statusText.text = "Buy";
                 statusText.color = Color.white;
             }
         }
@@ -171,12 +200,12 @@ public class JokerCard : MonoBehaviour
     {
         switch (type)
         {
-            case JokerType.DoubleBookkeeping: return "Double Bookkeeping";
-            case JokerType.Bribery: return "Bribery";
-            case JokerType.HighOperatingExpenses: return "High Operating Expenses";
-            case JokerType.OffshoreAccounts: return "Offshore Accounts";
-            case JokerType.CollisionInsurance: return "Collision Insurance";
-            case JokerType.OwnRepairStation: return "Own Repair Station";
+            case JokerType.DoubleBookkeeping: return "Elf Discount";
+            case JokerType.Bribery: return "Santa Special";
+            case JokerType.HighOperatingExpenses: return "Holiday Pass";
+            case JokerType.OffshoreAccounts: return "North Pole Club";
+            case JokerType.CollisionInsurance: return "Snow Shield";
+            case JokerType.OwnRepairStation: return "Sleigh Workshop";
             default: return "Unknown";
         }
     }

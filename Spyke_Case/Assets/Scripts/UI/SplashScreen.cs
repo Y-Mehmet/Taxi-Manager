@@ -38,7 +38,7 @@ public class SplashScreen : MonoBehaviour
         // Phase 2: Show Game Logo (3 seconds)
         if (gameLogoPanel != null)
         {
-            gameLogoPanel.SetActive(true);
+            YuleUI.Splash((RectTransform)gameLogoPanel.GetComponentInParent<Canvas>(true).rootCanvas.transform);
             yield return new WaitForSeconds(gameLogoDuration);
             // Do NOT hide the game logo panel; keep it visible while loading the next scene
         }

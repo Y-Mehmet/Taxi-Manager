@@ -1,4 +1,4 @@
-﻿using System.Collections.Generic;
+using System.Collections.Generic;
 using System.Collections;
 using UnityEngine;
 using System.Linq;
@@ -27,7 +27,9 @@ public class MetroManager : MonoBehaviour
     private List<MetroWagon> activeWagons = new List<MetroWagon>();
     
     private Dictionary<MetroWagon, float> originalWagonSpeeds = new Dictionary<MetroWagon, float>();
-    private float currentSpeedMultiplier = 4.0f;
+    private float currentSpeedMultiplier = 1f;
+    public float PlaySpeed => currentSpeedMultiplier;
+    private bool priming;
 
     public static MetroManager Instance { get; private set; }
 
@@ -103,7 +105,7 @@ public class MetroManager : MonoBehaviour
         {
             if (wagon != null && originalWagonSpeeds.ContainsKey(wagon))
             {
-                wagon.speed = originalWagonSpeeds[wagon] * currentSpeedMultiplier;
+                wagon.speed = originalWagonSpeeds[wagon] * (priming ? 4f : currentSpeedMultiplier);
             }
         }
         /* Debug.Log($"MetroManager: Wagon speeds set to {currentSpeedMultiplier}x."); */
@@ -146,6 +148,16 @@ public class MetroManager : MonoBehaviour
             return;
         }
 
+        if (gameObject.scene.name == "AllLevel")
+        {
+            var level = FindFirstObjectByType<LevelSpawner>()?.levelToSpawn;
+            // Give timed pickups and hidden queues a longer matching window.
+            bool simple = level != null && !(level.conveyorPassengers?.Count > 0)
+                && !(level.underpasses?.Count > 0) && level.initialPassengerGroups.Count <= 12;
+            currentSpeedMultiplier = simple ? 2f : 1f;
+            priming = true;
+        }
+
         // Reset adjustment state
         isAdjusting = false;
         pendingRemovedTransforms.Clear();
@@ -156,6 +168,16 @@ public class MetroManager : MonoBehaviour
         masterWagonList.Clear();
         activeWagons.Clear();
         StartCoroutine(InitializeWagonsAfterDelay());
+    }
+
+    // Fill the invisible approach at the old feed rate, then honour the HUD setting.
+    private void LateUpdate()
+    {
+        if (!priming || masterWagonList.Count == 0) return;
+        var first = masterWagonList[0];
+        if (first && first.GetCurrentCheckpointIndex() < checkpointPath.checkpoints.Count - ResourceManager.Instance.boardingStartIndex - 1) return;
+        priming = false;
+        ApplySpeedMultiplier();
     }
 
     private IEnumerator InitializeWagonsAfterDelay()

@@ -1,4 +1,4 @@
-﻿using UnityEngine;
+using UnityEngine;
 using System.Collections;
 using System.Collections.Generic;
 using DG.Tweening;
@@ -224,7 +224,7 @@ public class TutorialManager : MonoBehaviour
 
         if (tutorialText != null)
         {
-            tutorialText.text = "Don't lose passengers to VIP cars!\nSend a car to the stop!";
+            tutorialText.text = "Beat the rival sleighs!\nTap a sleigh to load gifts.";
         }
 
         // Passenger'Ä± highlight et ve El animasyonunu baÅŸlat

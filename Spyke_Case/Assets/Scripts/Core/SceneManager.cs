@@ -1,4 +1,4 @@
-﻿using UnityEngine;
+using UnityEngine;
 using UnityEngine.SceneManagement;
 
 /// <summary>
@@ -103,6 +103,7 @@ public class SceneManager : Singleton<SceneManager>
     /// </summary>
     public void LoadMainMenu()
     {
+        LevelFlow.End("menu");
         // Set CurrentLevel to the highest unlocked level before loading main menu
         // This ensures the level selection shows the latest unlocked level
         if (ResourceManager.Instance != null)
@@ -137,6 +138,7 @@ public class SceneManager : Singleton<SceneManager>
     /// </summary>
     public void LoadCurrentScene()
     {
+        LevelFlow.End("restart");
         int currentSceneIndex = UnityEngine.SceneManagement.SceneManager.GetActiveScene().buildIndex;
         /* Debug.Log($"[SceneManager] Reloading current scene (Build Index: {currentSceneIndex})"); */
         LoadSceneByIndex(currentSceneIndex);

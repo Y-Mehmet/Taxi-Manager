@@ -1,4 +1,4 @@
-﻿using UnityEngine;
+using UnityEngine;
 using System;
 using UnityEngine.EventSystems; // UI kontrolÃ¼ iÃ§in eklendi
 
@@ -9,7 +9,6 @@ public class InputManager : MonoBehaviour
     public static event Action<PassengerGroup> OnPassengerGroupTapped;
 
     private bool isInputDisabled = false;
-    private bool initialTapDone = false; // Flag for the one-time tap-to-start mechanic
 
     private void Awake()
     {
@@ -41,7 +40,7 @@ public class InputManager : MonoBehaviour
 
     void Update()
     {
-        if (isInputDisabled) return;
+        if (isInputDisabled || Time.timeScale == 0f) return;
 
         // TÄ±klama/Dokunma tespitini tek bir yerden yapalÄ±m.
         // Hem fare tÄ±klamasÄ± hem de mobil dokunma iÃ§in 'GetInputDown' adÄ±nda yeni bir metot kullanacaÄŸÄ±z.
@@ -60,23 +59,6 @@ public class InputManager : MonoBehaviour
             // --- TÄ±klama Efekti Bitti ---
 
 
-            // --- One-time tap to start mechanic ---
-            if (!initialTapDone)
-            {
-                // Check for any tap or click.
-                if (MetroManager.Instance != null)
-                {
-                    // On the first tap, reduce speed from 4x to 1x.
-                    MetroManager.Instance.SetSpeedMultiplier(1.0f);
-                }
-                initialTapDone = true;
-                // Absorb the first tap; don't process it for passenger selection.
-                return; 
-            }
-            // --- End of one-time tap mechanic ---
-
-
-            // Regular input processing starts after the first tap.
             
             // UI element'lara dokunulup dokunulmadÄ±ÄŸÄ±nÄ± kontrol et. 
             // UI'ya dokunulduysa oyun dÃ¼nyasÄ±ndaki objelere tÄ±klamayÄ± engelle (istenirse).

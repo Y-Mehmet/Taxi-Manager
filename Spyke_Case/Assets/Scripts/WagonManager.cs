@@ -11,6 +11,7 @@ public class WagonManager : MonoBehaviour
     private List<MetroWagon> runtimeWagons = new List<MetroWagon>();
 
     // Bir vagon kaldÄ±rÄ±ldÄ±ÄŸÄ±nda tetiklenir. MetroManager bunu dinler.
+    public int ActiveCount => runtimeWagons.Count;
     public event System.Action<MetroWagon, Transform> OnWagonRemoved;
 
     [Header("Spawn AyarlarÄ±")]

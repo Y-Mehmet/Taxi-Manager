@@ -1,4 +1,4 @@
-﻿using UnityEngine;
+using UnityEngine;
 
 public class GameManager : MonoBehaviour
 {
@@ -32,6 +32,7 @@ public class GameManager : MonoBehaviour
         
         // Initialize invoice for this level
         InitializeInvoice();
+        if (gameObject.scene.name == "AllLevel") gameObject.AddComponent<LevelFlow>();
         
 //         Debug.LogWarning("GameManager started.");
     }
@@ -80,6 +81,7 @@ public class GameManager : MonoBehaviour
     private void WinLevel()
     {
         CurrentState = GameState.Won;
+        LevelFlow.End("win");
 
         int remainingUbers = UberManager.Instance.maxUberCount - UberManager.Instance.UberCount;
         int stars = 0;
@@ -182,6 +184,7 @@ public class GameManager : MonoBehaviour
         if (CurrentState != GameState.Playing) return;
 
         CurrentState = GameState.Lost;
+        LevelFlow.End("loss");
         Debug.LogError("GAME OVER! You ran out of ubers.");
 
         // TODO: Show game over screen

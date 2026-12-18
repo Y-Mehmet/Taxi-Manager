@@ -1,4 +1,4 @@
-﻿using UnityEngine;
+using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
 using System.Collections.Generic;
@@ -33,6 +33,8 @@ public class LevelUpPanel : MonoBehaviour
     // Row 7: Tax
     // Row 8: Net Earnings
 
+    RectTransform report;
+    void OnDisable(){if(report)Destroy(report.gameObject);}
     private void Awake()
     {
         continueButton.onClick.AddListener(OnContinueButtonClicked);
@@ -41,6 +43,14 @@ public class LevelUpPanel : MonoBehaviour
 
     public void Show(int stars, int earnings, int completedLevelIndex = -1)
     {
+        int level=completedLevelIndex>=0?completedLevelIndex:ResourceManager.Instance.CurrentLevel;
+        if(report)Destroy(report.gameObject);
+        report=WinterResult.Show(this,level,stars,earnings,GameManager.Instance?GameManager.Instance.CurrentInvoice:null,
+            () => {
+                // Progression may already have unlocked the next level.
+                if(ResourceManager.Instance)ResourceManager.Instance.CurrentLevel=level;
+                OnRetryButtonClicked();
+            },OnContinueButtonClicked);
         // Show level number with animation
         if (levelCompletedText != null)
         {

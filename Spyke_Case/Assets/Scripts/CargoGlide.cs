@@ -80,17 +80,17 @@ public sealed class CargoGlide : MonoBehaviour
         float entry=last-ResourceManager.Instance.boardingStartIndex;
         // The offscreen queue still follows the original checkpoints. Reveal
         // each gift at the inlet before it becomes eligible for collection.
-        float pitch=6.42f/Mathf.Max(1,last-entry);
+        float pitch=6.68f/Mathf.Max(1,last-entry);
         distance=Mathf.Min(limit,distance);
         float reveal=Mathf.SmoothStep(0,1,(distance-entry+.94f)/.90f);
-        float x=3.21f-pitch*Mathf.Max(-1,distance-entry);
+        float x=3.34f-pitch*Mathf.Max(-1,distance-entry);
         const float z=5.96f;
-        transform.localScale=restScale*(Mathf.Min(.78f,pitch/.60f)*reveal);
+        transform.localScale=restScale*(Mathf.Min(.945f,pitch/.54f)*reveal);
         float bounce=Mathf.Max(0,carrier.position.y-path[end].position.y);
         transform.position=new Vector3(x,.10f+transform.lossyScale.y*.5f+bounce,z);
-        heading=12;
+        heading=5;
         transform.rotation=Quaternion.Euler(0,heading,0);
-        // Reserve the projected width at 12 degrees plus a small gutter.
-        return distance-Mathf.Min(1,.471f/pitch);
+        // Reserve the projected width at 5 degrees plus a small gutter.
+        return distance-1f;
     }
 }

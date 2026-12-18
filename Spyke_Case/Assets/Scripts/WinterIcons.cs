@@ -9,6 +9,7 @@ internal static class WinterIcons
     public static Sprite Get(string key)
     {
         if(cache.TryGetValue(key,out var prior) && prior)return prior;
+        if(key=="Flasher")return cache[key]=YuleUI.SpriteFor("FlyingSleigh");
         var baked=Resources.Load<Texture2D>("SnowTool"+key);
         if(baked)return cache[key]=Sprite.Create(baked,new Rect(0,0,baked.width,baked.height),Vector2.one*.5f);
         // Fallback for projects with only the original UI resources.

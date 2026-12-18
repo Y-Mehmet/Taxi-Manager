@@ -12,7 +12,8 @@ float3 WinterPosition(float3 p)
     // Keep the moving lower conveyor and its raycast targets in the same space.
     if(origin.z<-8.38) return p;
     float t=smoothstep(1.60,2.34,z);
-    float side=sign(p.x)*max(0,abs(p.x)-2.64)*_WinterLayout.x;
+    // Only the combined scenery mesh may compress outside the seven playable columns.
+    float side=dot(origin,origin)<.0001 ? sign(p.x)*max(0,abs(p.x)-3.62)*_WinterLayout.x : 0;
     p.x-=lerp(side,p.x*_WinterLayout.z,t);
     p.z-=max(0,p.z-_WinterLayout.w)*_WinterLayout.y;
     p.y*=1-t*_WinterLayout.z;

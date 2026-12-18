@@ -37,7 +37,9 @@ public sealed class WinterFraming : MonoBehaviour
             Include(tunnel.position);
             Include(tunnel.position+tunnel.direction);
         }
-        span=Mathf.Max(extent+.33f,2.65f+.30f*extent+.052f*Mathf.Abs(lowest));
+        // Reserve the complete board even when a sparse level starts in the centre.
+        float edge=Mathf.Max(Mathf.Abs(grid.worldOffset.x),Mathf.Abs(grid.worldOffset.x+(grid.width-1)*grid.cellSize))+.5f*grid.cellSize;
+        span=Mathf.Max(edge+.55f,extent+.39f);
         lowerBelt=level.conveyorPassengers?.Count>0;
         if(lowerBelt){
             // LevelSpawner creates the conveyor before this Start runs.
@@ -83,7 +85,7 @@ public sealed class WinterFraming : MonoBehaviour
         // Keep the playable cells at native scale. Fit fixed-size factory scenery
         // around them without moving physics, checkpoints or delivery targets.
         float belt=Mathf.Min(1,((lowerBelt ? .207f : .235f)*2*size)/(6.5f*slope+.58f*tr.up.y));
-        float side=Mathf.Clamp01((halfWidth-2.64f)/(4.65f-2.64f));
+        float side=Mathf.Clamp01((halfWidth-3.62f)/(4.65f-3.62f));
         Shader.SetGlobalVector(Layout,new Vector4(1-side,1-belt,1-Mathf.Min(1,halfWidth/4.65f),Join));
         float h=Mathf.Max(12,size+4);
         view.cullingMatrix=Matrix4x4.Ortho(-8,8,-h,h,view.nearClipPlane,view.farClipPlane)*view.worldToCameraMatrix;
@@ -91,7 +93,7 @@ public sealed class WinterFraming : MonoBehaviour
             float scale=Mathf.Min(1,halfWidth/4.65f);
             Counter.localScale=Vector3.one*(.01f*scale);
             Counter.rotation=tr.rotation;
-            Counter.position=new Vector3(-halfWidth+.65f*scale,0,Join)-tr.up*.44f*scale-tr.forward*1.6f;
+            Counter.position=new Vector3(-halfWidth+.55f*scale,0,Join)+tr.up*.34f*scale-tr.forward*1.6f;
             Counter.hasChanged=false;
         }
     }

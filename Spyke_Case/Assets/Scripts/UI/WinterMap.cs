@@ -5,12 +5,35 @@ using static YuleUI;
 public sealed class WinterMap : MonoBehaviour
 {
     LevelSelectManager levels;
-    RectTransform route,view,marker;
+    RectTransform route,view,marker,deer,sleigh,harness,footprint;
+    Image runner;
+    Sprite resting;
+    static readonly Sprite[] cycle=new Sprite[16];
+    float facing=1, stride, steps;
+    float panFrom,panTo,panTime;
     ScrollRect scroll;
     Image[] nodes;
     Text play,coins,message,stars;
     int selected=-1,latest;
-    const float Gap=146;
+    const float Gap=154;
+    static int departure=-1;
+    internal static void Depart(int level)=>departure=level;
+    Vector2 from,to;
+    float elapsed,duration;
+    RectTransform[] trail=new RectTransform[6];
+    RectTransform[] pines=new RectTransform[4];
+    RectTransform[] flakes=new RectTransform[25];
+    static Vector2 Dock(int i)=>At(i)+new Vector2(At(i).x>1?-209:209,7);
+    internal static RectTransform SantaSled(Transform parent,bool sad=false)
+    {
+        var body=Rect(parent,"Santa express",0,0,174,146,0);
+        var shadow=Pic(body,"Pearl",0,-56,151,23);
+        shadow.color=new Color(.06f,.12f,.32f,.35f);
+        Pic(body,"Gift1",40,14,64,64);
+        Pic(body,sad?"SadSanta":"Santa",-21,39,99,99);
+        Pic(body,"Express",0,-13,175,114);
+        return body;
+    }
     static Vector2 At(float index)=>new Vector2(143*Mathf.Sin(index*Mathf.PI/3),130+index*Gap);
     public static void Create(LevelSelectManager owner)
     {
@@ -33,6 +56,10 @@ public sealed class WinterMap : MonoBehaviour
         latest=Mathf.Clamp(data.MaxOpenedLevel,0,levels.totalLevels-1);
         levels.maxOpenedLevel=latest;
         levels.currentLevel=data.CurrentLevel;
+        for(int j=0;j<pines.Length;j++){
+            float size=j<2?122:172;
+            pines[j]=Pic(transform,"Tree",0,0,size,size*1.5f).rectTransform;
+        }
         view=Rect(transform,"Trail",0,0,720,0);
         view.anchorMin=new Vector2(.5f,0);view.anchorMax=new Vector2(.5f,1);
         view.offsetMin=new Vector2(-360,168);view.offsetMax=new Vector2(360,-220);
@@ -53,10 +80,14 @@ public sealed class WinterMap : MonoBehaviour
                 dot.transform.SetAsFirstSibling();
 
             }
+            var shadow=Pic(route,"Pearl",v.x+3,v.y-29,152,94,0);
+            shadow.color=new Color(.035f,.10f,.29f,.36f);
+            var rim=Pic(route,"Pearl",v.x,v.y-18,144,100,0);
+            rim.color=new Color(.14f,.25f,.47f,.55f);
             int id=i;
-            var node=nodes[i]=Pic(route,i>latest?"Closed":"Open",v.x,v.y,132,123,0);
+            var node=nodes[i]=Pic(route,i>latest?"Frost":"Azure",v.x,v.y,148,134,0);
             Tap(node,()=>Choose(id));
-            Label(node.transform,(i+1).ToString(),0,i>latest?-7:5,49,123);
+            Label(node.transform,(i+1).ToString(),0,i>latest?-1:9,49,123);
             if(i>latest)Pic(node.transform,"Lock",0,44,37,37);
             else if(data.LevelStars!=null && i<data.LevelStars.Count)
                 {
@@ -67,7 +98,34 @@ public sealed class WinterMap : MonoBehaviour
                 }
             }
         }
-        marker=Pic(route,"Santa",0,0,102,102,0).rectTransform;
+        for(int i=0;i<trail.Length;i++)
+            trail[i]=Pic(route,"Star",0,0,25,25,0).rectTransform;
+        marker=Rect(route,"Sleigh team",0,0,0,0,0);
+        var strap=Pic(marker,null,0,0,80,5);
+        strap.color=new Color32(139,41,20,255);
+        harness=strap.rectTransform;
+        var trim=Pic(harness,null,0,0,0,0);
+        Stretch(trim.rectTransform);
+        trim.rectTransform.offsetMin=new Vector2(0,2);
+        trim.color=new Color32(255,209,52,255);
+        sleigh=SantaSled(marker);
+        var shade=Pic(marker,"Pearl",95,-54,92,18);
+        shade.color=new Color(.06f,.12f,.32f,.27f);
+        footprint=shade.rectTransform;
+        runner=Pic(marker,"Rudy",93,3,124,132);
+        resting=runner.sprite;
+        deer=runner.rectTransform;
+        if(!cycle[0]){
+            var atlas=Resources.Load<Texture2D>("Yule/RudyRun");
+            int tile=atlas.width/4;
+            for(int k=0;k<16;k++)
+                cycle[k]=Sprite.Create(atlas,new Rect((k%4)*tile,(3-k/4)*tile,tile,tile),
+                    Vector2.one*.5f,100,0,SpriteMeshType.FullRect);
+        }
+        for(int i=0;i<flakes.Length;i++){
+            float size=5+i%4*2;
+            flakes[i]=Pic(transform,"Pearl",0,0,size,size).rectTransform;
+        }
         var top=Rect(transform,"Workshop",0,-70,720,100,1);
         Pic(top,"Night",-213,0,217,78);Pic(top,"Star",-298,3,76,76);
         int total=0;
@@ -99,12 +157,16 @@ public sealed class WinterMap : MonoBehaviour
         Tap(home,()=>{Choose(latest);Center();});
         message=Label(header.transform,"",0,-74,25,680);
         Canvas.ForceUpdateCanvases();
+        int start=departure>=0 && departure<latest ? departure : Mathf.Max(0,latest-1);
+        departure=-1;
+        marker.anchoredPosition=Dock(start);
         Choose(latest);Center();
         yield return null;
         Center();
     }
     void Center()
     {
+        panTime=1;
         scroll.StopMovement();
         route.anchoredPosition=new Vector2(0,-Mathf.Clamp(At(selected).y-view.rect.height*.43f,0,Mathf.Max(0,route.rect.height-view.rect.height)));
     }
@@ -117,12 +179,24 @@ public sealed class WinterMap : MonoBehaviour
         }
         Clear();
         if(selected>=0){
-            nodes[selected].sprite=SpriteFor("Open");
+            nodes[selected].sprite=SpriteFor("Azure");
             nodes[selected].transform.localScale=Vector3.one;
         }
         selected=i;
-        nodes[i].sprite=SpriteFor("Current");
-        marker.anchoredPosition=At(i)+new Vector2(At(i).x>0?-117:117,8);
+        nodes[i].sprite=SpriteFor("Ruby");
+        from=marker.anchoredPosition;to=Dock(i);
+        // Bring a partially visible destination clear of the header and footer.
+        scroll.StopMovement();
+        panFrom=route.anchoredPosition.y;
+        float y=to.y+panFrom;
+        panTo=Mathf.Clamp(panFrom+Mathf.Clamp(y,130,view.rect.height-130)-y,
+            Mathf.Min(0,view.rect.height-route.rect.height),0);
+        panTime=Mathf.Abs(panTo-panFrom)>1 ? 0 : 1;
+        float distance=Vector2.Distance(from,to);
+        if(Mathf.Abs(to.x-from.x)>2)facing=Mathf.Sign(to.x-from.x);
+        steps=distance<5?0:Mathf.Clamp(distance/97f,2.4f,5.2f);
+        duration=steps==0?.01f:steps*.305f;
+        elapsed=0;
         play.text="Play Level "+(i+1);
         levels.SelectLevel(i);
     }
@@ -154,6 +228,59 @@ public sealed class WinterMap : MonoBehaviour
         if(selected<0)return;
         float t=Mathf.Sin(Time.unscaledTime*3);
         nodes[selected].transform.localScale=Vector3.one*(1.11f+t*.025f);
-        marker.localRotation=Quaternion.Euler(0,0,t*6);
+        if(panTime<1){
+            if(scroll.velocity.sqrMagnitude>1)panTime=1;
+            else{
+                panTime=Mathf.Min(1,panTime+Time.unscaledDeltaTime*3.8f);
+                route.anchoredPosition=new Vector2(0,Mathf.SmoothStep(panFrom,panTo,panTime));
+            }
+        }
+        elapsed+=Time.unscaledDeltaTime;
+        float u=Mathf.Clamp01(elapsed/duration);
+        float arc=Mathf.Sin(u*Mathf.PI);
+        if(steps==0)arc=0;
+        Vector2 pos=Flight(u);
+        pos.x=Mathf.Clamp(pos.x,-209,209);
+        marker.anchoredPosition=pos+Vector2.up*t*2;
+        marker.localRotation=Quaternion.Euler(0,0,arc*12*Mathf.Sign(to.y-from.y)*facing);
+        marker.localScale=new Vector3(facing,1,1)*(.82f+.04f*arc);
+        // Lead the runners with the animal, keeping the trace attached at both ends.
+        stride=steps*Mathf.Lerp(u,Mathf.SmoothStep(0,1,u),.48f);
+        float gaitPhase=stride*2*Mathf.PI;
+        float lift=arc*(6+7*Mathf.Sin(gaitPhase));
+        runner.sprite=u<1 && steps>0?cycle[(int)(stride*16)%16]:resting;
+        deer.sizeDelta=u<1 && steps>0?new Vector2(141,141):new Vector2(124,132);
+        deer.anchoredPosition=new Vector2(92+arc*7,4+lift+t*1.6f);
+        deer.localRotation=Quaternion.Euler(0,0,arc*5*Mathf.Sin(gaitPhase-.7f)+t*1.5f);
+        footprint.localScale=Vector3.one*(1-lift*.018f);
+        sleigh.anchoredPosition=new Vector2(-62+arc*2*Mathf.Sin(gaitPhase-.9f),arc*2.5f*Mathf.Sin(gaitPhase-1.2f));
+        sleigh.localRotation=Quaternion.Euler(0,0,arc*2*Mathf.Sin(gaitPhase-.7f));
+        Vector2 hitch=sleigh.anchoredPosition+new Vector2(59,-28);
+        Vector2 collar=deer.anchoredPosition+new Vector2(1,-12);
+        Vector2 trace=collar-hitch;
+        harness.anchoredPosition=(hitch+collar)*.5f;
+        harness.sizeDelta=new Vector2(trace.magnitude,6);
+        harness.localRotation=Quaternion.Euler(0,0,Mathf.Atan2(trace.y,trace.x)*Mathf.Rad2Deg);
+        for(int k=0;k<trail.Length;k++){
+            float phase=u-.083f*(k+1);
+            trail[k].anchoredPosition=Flight(Mathf.Max(0,phase))+Vector2.down*34+Vector2.right*10*Mathf.Sin(k*4+u*9);
+            trail[k].localScale=Vector3.one*(phase<=0?0:arc*(1-k*.10f));
+        }
+        float h=((RectTransform)transform).rect.height;
+        float drift=Mathf.Sin(route.anchoredPosition.y*.003f);
+        for(int j=0;j<pines.Length;j++){
+            int side=j%2==0?-1:1;
+            pines[j].anchoredPosition=new Vector2(side*(332+8*drift),h*(j<2?-.02f:-.27f)+side*28+drift*(j<2?20:49));
+        }
+        for(int k=0;k<flakes.Length;k++){
+            float x=(k*233)%680-340;
+            if(Mathf.Abs(x)<138)x+=Mathf.Sign(x)*180;
+            flakes[k].anchoredPosition=new Vector2(x+12*Mathf.Sin(k+Time.unscaledTime),h*.5f-Mathf.Repeat(k*109+Time.unscaledTime*(21+k),h));
+        }
+    }
+    Vector2 Flight(float u)
+    {
+        var bend=Mathf.Abs(from.x-to.x)<95 ? new Vector2(steps>0?30*facing:0,0) : new Vector2(0,32);
+        return Vector2.Lerp(from,to,Mathf.SmoothStep(0,1,u))+bend*Mathf.Sin(u*Mathf.PI);
     }
 }

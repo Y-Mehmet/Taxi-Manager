@@ -1,20 +1,20 @@
-﻿using System.Collections;
+using System.Collections;
 using UnityEngine;
 
 public class SirenBlinker : MonoBehaviour
 {
-    // Unity editÃ¶rÃ¼nden bu objeleri sÃ¼rÃ¼kleyip bÄ±rakacaksÄ±n
+    // Unity editöründen bu objeleri sürükleyip bırakacaksın
     public GameObject kirmiziLambaObjesi;
     public GameObject maviLambaObjesi;
 
-    // Saniyede kaÃ§ kere yanÄ±p sÃ¶neceÄŸi (0.2 = hÄ±zlÄ±)
+    // Saniyede kaç kere yanıp sönece�Yi (0.2 = hızlı)
     public float yanipSonmeHizi = 0.2f;
 
     private Coroutine blinkCoroutine;
 
     private void OnEnable()
     {
-        // BaÅŸlangÄ±Ã§ta lambalarÄ± kapat
+        // Ba�Ylangıçta lambaları kapat
         kirmiziLambaObjesi.SetActive(false);
         maviLambaObjesi.SetActive(false);
 
@@ -24,9 +24,9 @@ public class SirenBlinker : MonoBehaviour
 
     private void OnDisable()
     {
-        // Event'ten aboneliÄŸi kaldÄ±r
+        // Event'ten aboneli�Yi kaldır
         AbilityManager.OnUniversalPathfindingModeChanged -= HandleUniversalPathfindingModeChanged;
-        // Objeden Ã§Ä±karken yanÄ±p sÃ¶nmeyi durdur
+        // Objeden çıkarken yanıp sönmeyi durdur
         StopBlinking();
     }
 
@@ -60,26 +60,26 @@ public class SirenBlinker : MonoBehaviour
             blinkCoroutine = null;
             kirmiziLambaObjesi.SetActive(false);
             maviLambaObjesi.SetActive(false);
-            SoundManager.instance.PlaySfx(SoundType.Siren,4.4f);
+
                     }
     }
 
     IEnumerator BlinkDongusu()
     {
-        // Bu dÃ¶ngÃ¼ durdurulana kadar devam eder
+        // Bu döngü durdurulana kadar devam eder
         while (true)
         {
-            // Belirlenen sÃ¼re kadar bekle
+            // Belirlenen süre kadar bekle
             yield return new WaitForSeconds(yanipSonmeHizi);
 
-            // KÄ±rmÄ±zÄ±yÄ± kapat, maviyi aÃ§
+            // Kırmızıyı kapat, maviyi aç
             kirmiziLambaObjesi.SetActive(false);
             maviLambaObjesi.SetActive(true);
 
             // Tekrar bekle
             yield return new WaitForSeconds(yanipSonmeHizi);
 
-            // Maviyi kapat, kÄ±rmÄ±zÄ±yÄ± aÃ§
+            // Maviyi kapat, kırmızıyı aç
             kirmiziLambaObjesi.SetActive(true);
             maviLambaObjesi.SetActive(false);
         }

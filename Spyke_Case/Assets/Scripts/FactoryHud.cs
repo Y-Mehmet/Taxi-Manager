@@ -294,9 +294,9 @@ public sealed class FactoryHud : MonoBehaviour
                 Type(caption,31);
             }
             var nameLabel=btn.Find("abilityNameText");
-            Fit(nameLabel,.5f,.5f,0,-68,219,46);Type(nameLabel,34);
+            Fit(nameLabel,.5f,.5f,0,-68,219,46);Type(nameLabel,i==1?27:34);
             if(nameLabel && nameLabel.TryGetComponent<TMP_Text>(out var captionText))
-                captionText.text=new[]{"Extra Bay","Siren","Tow","Shuffle"}[i];
+                captionText.text=new[]{"Extra Bay","Flying Sleigh","Tow","Shuffle"}[i];
             var cost=btn.Find("costText");
             if(cost){
                 var foot=NewPlate(btn,"Cost plate",steel);

@@ -100,8 +100,16 @@ public class PassengerGroup : MonoBehaviour
         InputManager.OnPassengerGroupTapped += HandleTap;
     }
 
+    private SleighFlight activeFlight;
+    private void EndFlight()
+    {
+        activeFlight?.Finish();
+        activeFlight = null;
+    }
+
     private void OnDisable()
     {
+        EndFlight();
         InputManager.OnPassengerGroupTapped -= HandleTap; // Renamed to avoid conflict
 
         if (PassengerGrid.Instance != null)
@@ -324,10 +332,10 @@ public class PassengerGroup : MonoBehaviour
         /* Debug.LogWarning($"[UniversalMove] Found path to Walkable at {pathfindingStartPoint}, length: {bestPath.Count}"); */
     }
 
-    AttemptPathfinding(pathfindingStartPoint, initialPathSegment);
+    AttemptPathfinding(pathfindingStartPoint, initialPathSegment, true);
 }
 
-    private void AttemptPathfinding(Vector2Int pathfindingStartPoint, List<Vector2Int> initialPathSegment)
+    private void AttemptPathfinding(Vector2Int pathfindingStartPoint, List<Vector2Int> initialPathSegment, bool fly = false)
     {
         var reservation = StopManager.Instance.ReserveFirstFreeStop(this);
         if (reservation == null)
@@ -350,7 +358,7 @@ public class PassengerGroup : MonoBehaviour
             List<Vector2Int> fullPath = new List<Vector2Int>(initialPathSegment);
             fullPath.AddRange(path);
 //             Debug.LogWarning($"[PathPlan] Path found for {name}. Length: {fullPath.Count}. Starting movement.");
-            StartCoroutine(ExecuteContinuousPath(fullPath, stopIndex, stopWorldPos));
+            StartCoroutine(ExecuteContinuousPath(fullPath, stopIndex, stopWorldPos, fly: fly));
         }
         else
         {
@@ -539,7 +547,7 @@ public class PassengerGroup : MonoBehaviour
         }
     }
 
-    System.Collections.IEnumerator ExecuteContinuousPath(List<Vector2Int> fullPath, int stopIndex, Vector3 stopWorldPos, int ascendIndex = -1)
+    System.Collections.IEnumerator ExecuteContinuousPath(List<Vector2Int> fullPath, int stopIndex, Vector3 stopWorldPos, int ascendIndex = -1, bool fly = false)
     {
         // Check for Corner Exits (Shortcuts)
         // If the path touches the top-left (0, maxY) or top-right (maxX, maxY) corners, 
@@ -627,6 +635,7 @@ public class PassengerGroup : MonoBehaviour
                 
                 Transform transformToRotate = modelTransform != null ? modelTransform : transform;
 
+                activeFlight = fly && isFinalSegment ? SleighFlight.Begin(modelTransform, stopWorldPos, worldSegment[worldSegment.Count-1], duration, moveSpeed) : null;
                 var pathTween = transform.DOPath(worldSegment.ToArray(), duration, PathType.Linear).SetEase(Ease.InQuad);
                 activeMovementTween = pathTween;
                 activeTweenBaseSpeed = moveSpeed;
@@ -635,6 +644,7 @@ public class PassengerGroup : MonoBehaviour
                 
                 pathTween.OnUpdate(() =>
                 {
+                    if (activeFlight != null) activeFlight.Travel(pathTween.ElapsedPercentage());
                     float lookAheadPercentage = pathTween.ElapsedPercentage() + 0.05f; 
                     if (lookAheadPercentage > 1f) lookAheadPercentage = 1f;
                     Vector3 lookAtPos = pathTween.PathGetPoint(lookAheadPercentage);
@@ -670,7 +680,9 @@ public class PassengerGroup : MonoBehaviour
                     }
                     finalMoveSequence.Join(transform.DOMove(stopWorldPos, finalMoveDuration).SetEase(Ease.InQuad));
                     finalMoveSequence.Join(transformToRotate.DORotateQuaternion(lookAtStopRotation, finalMoveDuration * 0.5f).SetEase(Ease.Linear));
+                    if (activeFlight != null) finalMoveSequence.OnUpdate(() => activeFlight?.Land(finalMoveSequence.ElapsedPercentage()));
                     yield return finalMoveSequence.WaitForCompletion();
+                    EndFlight();
 
                     // Arrived at stop: Trigger checkpoint logic here
                     StopManager.Instance.ConfirmArrivalAtStop(stopIndex, this);
@@ -954,6 +966,7 @@ public class PassengerGroup : MonoBehaviour
         {
             activeMovementTween.Kill();
         }
+        EndFlight();
         StopAllCoroutines(); // Resets all movement logic
         isMoving = false;
 

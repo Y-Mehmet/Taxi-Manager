@@ -5,17 +5,17 @@ using static YuleUI;
 
 public sealed class WinterLesson : MonoBehaviour
 {
-    static readonly string[] Names={"Extra Bay","Siren","Tow","Shuffle"};
+    static readonly string[] Names={"Extra Bay","Flying Sleigh","Tow","Shuffle"};
     static readonly string[] Keys={"AddPark","Flasher","Tow","Shuffle"};
     static readonly string[] Before={
         "All bays full? Open one more loading bay for a sleigh.",
-        "Choose a blocked sleigh to guide it to a free bay.",
+        "Pick a sleigh and watch it fly to a free loading bay!",
         "Choose a parked sleigh to send it back and free its bay.",
         "Mix the gift colors on the belt to find a better match."
     };
     static readonly string[] After={
         "One more sleigh can load gifts now!",
-        "Your sleigh made it past the other sleighs!",
+        "Your sleigh landed in a free bay!",
         "A new sleigh can use the empty bay!",
         "The colors have changed. Check the belt again!"
     };
@@ -36,7 +36,7 @@ public sealed class WinterLesson : MonoBehaviour
         board=card.rectTransform;
         var icon=Pic(board,null,-167,188,109,109);
         icon.sprite=WinterIcons.Get(Keys[id]);icon.preserveAspect=true;
-        Label(board,Names[id],61,186,59,340);
+        Label(board,Names[id],61,186,id==1?46:59,352);
         hint=Label(board,Before[id],0,-155,33,545,150);
         if(id==3){
             Pic(board,"Ice",0,9,547,137);
@@ -53,7 +53,7 @@ public sealed class WinterLesson : MonoBehaviour
                 if(i==1)sled=s.rectTransform;
             }
             if(id==1){
-                sled=Pic(board,"Sled",-175,-49,122,91).rectTransform;
+                sled=Pic(board,"FlyingSleigh",-175,-49,120,120).rectTransform;
                 Pic(board,"Sled",0,-49,122,91);
             }
         }
@@ -65,7 +65,8 @@ public sealed class WinterLesson : MonoBehaviour
     IEnumerator Demonstrate()
     {
         demo.interactable=false;
-        for(float t=0;t<1.001f;t+=Time.unscaledDeltaTime*1.7f){
+        if(id==1 && SoundManager.instance)SoundManager.instance.PlaySfx(SoundType.Siren,0f,true);
+        for(float t=0;t<1.001f;t+=Time.unscaledDeltaTime*(id==1?.94f:1.7f)){
             Animate(t);yield return null;
         }
         Animate(1);hint.text=After[id];action.text="Replay";demo.interactable=true;
@@ -76,8 +77,8 @@ public sealed class WinterLesson : MonoBehaviour
         if(id==0)extra.localScale=Vector3.one*(t+.3f*arc);
         if(id==1){
             sled.SetAsLastSibling();
-            sled.anchoredPosition=new Vector2(-175+350*t,-49+110*t+76*arc);
-            sled.localScale=Vector3.one*(1+.26f*arc+.1f*t);
+            sled.anchoredPosition=new Vector2(-175+350*t,-49+110*t+65*arc);
+            sled.localScale=Vector3.one*(1+.18f*arc);
         }
         if(id==2)sled.anchoredPosition=new Vector2(175-175*t,61-120*t);
         if(id==3)for(int i=0;i<4;i++)

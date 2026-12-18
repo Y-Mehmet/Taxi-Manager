@@ -1,4 +1,4 @@
-﻿using System.Collections.Generic;
+using System.Collections.Generic;
 using UnityEngine;
 using System;
 using System.Linq;
@@ -74,11 +74,11 @@ public class AbilityManager : MonoBehaviour
     }
 
     /// <summary>
-    /// Ability satÄ±n alÄ±r ve hemen kullanÄ±r, coin animasyonu gÃ¶sterir.
+    /// Ability satın alır ve hemen kullanır, coin animasyonu gösterir.
     /// </summary>
     /// <param name="type">Ability tipi</param>
     /// <param name="cost">Maliyet</param>
-    /// <param name="worldPosition">Animasyonun baÅŸlayacaÄŸÄ± pozisyon (opsiyonel)</param>
+    /// <param name="worldPosition">Animasyonun ba�Ylayaca�Yı pozisyon (opsiyonel)</param>
     public bool BuyAndUseAbility(AbilityType type, int cost, Vector3? worldPosition = null)
     {
         // Show animation if position is provided
@@ -219,6 +219,7 @@ public class AbilityManager : MonoBehaviour
 
         CancelAbilityMode(); // Cancel any other active modes first
         IsUniversalPathfindingModeActive = true;
+
         InputManager.OnPassengerGroupTapped += OnPassengerSelectedForUniversalPathfinding;
         OnUniversalPathfindingModeChanged?.Invoke(true);
         /* Debug.Log("[AbilityManager] Universal Pathfinding mode ACTIVE. Select a passenger."); */

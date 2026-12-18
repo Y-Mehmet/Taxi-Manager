@@ -1,19 +1,20 @@
-﻿using System.Collections;
+using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
 public class SoundManager : MonoBehaviour
 {
     public static SoundManager instance;
+    private AudioSource holidayVoice;
 
-    [Header("Ses Veritabanï¿½")]
+    [Header("Ses Veritaban�")]
     [SerializeField] private SoundDatabaseSO soundDatabase;
 
     [Header("Audio Source'lar")]
     [SerializeField] private AudioSource bgmSource;
     [SerializeField] private AudioSource sfxSource;
 
-    // Sesleri hï¿½zlï¿½ca bulmak iï¿½in bir sï¿½zlï¿½k (dictionary) kullanï¿½yoruz.
+    // Sesleri h�zl�ca bulmak i�in bir s�zl�k (dictionary) kullan�yoruz.
     private Dictionary<SoundType, AudioClip> soundDictionary;
 
     private void Awake()
@@ -30,8 +31,19 @@ public class SoundManager : MonoBehaviour
             return;
         }
 
-        // Veritabanï¿½ndaki sesleri sï¿½zlï¿½ï¿½e yï¿½kle
+        // Veritaban�ndaki sesleri s�zl��e y�kle
         InitializeSounds();
+        var music = Resources.Load<AudioClip>("Yule/JingleBells");
+        if (music) soundDictionary[SoundType.Bg] = music;
+        var laugh = Resources.Load<AudioClip>("Yule/SantaLaugh");
+        if (laugh)
+        {
+            soundDictionary[SoundType.Siren] = laugh;
+            holidayVoice = gameObject.AddComponent<AudioSource>();
+            holidayVoice.playOnAwake = false;
+            holidayVoice.outputAudioMixerGroup = sfxSource.outputAudioMixerGroup;
+            holidayVoice.clip = laugh;
+        }
     }
     public bool  CheckPlayingClip(SoundType soundType)
     {
@@ -67,7 +79,7 @@ public class SoundManager : MonoBehaviour
             }
             else
             {
-//                 Debug.LogWarning("SoundManager: '" + sound.soundType + "' iï¿½in zaten bir ses klibi mevcut!");
+//                 Debug.LogWarning("SoundManager: '" + sound.soundType + "' i�in zaten bir ses klibi mevcut!");
             }
         }
         foreach (var sound in soundDatabase.correctSounds)
@@ -78,14 +90,14 @@ public class SoundManager : MonoBehaviour
             }
             else
             {
-//                 Debug.LogWarning("SoundManager: '" + sound.soundType + "' iï¿½in zaten bir ses klibi mevcut!");
+//                 Debug.LogWarning("SoundManager: '" + sound.soundType + "' i�in zaten bir ses klibi mevcut!");
             }
         }
 
 
     }
 
-    // Arka plan mï¿½ziï¿½ini ï¿½almak iï¿½in
+    // Arka plan m�zi�ini �almak i�in
     public void PlayBgm(SoundType soundType)
     {
         if (soundDictionary.TryGetValue(soundType, out AudioClip clip))
@@ -96,32 +108,39 @@ public class SoundManager : MonoBehaviour
         }
         else
         {
-//             Debug.LogWarning("SoundManager: '" + soundType + "' isimli BGM bulunamadï¿½!");
+//             Debug.LogWarning("SoundManager: '" + soundType + "' isimli BGM bulunamad�!");
         }
     }
 
-    // Ses efektlerini ï¿½almak iï¿½in
+    // Ses efektlerini �almak i�in
     public void PlaySfx(SoundType soundType, float startTime = 0f, bool PlayOneShot=false, float playbackSpeed = 1.0f)
     {
         if (soundDictionary.TryGetValue(soundType, out AudioClip clip))
         {
+            if (soundType == SoundType.Siren && holidayVoice)
+            {
+                holidayVoice.volume = sfxSource.volume * .81f;
+                holidayVoice.mute = sfxSource.mute;
+                holidayVoice.Play();
+                return;
+            }
             sfxSource.pitch= Mathf.Max(0.1f, playbackSpeed);
             if (startTime <= 0f && PlayOneShot)
             {
                 sfxSource.PlayOneShot(clip);
             }
-            // Eï¿½er belirli bir saniyeden baï¿½lamasï¿½ isteniyorsa:
+            // E�er belirli bir saniyeden ba�lamas� isteniyorsa:
             else
             {
-                // Dï¿½KKAT: Bu yï¿½ntem sfxSource'da ï¿½alan mevcut sesi durdurur!
+                // D�KKAT: Bu y�ntem sfxSource'da �alan mevcut sesi durdurur!
                 sfxSource.clip = clip;      // 1. Klibi ata
-                sfxSource.time = startTime; // 2. Baï¿½langï¿½ï¿½ saniyesini ayarla
+                sfxSource.time = startTime; // 2. Ba�lang�� saniyesini ayarla
                 sfxSource.Play();           // 3. Oynat
             }
         }
         else
         {
-//             Debug.LogWarning("SoundManager: '" + soundType + "' isimli SFX bulunamadï¿½!");
+//             Debug.LogWarning("SoundManager: '" + soundType + "' isimli SFX bulunamad�!");
         }
     }
     public void PlayBtnClick()
@@ -132,7 +151,7 @@ public class SoundManager : MonoBehaviour
         }
         else
         {
-//             Debug.LogWarning("SoundManager: btn isimli SFX bulunamadï¿½!");
+//             Debug.LogWarning("SoundManager: btn isimli SFX bulunamad�!");
         }
     }
     public void StopBG()
@@ -148,7 +167,7 @@ public class SoundManager : MonoBehaviour
         }
     }
 
-    // Ses ayarlarï¿½ iï¿½in fonksiyonlar (opsiyonel, ï¿½nceki ï¿½rnekteki gibi eklenebilir)
+    // Ses ayarlar� i�in fonksiyonlar (opsiyonel, �nceki �rnekteki gibi eklenebilir)
     public void SetBgmVolume(float volume)
     {
         bgmSource.volume = volume;
@@ -159,12 +178,13 @@ public class SoundManager : MonoBehaviour
     public void SetSfxVolume(float volume)
     {
         sfxSource.volume = volume;
+        if (holidayVoice) holidayVoice.volume = volume * .81f;
         ResourceManager.Instance.soundFxVolume = volume;
           ResourceManager.Instance.SaveData(GameDataManager.Instance.GetSaveData());
         
     }
-    // SoundManager.cs iï¿½inde
-    // ... Diï¿½er metodlarï¿½n altï¿½nda
+    // SoundManager.cs i�inde
+    // ... Di�er metodlar�n alt�nda
     public void PlaySfxSequentially(SoundType firstSound, SoundType secondSound)
     {
         StartCoroutine(PlaySoundsInOrder(firstSound, secondSound));
@@ -172,7 +192,7 @@ public class SoundManager : MonoBehaviour
 
     private IEnumerator PlaySoundsInOrder(SoundType firstSound, SoundType secondSound)
     {
-        // Birinci sesi ï¿½al
+        // Birinci sesi �al
         if (soundDictionary.TryGetValue(firstSound, out AudioClip firstClip))
         {
             sfxSource.PlayOneShot(firstClip);
@@ -181,17 +201,17 @@ public class SoundManager : MonoBehaviour
         }
         else
         {
-//             Debug.LogWarning("SoundManager: '" + firstSound + "' isimli SFX bulunamadï¿½!");
+//             Debug.LogWarning("SoundManager: '" + firstSound + "' isimli SFX bulunamad�!");
         }
 
-        // ï¿½kinci sesi ï¿½al
+        // �kinci sesi �al
         if (soundDictionary.TryGetValue(secondSound, out AudioClip secondClip))
         {
             sfxSource.PlayOneShot(secondClip);
         }
         else
         {
-//             Debug.LogWarning("SoundManager: '" + secondSound + "' isimli SFX bulunamadï¿½!");
+//             Debug.LogWarning("SoundManager: '" + secondSound + "' isimli SFX bulunamad�!");
         }
     }
 

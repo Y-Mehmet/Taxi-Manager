@@ -134,6 +134,7 @@ public class MetroWagon : MonoBehaviour
         var renderer = GetComponentInChildren<Renderer>();
         if (renderer != null)
         {
+            if (renderer.name == "Cargo shell") colorMaterial = FactoryArt.Livery(newColor) ?? colorMaterial;
             if (colorMaterial != null)
             {
                 // Material found in Resources/Materials - use it

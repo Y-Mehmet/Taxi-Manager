@@ -1,4 +1,4 @@
-﻿using UnityEngine;
+using UnityEngine;
 using System.Collections;
 using System.Collections.Generic;
 using GridSystem;
@@ -118,6 +118,7 @@ public class PassengerGroup : MonoBehaviour
         _lastAvailableSlots = AvailableSlots;
         OnAvailableSlotsChanged?.Invoke(_lastAvailableSlots);
 
+        FactoryArt.Sleigh(this);
         SetGroupColor(groupColor);
 
         if (useGridPosition && PassengerGrid.Instance != null)
@@ -401,6 +402,7 @@ public class PassengerGroup : MonoBehaviour
     {
         // Update the property so it holds the correct value
         this.groupColor = color;
+        FactoryArt.Repaint(this);
 
         // Try to load a material from Resources/Materials folder matching the color name
         string materialPath = $"Materials/{color.ToString()}";
@@ -1048,6 +1050,7 @@ public class PassengerGroup : MonoBehaviour
 
         Sequence departureSequence = DOTween.Sequence();
 
+
         // 1. Wait for 0.5 seconds.
         departureSequence.AppendInterval(0.5f);
 
@@ -1065,6 +1068,7 @@ public class PassengerGroup : MonoBehaviour
         departureSequence.Append(transform.DOPath(path, 1.8f, PathType.CatmullRom).SetEase(Ease.InOutSine));
 
         // 3. Deactivate on complete.
+        WinterModels.TakeOff(this,departureSequence);
         departureSequence.OnComplete(() => {
             gameObject.SetActive(false);
         });

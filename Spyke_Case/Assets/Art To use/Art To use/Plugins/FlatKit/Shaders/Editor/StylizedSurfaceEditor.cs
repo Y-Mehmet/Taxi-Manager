@@ -45,7 +45,7 @@ public class StylizedSurfaceEditor : BaseShaderGUI {
         displayName = Regex.Replace(displayName, @" ?\[.*?\]", string.Empty);
         Tooltips.map.TryGetValue(displayName, out string tooltip);
         var guiContent = new GUIContent(displayName, tooltip);
-        if (property.type == MaterialProperty.PropType.Texture) {
+        if (property.propertyType == ShaderPropertyType.Texture) {
             if (!property.name.Contains("_BaseMap")) {
                 EditorGUILayout.Space(15);
             }
@@ -180,7 +180,7 @@ public class StylizedSurfaceEditor : BaseShaderGUI {
             }
 
             if (!skipProperty &&
-                property.type == MaterialProperty.PropType.Color &&
+                property.propertyType == ShaderPropertyType.Color &&
                 property.colorValue == HashColor) {
                 property.colorValue = _target.GetColor(ColorPropertyName);
             }
@@ -194,7 +194,7 @@ public class StylizedSurfaceEditor : BaseShaderGUI {
                 }
             }
 
-            bool hideInInspector = (property.flags & MaterialProperty.PropFlags.HideInInspector) != 0;
+            bool hideInInspector = (property.propertyFlags & ShaderPropertyFlags.HideInInspector) != 0;
             if (!hideInInspector && !skipProperty) {
                 DrawStandard(property);
             }

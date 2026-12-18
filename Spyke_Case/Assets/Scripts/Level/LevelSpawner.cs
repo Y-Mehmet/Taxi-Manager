@@ -1,4 +1,4 @@
-﻿using UnityEngine;
+using UnityEngine;
 
 // Bu script, LevelSpawnSO'dan veriyi okur ve ilgili yÃ¶neticilere daÄŸÄ±tarak level'Ä± kurar.
 public class LevelSpawner : MonoBehaviour
@@ -61,6 +61,7 @@ public class LevelSpawner : MonoBehaviour
     void Start()
     {
         // Ä°lgili yÃ¶neticileri SO'dan gelen veriyle baÅŸlat.
+        FactoryArt.Build(this);
         gridManager.Initialize(levelToSpawn.gridData);
         passengerSpawnManager.Initialize(levelToSpawn.initialPassengerGroups, passengerGroupPrefab, gridManager);
         underpassManager.Initialize(levelToSpawn.underpasses, underpassControllerPrefab, passengerGroupPrefab, gridManager);

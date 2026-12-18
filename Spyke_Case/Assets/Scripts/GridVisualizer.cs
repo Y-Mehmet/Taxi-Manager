@@ -1,4 +1,4 @@
-﻿using UnityEngine;
+using UnityEngine;
 using System.Collections.Generic;
 using GridSystem.Data;
 
@@ -10,6 +10,7 @@ public class GridVisualizer : MonoBehaviour
     public Color gridLineColor = new Color(0.0f, 0.0f, 0.0f, 0.0f);
 
     private GridData gridData;
+    [System.NonSerialized] public bool hasFactoryFloor;
     private Material[] cellTypeMaterials;
     private bool materialsInitialized = false;
 
@@ -71,6 +72,11 @@ public class GridVisualizer : MonoBehaviour
         var renderer = cell.cellCube.GetComponent<Renderer>();
         if (renderer == null) return;
 
+        if (hasFactoryFloor && (cell.cellType == GridCellType.Walkable || cell.cellType == GridCellType.WaitingArea))
+        {
+            renderer.enabled = false;
+            return;
+        }
         if (!materialsInitialized) InitializeMaterials();
 
         int typeIndex = (int)cell.cellType;

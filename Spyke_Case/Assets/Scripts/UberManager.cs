@@ -1,4 +1,4 @@
-﻿using UnityEngine;
+using UnityEngine;
 using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -35,6 +35,7 @@ public class UberManager : MonoBehaviour
     private Queue<MetroWagon> wagonQueue = new Queue<MetroWagon>();
     private LinkedList<GameObject> uberPool = new LinkedList<GameObject>();
     private bool isSequenceRunning = false;
+    private RejectGate gate;
 
     public static event Action<int> OnUberCountChanged;
     public static event Action OnGameOver;
@@ -58,10 +59,12 @@ public class UberManager : MonoBehaviour
         for (int i = 0; i < poolSize; i++)
         {
             GameObject uber = Instantiate(uberPrefab, parkingSpots[i].position, parkingSpots[i].rotation, this.transform);
+            WinterModels.Rival(uber);
             uberPool.AddLast(uber);
         }
 
         // BaÅŸlangÄ±Ã§ durumu: 1. ve 2. aktif, 3. pasif.
+        if(gameObject.scene.name=="AllLevel" && FactoryArt.FinishMaterial())gate=new RejectGate(waitingPoint);
         var first = uberPool.First;
         var second = first.Next;
         var third = second.Next;
@@ -188,6 +191,7 @@ public class UberManager : MonoBehaviour
             }
 
             // Animasyonun bitmesini bekle
+            gate?.Dispatch(uber1_mission.transform,wagonToCollect.wagonColor,sequence);
             yield return sequence.WaitForCompletion();
 
             // --- Animasyon SonrasÄ± MantÄ±k ---

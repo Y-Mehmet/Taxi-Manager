@@ -1,4 +1,4 @@
-﻿using UnityEngine;
+using UnityEngine;
 using System.IO;
 
 /// <summary>
@@ -15,6 +15,7 @@ public static class SaveSystem
     /// <param name="data">Kaydedilecek veri nesnesi.</param>
     public static void Save(SaveGameData data)
     {
+        if (NoelDeneme.TestData != null) return;
         string path = Path.Combine(Application.persistentDataPath, SAVE_FILE_NAME);
         try
         {
@@ -34,6 +35,7 @@ public static class SaveSystem
     /// <returns>YÃ¼klenen veri nesnesi. Dosya yoksa null dÃ¶ner.</returns>
     public static SaveGameData Load()
     {
+        if (NoelDeneme.TestData != null) return NoelDeneme.TestData;
         string path = Path.Combine(Application.persistentDataPath, SAVE_FILE_NAME);
         if (File.Exists(path))
         {

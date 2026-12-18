@@ -1,4 +1,4 @@
-﻿using UnityEngine;
+using UnityEngine;
 using System.Collections.Generic;
 using System.Linq;
 using System;
@@ -218,6 +218,12 @@ public class BoardingManager : MonoBehaviour
                     Sequence sequence = DOTween.Sequence();
                     sequence.Append(wagonTransform.DOMove(passenger.transform.position, 0.5f).SetEase(Ease.InQuad));
                     sequence.Join(wagonTransform.DOScale(Vector3.zero, 0.5f).SetEase(Ease.InQuad));
+                    var gift = wagonTransform.GetComponentInChildren<CargoGlide>();
+                    if (gift)
+                    {
+                        gift.Collect(passenger.transform.position);
+                        sequence.Join(DOVirtual.Float(0f, 1f, .5f, gift.Progress).SetEase(Ease.Linear));
+                    }
                     sequence.OnComplete(() => {
                         availableWagon.gameObject.SetActive(false);
                         /* Debug.Log($"<color=yellow>YÜK ALINDI:</color> {availableWagon.name} yükü animasyon sonunda kaldırıldı."); */
@@ -225,6 +231,7 @@ public class BoardingManager : MonoBehaviour
 
                     // İşçinin (PassengerGroup) kalan kapasitesini bir azalt.
                     passenger.GroupSize--;
+                    WinterModels.Load(passenger,sequence);
                     /* Debug.Log($"<color=lightblue>İŞÇİ GÜNCELLENDİ:</color> {passenger.name} işçisinin kalan kapasitesi: {passenger.GroupSize}"); */
 
                     // Eğer işçinin kapasitesi dolduysa (yani 0'a ulaştıysa), işçiyi de oyundan kaldır.

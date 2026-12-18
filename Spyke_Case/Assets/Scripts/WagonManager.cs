@@ -1,4 +1,4 @@
-﻿using UnityEngine;
+using UnityEngine;
 using System.Collections.Generic;
 using System.Linq;
 
@@ -16,6 +16,7 @@ public class WagonManager : MonoBehaviour
     [Header("Spawn AyarlarÄ±")]
     public Vector3 startSpawnPoint = new Vector3(-3f, 0, 11f);
     public float distanceBetweenWagons = 1f;
+    [SerializeField] private bool useCargoParcels = true;
 
     private void Awake()
     {
@@ -54,6 +55,7 @@ public class WagonManager : MonoBehaviour
             MetroWagon newWagon = Instantiate(wagonPrefab, spawnPos, spawnRot, transform);
             
             // HATA DÃœZELTMESÄ°: Rengi doÄŸrudan atamak yerine public SetColor metodunu kullan.
+            if (useCargoParcels) CargoParcel.Attach(newWagon.transform, distanceBetweenWagons);
             newWagon.SetColor(data.color);
             
             runtimeWagons.Add(newWagon);

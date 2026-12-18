@@ -19,7 +19,12 @@ public sealed class CargoGlide : MonoBehaviour
         route=FactoryArt.Belt;
         shadow=contact;
         heading=9f;
-        Present();
+        if(route){
+            if(!route.TryGetComponent<GiftBeltView>(out var view))
+                view=route.gameObject.AddComponent<GiftBeltView>();
+            view.Register(this);
+            Present(float.PositiveInfinity);
+        }
     }
 
     public void Collect(Vector3 destination)
@@ -42,14 +47,14 @@ public sealed class CargoGlide : MonoBehaviour
             transform.rotation=Quaternion.Euler(-12*arc,heading+42*u,8*arc);
             return;
         }
-        Present();
+
     }
 
     // Map continuous distance along the existing route to the single visible run.
     // No change to the wagon, queue, color or boarding test.
-    void Present()
+    internal float Present(float limit)
     {
-        if(!wagon || !route || route.checkpoints.Count<3 || !ResourceManager.Instance)return;
+        if(flying || !wagon || !route || route.checkpoints.Count<3 || !ResourceManager.Instance)return limit;
         var path=route.checkpoints;
         int last=path.Count-1;
         int end=Mathf.Clamp(wagon.GetCurrentCheckpointIndex(),1,last);
@@ -75,14 +80,17 @@ public sealed class CargoGlide : MonoBehaviour
         float entry=last-ResourceManager.Instance.boardingStartIndex;
         // The offscreen queue still follows the original checkpoints. Reveal
         // each gift at the inlet before it becomes eligible for collection.
-        float ready=Mathf.Clamp01((distance-entry)/Mathf.Max(1,last-entry));
+        float pitch=6.42f/Mathf.Max(1,last-entry);
+        distance=Mathf.Min(limit,distance);
         float reveal=Mathf.SmoothStep(0,1,(distance-entry+.94f)/.90f);
-        float x=3.21f-6.42f*ready+.39f*(1-reveal);
+        float x=3.21f-pitch*Mathf.Max(-1,distance-entry);
         const float z=5.96f;
-        transform.localScale=restScale*(.89f*reveal);
+        transform.localScale=restScale*(Mathf.Min(.78f,pitch/.60f)*reveal);
         float bounce=Mathf.Max(0,carrier.position.y-path[end].position.y);
         transform.position=new Vector3(x,.10f+transform.lossyScale.y*.5f+bounce,z);
         heading=12;
         transform.rotation=Quaternion.Euler(0,heading,0);
+        // Reserve the projected width at 12 degrees plus a small gutter.
+        return distance-Mathf.Min(1,.471f/pitch);
     }
 }

@@ -1,4 +1,4 @@
-﻿using System.Collections.Generic;
+using System.Collections.Generic;
 using UnityEngine;
 
 public class ConveyorBelt : MonoBehaviour
@@ -43,6 +43,8 @@ public class ConveyorBelt : MonoBehaviour
     }
 
 
+    public float TrackSpeed => isPaused || passengerGroupsOnBelt.Count == 0 ? 0f : speed;
+
     void Update()
     {
         if (isPaused) return;
@@ -57,19 +59,14 @@ public class ConveyorBelt : MonoBehaviour
                 continue;
             }
 
-            // Check if the passenger has passed the end point's X coordinate.
-            if (passenger.transform.position.x < endPoint.position.x)
-            {
-                // --- User's Explicit Formula ---
-                // Teleport the passenger to the calculated fixed X, preserving its Y and Z.
-                var currentPos = passenger.transform.position;
-                passenger.transform.position = new Vector3(respawnX, currentPos.y, currentPos.z);
-            }
-            else
-            {
-                // Move passenger to the left (negative X).
-                passenger.transform.position += Vector3.left * speed * Time.deltaTime;
-            }
+            // Retain travel beyond the seam. Snapping to respawnX loses a
+            // different fraction of a frame for each sleigh on each lap.
+            var position = passenger.transform.position;
+            position.x -= speed * Time.deltaTime;
+            float span = respawnX - endPoint.position.x;
+            if (position.x < endPoint.position.x && span > 0f)
+                position.x = respawnX - Mathf.Repeat(endPoint.position.x - position.x, span);
+            passenger.transform.position = position;
         }
     }
 

@@ -129,23 +129,27 @@ public static class FactoryArt
             for(int j=-2;j<=2;j++)
                 m.Box(p.x+j*.229f,.138f,p.z-.992f,.112f,.019f,.133f,j%2==0?White:Hex(0xe32740),.005f,29);
         }
+        if(level.levelToSpawn.underpasses?.Count>0)level.gameObject.AddComponent<WinterPortals>();
         bool lower=level.levelToSpawn.conveyorPassengers?.Count>0;
         if(lower){
             // Deck sits below the moving groups and never intercepts taps.
             m.Box(0,-.098f,-9.10f,12,.15f,1.32f,Ink);
-            for(int i=-18;i<=18;i++)
-                m.Box(i*.295f,-.019f,-9.10f,.278f,.039f,1.10f,Hex(0x344666),.012f);
-            for(int i=-5;i<=5;i++){
-                foreach(int direction in new[]{-1,1})
-                    m.Box(i+.4f,.009f,-9.10f+direction*.088f,.259f,.013f,.059f,
-                          Hex(0x788fad),0,-direction*40);
-            }
+            level.gameObject.AddComponent<WinterTrack>();
             foreach(int side in new[]{-1,1}){
-                float railZ=-9.10f+side*.607f;
-                m.Box(0,.009f,railZ,12,.057f,.10f,Steel,.012f);
-                m.Box(0,.045f,railZ,12,.011f,.033f,Silver);
-                for(int i=-9;i<=9;i++)
-                    m.Box(i*.50f,.058f,railZ,.23f,.018f,.073f,i%2==0?White:Hex(0xdb2846),.005f);
+                float z=-9.10f+side*.61f;
+                m.Box(0,.007f,z,12,.069f,.133f,Ink,.014f);
+                m.Box(0,.046f,z+side*.058f,12,.018f,.031f,Silver);
+                m.Box(0,.046f,z-side*.055f,12,.021f,.026f,Hex(0x64eaff));
+                for(int i=-8;i<=8;i++){
+                    float x=i*.59f;
+                    m.Box(x,.054f,z,.547f,.039f,.078f,Hex(0xbc193b),.012f);
+                    for(int j=-1;j<=1;j++)
+                        m.Box(x+j*.156f,.075f,z,.076f,.011f,.078f,White,.003f,26);
+                    if(i%2!=0)continue;
+                    m.Box(x+.295f,.069f,z,.158f,.083f,.162f,Steel,.025f);
+                    m.Disc(new(x+.295f,.114f,z),.058f,.025f,Amber);
+                    m.Disc(new(x+.295f,.13f,z),.04f,.013f,Hex(0xfff5c2));
+                }
             }
         }
         m.Box(0,-.062f,-10.75f,12,.11f,2.3f,Steel,.03f);

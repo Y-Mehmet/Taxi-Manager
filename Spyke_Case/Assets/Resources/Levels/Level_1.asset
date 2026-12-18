@@ -14,28 +14,28 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   gridData: {fileID: 11400000, guid: 83d622d7c165c5443bc7848147e7cc49, type: 2}
   initialPassengerGroups:
-  - position: {x: 3, y: 4}
+  - position: {x: 3, y: 6}
     direction: {x: -1, y: 0}
     color: 0
-  - position: {x: 3, y: 5}
+  - position: {x: 3, y: 4}
     direction: {x: 1, y: 0}
     color: 1
   underpasses: []
   wagons:
   - color: 0
-    capacity: 0
+    capacity: 1
   - color: 0
-    capacity: 0
+    capacity: 1
   - color: 0
-    capacity: 0
+    capacity: 1
   - color: 0
-    capacity: 0
+    capacity: 1
   - color: 1
-    capacity: 0
+    capacity: 1
   - color: 1
-    capacity: 0
+    capacity: 1
   - color: 1
-    capacity: 0
+    capacity: 1
   - color: 1
-    capacity: 0
+    capacity: 1
   conveyorPassengers: []

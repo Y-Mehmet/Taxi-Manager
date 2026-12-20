@@ -143,6 +143,14 @@ public class SoundManager : MonoBehaviour
 //             Debug.LogWarning("SoundManager: '" + soundType + "' isimli SFX bulunamad�!");
         }
     }
+    public void PlayHarnessBell(AudioSource bell)
+    {
+        if (!bell || !sfxSource || sfxSource.mute || sfxSource.volume <= 0f) return;
+        bell.outputAudioMixerGroup = sfxSource.outputAudioMixerGroup;
+        bell.volume = sfxSource.volume * .38f;
+        bell.Play();
+    }
+
     public void PlayBtnClick()
     {
         if (soundDictionary.TryGetValue(SoundType.btnClick, out AudioClip clip))

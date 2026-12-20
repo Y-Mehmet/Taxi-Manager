@@ -20,7 +20,9 @@ public sealed class WinterMap : MonoBehaviour
     internal static void Depart(int level)=>departure=level;
     Vector2 from,to;
     float elapsed,duration;
-    RectTransform[] trail=new RectTransform[6];
+    RunnerSnow snow;
+    AudioSource bell;
+    int beat;
     RectTransform[] pines=new RectTransform[4];
     RectTransform[] flakes=new RectTransform[25];
     static Vector2 Dock(int i)=>At(i)+new Vector2(At(i).x>1?-209:209,7);
@@ -98,8 +100,10 @@ public sealed class WinterMap : MonoBehaviour
                 }
             }
         }
-        for(int i=0;i<trail.Length;i++)
-            trail[i]=Pic(route,"Star",0,0,25,25,0).rectTransform;
+        snow=new RunnerSnow(route);
+        bell=gameObject.AddComponent<AudioSource>();
+        bell.playOnAwake=false;
+        bell.clip=Resources.Load<AudioClip>("Yule/HarnessBell");
         marker=Rect(route,"Sleigh team",0,0,0,0,0);
         var strap=Pic(marker,null,0,0,80,5);
         strap.color=new Color32(139,41,20,255);
@@ -197,6 +201,7 @@ public sealed class WinterMap : MonoBehaviour
         steps=distance<5?0:Mathf.Clamp(distance/97f,2.4f,5.2f);
         duration=steps==0?.01f:steps*.305f;
         elapsed=0;
+        beat=-1;
         play.text="Play Level "+(i+1);
         levels.SelectLevel(i);
     }
@@ -261,11 +266,15 @@ public sealed class WinterMap : MonoBehaviour
         harness.anchoredPosition=(hitch+collar)*.5f;
         harness.sizeDelta=new Vector2(trace.magnitude,6);
         harness.localRotation=Quaternion.Euler(0,0,Mathf.Atan2(trace.y,trace.x)*Mathf.Rad2Deg);
-        for(int k=0;k<trail.Length;k++){
-            float phase=u-.083f*(k+1);
-            trail[k].anchoredPosition=Flight(Mathf.Max(0,phase))+Vector2.down*34+Vector2.right*10*Mathf.Sin(k*4+u*9);
-            trail[k].localScale=Vector3.one*(phase<=0?0:arc*(1-k*.10f));
+        bool running=u<1 && steps>0;
+        int step=Mathf.FloorToInt(stride-.21f);
+        if(running && step>beat){
+            beat=step;
+            bell.pitch=(step%2==0)?1f:1.065f;
+            if(SoundManager.instance)SoundManager.instance.PlayHarnessBell(bell);
         }
+        Vector2 tail=route.InverseTransformPoint(sleigh.TransformPoint(new Vector3(-62,-48,0)));
+        snow.Tick(tail,facing,running?arc:0,Time.unscaledDeltaTime);
         float h=((RectTransform)transform).rect.height;
         float drift=Mathf.Sin(route.anchoredPosition.y*.003f);
         for(int j=0;j<pines.Length;j++){

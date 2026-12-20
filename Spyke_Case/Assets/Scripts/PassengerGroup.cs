@@ -97,6 +97,12 @@ public class PassengerGroup : MonoBehaviour
     
     private void OnEnable()
     {
+        if (exhaustParticles)
+        {
+            exhaustParticles.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
+            var settings = exhaustParticles.main;
+            settings.playOnAwake = false;
+        }
         InputManager.OnPassengerGroupTapped += HandleTap;
     }
 
@@ -191,20 +197,6 @@ public class PassengerGroup : MonoBehaviour
         UpdateFollowQueue();
         UpdateCheckpointQueue();
 
-        if (isMoving)
-        {
-            if (exhaustParticles != null && !exhaustParticles.isPlaying)
-            {
-                exhaustParticles.Play();
-            }
-        }
-        else
-        {
-            if (exhaustParticles != null && exhaustParticles.isPlaying)
-            {
-                exhaustParticles.Stop();
-            }
-        }
     }
 
     public void TryMoveForwardWithLog()

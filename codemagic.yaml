@@ -3,32 +3,80 @@ workflows:
     name: iOS Build from ZIP
     instance_type: mac_mini_m2
     max_build_duration: 60
+
     environment:
       ios_signing:
         distribution_type: app_store
         bundle_identifier: com.MYGame.com.santa.rush.color.jam
+
     scripts:
       - name: Download and unzip iOS project
         script: |
           set -e
+
           FILE_ID="1OstdcTQH7FIPHn6w90GpIrYqiBHBkA6y"
+
           pip install -q gdown
           gdown "$FILE_ID" -O ios.zip
+
+          echo "Checking ZIP integrity..."
           unzip -tq ios.zip
+
           mkdir -p ios_build
-          unzip -o ios.zip -d ios_build
+          unzip -oq ios.zip -d ios_build
+
+          echo "ZIP extracted successfully"
           ls -la ios_build
+
+      - name: Fix Unity executable permissions
+        script: |
+          set -e
+
+          XCODE_PROJ=$(find ios_build -maxdepth 5 -name "Unity-iPhone.xcodeproj" | head -n 1)
+          test -n "$XCODE_PROJ"
+
+          XCODE_DIR=$(dirname "$XCODE_PROJ")
+          cd "$XCODE_DIR"
+
+          echo "Fixing Unity script permissions..."
+
+          find . -type f -name "*.sh" -exec chmod +x {} \;
+
+          for file in usymtool usymtoolarm64; do
+            if [ -f "$file" ]; then
+              chmod +x "$file"
+            fi
+          done
+
+          echo "Checking executable permissions..."
+          ls -la process_symbols.sh
+          ls -la process_symbols_il2cpp.sh
+          ls -la usymtool
+          ls -la usymtoolarm64
+
+          echo "Permissions fixed successfully"
+
       - name: Build IPA
         script: |
           set -e
+
           XCODE_PROJ=$(find ios_build -maxdepth 5 -name "Unity-iPhone.xcodeproj" | head -n 1)
           test -n "$XCODE_PROJ"
+
           XCODE_DIR=$(dirname "$XCODE_PROJ")
           cd "$XCODE_DIR"
+
+          echo "Applying signing profiles..."
           xcode-project use-profiles
+
+          echo "Building Santa Rush IPA..."
+
           xcode-project build-ipa \
             --project "Unity-iPhone.xcodeproj" \
             --scheme "Unity-iPhone"
+
+          echo "IPA build completed successfully!"
+
     artifacts:
       - ios_build/**/build/ios/ipa/*.ipa
       - /tmp/xcodebuild_logs/*.log

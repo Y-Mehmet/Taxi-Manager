@@ -4,6 +4,9 @@ workflows:
     instance_type: mac_mini_m2
     max_build_duration: 60
 
+    integrations:
+      app_store_connect: SuntaRush
+
     environment:
       ios_signing:
         distribution_type: app_store
@@ -80,3 +83,9 @@ workflows:
     artifacts:
       - ios_build/**/build/ios/ipa/*.ipa
       - /tmp/xcodebuild_logs/*.log
+
+    publishing:
+      app_store_connect:
+        auth: integration
+        submit_to_testflight: false
+        submit_to_app_store: false

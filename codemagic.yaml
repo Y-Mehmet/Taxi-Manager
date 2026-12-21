@@ -12,12 +12,21 @@ workflows:
         script: |
           set -e
           FILE_ID="1OstdcTQH7FIPHn6w90GpIrYqiBHBkA6y"
-          curl -L -c /tmp/cookies.txt -s "https://drive.google.com/uc?export=download&id=${FILE_ID}" -o ios.zip
+          curl -L -c /tmp/cj.txt -b /tmp/cj.txt -s "https://drive.google.com/uc?export=download&id=${FILE_ID}" -o ios.zip
           if ! unzip -tq ios.zip >/dev/null 2>&1; then
-            TOKEN=$(python3 -c 'import re; txt=open("/tmp/cookies.txt", errors="ignore").read(); m=re.search(r"download_warning[^=]*=\s*([^\s]+)", txt) or re.search(r"confirm=([0-9A-Za-z_]+)", txt); print(m.group(1) if m else "")')
-            if [ -n "$TOKEN" ]; then
-              curl -L -b /tmp/cookies.txt "https://drive.google.com/uc?export=download&confirm=${TOKEN}&id=${FILE_ID}" -o ios.zip
-            fi
+            python3 - <<'EOF' > /tmp/dl_url.txt
+    import re, urllib.parse
+    html = open("ios.zip", "r", errors="ignore").read()
+    m = re.search(r'action="([^"]*drive\.usercontent\.google\.com/download[^"]*)"', html)
+    if not m:
+        raise SystemExit(1)
+    url = m.group(1).replace("&amp;", "&")
+    params = dict(re.findall(r'name="([^"]+)"\s+value="([^"]*)"', html))
+    sep = "&" if "?" in url else "?"
+    print(url + sep + urllib.parse.urlencode(params))
+    EOF
+            URL=$(cat /tmp/dl_url.txt)
+            curl -L -c /tmp/cj.txt -b /tmp/cj.txt "$URL" -o ios.zip
           fi
           unzip -tq ios.zip
           mkdir -p ios_build
@@ -26,7 +35,7 @@ workflows:
       - name: Build IPA
         script: |
           set -e
-          XCODE_PROJ=$(find ios_build -maxdepth 4 -name "Unity-iPhone.xcodeproj" | head -n 1)
+          XCODE_PROJ=$(find ios_build -maxdepth 5 -name "Unity-iPhone.xcodeproj" | head -n 1)
           test -n "$XCODE_PROJ"
           XCODE_DIR=$(dirname "$XCODE_PROJ")
           cd "$XCODE_DIR"

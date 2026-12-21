@@ -1,0 +1,35 @@
+workflows:
+  ios-zip-build:
+    name: iOS Build from ZIP
+    instance_type: mac_mini_m2
+    max_build_duration: 60
+    environment:
+      ios_signing:
+        distribution_type: app_store
+        bundle_identifier: com.MYGame.com.santa.rush.color.jam
+    scripts:
+      - name: Download and unzip iOS project
+        script: |
+          set -e
+          FILE_ID="1OstdcTQH7FIPHn6w90GpIrYqiBHBkA6y"
+          curl -L -c /tmp/cookies.txt -s "https://drive.google.com/uc?export=download&id=${FILE_ID}" -o ios.zip
+          if ! unzip -tq ios.zip >/dev/null 2>&1; then
+            CODE=$(awk '/confirm=/ {match($0, /confirm=([0-9A-Za-z_]+)/, a); print a[1]}' /tmp/cookies.txt)
+            curl -L -b /tmp/cookies.txt "https://drive.google.com/uc?export=download&confirm=${CODE}&id=${FILE_ID}" -o ios.zip
+          fi
+          mkdir -p ios_build
+          unzip -o ios.zip -d ios_build
+          ls -la ios_build
+      - name: Build IPA
+        script: |
+          set -e
+          XCODE_PROJ=$(find ios_build -maxdepth 3 -name "Unity-iPhone.xcodeproj" | head -n 1)
+          XCODE_DIR=$(dirname "$XCODE_PROJ")
+          cd "$XCODE_DIR"
+          xcode-project use-profiles
+          xcode-project build-ipa \
+            --project "Unity-iPhone.xcodeproj" \
+            --scheme "Unity-iPhone"
+    artifacts:
+      - ios_build/**/build/ios/ipa/*.ipa
+      - /tmp/xcodebuild_logs/*.log

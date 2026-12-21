@@ -14,9 +14,12 @@ workflows:
           FILE_ID="1OstdcTQH7FIPHn6w90GpIrYqiBHBkA6y"
           curl -L -c /tmp/cookies.txt -s "https://drive.google.com/uc?export=download&id=${FILE_ID}" -o ios.zip
           if ! unzip -tq ios.zip >/dev/null 2>&1; then
-            CODE=$(awk '/confirm=/ {match($0, /confirm=([0-9A-Za-z_]+)/, a); print a[1]}' /tmp/cookies.txt)
-            curl -L -b /tmp/cookies.txt "https://drive.google.com/uc?export=download&confirm=${CODE}&id=${FILE_ID}" -o ios.zip
+            TOKEN=$(python3 -c 'import re; txt=open("/tmp/cookies.txt", errors="ignore").read(); m=re.search(r"download_warning[^=]*=\s*([^\s]+)", txt) or re.search(r"confirm=([0-9A-Za-z_]+)", txt); print(m.group(1) if m else "")')
+            if [ -n "$TOKEN" ]; then
+              curl -L -b /tmp/cookies.txt "https://drive.google.com/uc?export=download&confirm=${TOKEN}&id=${FILE_ID}" -o ios.zip
+            fi
           fi
+          unzip -tq ios.zip
           mkdir -p ios_build
           unzip -o ios.zip -d ios_build
           ls -la ios_build

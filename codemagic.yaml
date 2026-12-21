@@ -12,22 +12,8 @@ workflows:
         script: |
           set -e
           FILE_ID="1OstdcTQH7FIPHn6w90GpIrYqiBHBkA6y"
-          curl -L -c /tmp/cj.txt -b /tmp/cj.txt -s "https://drive.google.com/uc?export=download&id=${FILE_ID}" -o ios.zip
-          if ! unzip -tq ios.zip >/dev/null 2>&1; then
-            python3 - <<'EOF' > /tmp/dl_url.txt
-    import re, urllib.parse
-    html = open("ios.zip", "r", errors="ignore").read()
-    m = re.search(r'action="([^"]*drive\.usercontent\.google\.com/download[^"]*)"', html)
-    if not m:
-        raise SystemExit(1)
-    url = m.group(1).replace("&amp;", "&")
-    params = dict(re.findall(r'name="([^"]+)"\s+value="([^"]*)"', html))
-    sep = "&" if "?" in url else "?"
-    print(url + sep + urllib.parse.urlencode(params))
-    EOF
-            URL=$(cat /tmp/dl_url.txt)
-            curl -L -c /tmp/cj.txt -b /tmp/cj.txt "$URL" -o ios.zip
-          fi
+          pip install -q gdown
+          gdown --id "$FILE_ID" -O ios.zip
           unzip -tq ios.zip
           mkdir -p ios_build
           unzip -o ios.zip -d ios_build

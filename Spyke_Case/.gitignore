@@ -104,4 +104,4 @@ ios-cert/
 *.cer
 *.pem
 *.mobileprovision
-Spyke_Case/ios/
+ios/

@@ -61,6 +61,11 @@ public class SoundManager : MonoBehaviour
         return false;
            
     }
+    AudioClip bump;
+    public void AntlerBump(){
+        if(!bump)bump=Resources.Load<AudioClip>("AntlerBump");
+        if(bump && sfxSource)sfxSource.PlayOneShot(bump,.7f);
+    }
     private void Start()
     {
 

@@ -131,7 +131,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void UnityEngine__RenderAs2DModule__SFR_Regis
 #pragma clang diagnostic ignored "-Winvalid-offsetof"
 #pragma clang diagnostic ignored "-Wunused-variable"
 #endif
-// Method Definition Index: 66363
+// Method Definition Index: 66367
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void EmbeddedAttribute__ctor_mEB803648DF667ECA50D661689CE20CD75239CD41 (EmbeddedAttribute_tBA2613C80CE04CDD5F0D03723A7454296C10BA5B* __this, const RuntimeMethod* method) 
 {
 	//<source_info:<no-source>:1>
@@ -148,7 +148,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void EmbeddedAttribute__ctor_mEB803648DF667EC
 #pragma clang diagnostic ignored "-Winvalid-offsetof"
 #pragma clang diagnostic ignored "-Wunused-variable"
 #endif
-// Method Definition Index: 66364
+// Method Definition Index: 66368
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void RefSafetyRulesAttribute__ctor_m566490389527EEBD269F3F860BDD72D500E5CF83 (RefSafetyRulesAttribute_t7175D017D5CC9763D764EF7407C5FB6683C4D75D* __this, int32_t ___0_p, const RuntimeMethod* method) 
 {
 	//<source_info:<no-source>:1>
@@ -167,7 +167,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void RefSafetyRulesAttribute__ctor_m566490389
 #pragma clang diagnostic ignored "-Winvalid-offsetof"
 #pragma clang diagnostic ignored "-Wunused-variable"
 #endif
-// Method Definition Index: 66365
+// Method Definition Index: 66369
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void __UnityModuleInitialization_Initialize_m6F9E981B8A6FFBC431F315E651EEC0D313EA1D33 (const RuntimeMethod* method) 
 {
 	{
@@ -185,7 +185,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void __UnityModuleInitialization_Initialize_m
 #pragma clang diagnostic ignored "-Winvalid-offsetof"
 #pragma clang diagnostic ignored "-Wunused-variable"
 #endif
-// Method Definition Index: 66366
+// Method Definition Index: 66370
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR RuntimeObject* UnityEngine__RenderAs2DModule__SFR_FLQJY_mCDD5AF61DC973D25B0D81D403D3124A8D5181E20 (const RuntimeMethod* method) 
 {
 	//<source_info:<no-source>:1>
@@ -193,7 +193,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR RuntimeObject* UnityEngine__RenderAs2DModule_
 		return NULL;
 	}
 }
-// Method Definition Index: 66367
+// Method Definition Index: 66371
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void UnityEngine__RenderAs2DModule__SFR_F4B7h_mF58B7C4145A38CAC18E6DBBE52D85D9496513887 (const RuntimeMethod* method) 
 {
 	//<source_info:<no-source>:1>
@@ -201,7 +201,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void UnityEngine__RenderAs2DModule__SFR_F4B7h
 		return;
 	}
 }
-// Method Definition Index: 66368
+// Method Definition Index: 66372
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void UnityEngine__RenderAs2DModule__SFR_Register_m4FF340C44F7DAE8AC7CF0BE0E9A2BD458D018921 (const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -254,7 +254,7 @@ IL_002a:
 		return;
 	}
 }
-// Method Definition Index: 66369
+// Method Definition Index: 66373
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void UnityEngine__RenderAs2DModule__SFR_RegisterLifecycleMethod_m16BD6127AA3F56CF1F37AE8F0B9ABED84E004487 (const RuntimeMethod* method) 
 {
 	{
@@ -272,7 +272,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void UnityEngine__RenderAs2DModule__SFR_Regis
 #pragma clang diagnostic ignored "-Winvalid-offsetof"
 #pragma clang diagnostic ignored "-Wunused-variable"
 #endif
-// Method Definition Index: 66370
+// Method Definition Index: 66374
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void RenderAs2DUtil_InitializeCanRenderAs2D_mE5CB68451AF6AE5EBC965EE700A067DA8CF5EEA5 (const RuntimeMethod* method) 
 {
 	//<source_info:<no-source>:1>
@@ -282,7 +282,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void RenderAs2DUtil_InitializeCanRenderAs2D_m
 	_il2cpp_icall_func = (RenderAs2DUtil_InitializeCanRenderAs2D_mE5CB68451AF6AE5EBC965EE700A067DA8CF5EEA5_ftn)il2cpp_codegen_resolve_icall ("UnityEngine.RenderAs2DUtil::InitializeCanRenderAs2D()");
 	_il2cpp_icall_func();
 }
-// Method Definition Index: 66371
+// Method Definition Index: 66375
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void RenderAs2DUtil_DisposeCanRenderAs2D_mBCFB3191DF91EBE61CF3A915D17EA2B0121B2997 (const RuntimeMethod* method) 
 {
 	//<source_info:<no-source>:1>
@@ -295,7 +295,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void RenderAs2DUtil_DisposeCanRenderAs2D_mBCF
 #ifdef __clang__
 #pragma clang diagnostic pop
 #endif
-// Method Definition Index: 66367
+// Method Definition Index: 66371
 IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR void UnityEngine__RenderAs2DModule__SFR_F4B7h_mF58B7C4145A38CAC18E6DBBE52D85D9496513887_inline (const RuntimeMethod* method) 
 {
 	//<source_info:<no-source>:1>

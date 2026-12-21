@@ -78,7 +78,7 @@ public class AbilityManager : MonoBehaviour
     /// </summary>
     /// <param name="type">Ability tipi</param>
     /// <param name="cost">Maliyet</param>
-    /// <param name="worldPosition">Animasyonun baÅYlayacaÄYÄ± pozisyon (opsiyonel)</param>
+    /// <param name="worldPosition">Animasyonun baï¿½Ylayacaï¿½YÄ± pozisyon (opsiyonel)</param>
     public bool BuyAndUseAbility(AbilityType type, int cost, Vector3? worldPosition = null)
     {
         // Show animation if position is provided
@@ -236,8 +236,21 @@ public class AbilityManager : MonoBehaviour
         selectedPassenger.TryUniversalMove();
     }
 
+    public bool LassoSelecting=>IsCraneModeActive;
+    public bool LassoActive => IsCraneModeActive || casting;
+    bool casting;
+    public static bool CanPull(PassengerGroup p) => p && p.isActiveAndEnabled && !p.Moving && p.GroupSize>0 && StopManager.Instance && StopManager.Instance.GetOccupiedStops().ContainsValue(p);
+    public static bool HasTarget(){
+        if(!StopManager.Instance)return false;
+        foreach(var p in StopManager.Instance.GetOccupiedStops().Values)if(CanPull(p))return true;
+        return false;
+    }
+    void Update(){
+        if(IsCraneModeActive && !HasTarget())CancelAbilityMode();
+    }
     private void EnterCraneMode()
     {
+        if(casting||!HasTarget())return;
         CancelAbilityMode(); // Cancel any other active modes first
         IsCraneModeActive = true;
         InputManager.OnPassengerGroupTapped += OnPassengerSelectedForCrane;
@@ -253,7 +266,38 @@ public class AbilityManager : MonoBehaviour
             return;
         }
 
-        bool isAtStop = StopManager.Instance.GetOccupiedStops().ContainsValue(selectedPassenger);
+        if(!CanPull(selectedPassenger)||casting)return;
+        CancelAbilityMode();
+        StartCoroutine(CastLasso(selectedPassenger));
+    }
+    System.Collections.IEnumerator CastLasso(PassengerGroup selectedPassenger){
+        casting=true;
+        try{
+            var line=SleighGuide.Cast(selectedPassenger);
+            yield return new WaitForSeconds(.32f);
+            if(!CanPull(selectedPassenger)||!GameManager.Instance||GameManager.Instance.CurrentState!=GameManager.GameState.Playing||!NorthPole.Use(AbilityType.RemoveWagons)){
+                if(line)Destroy(line);
+                yield break;
+            }
+            if(AbilityUsageTracker.Instance)AbilityUsageTracker.Instance.OnAbilityUsed(AbilityType.RemoveWagons);
+            if(selectedPassenger.OriginUnderpass || selectedPassenger.fromConveyor){
+                StopManager.Instance.EvictPassenger(selectedPassenger);
+                var model=selectedPassenger.modelTransform;
+                Vector3 old=model.localPosition,start=model.position;
+                Vector3 finish=selectedPassenger.OriginUnderpass?selectedPassenger.OriginUnderpass.transform.position:new Vector3(start.x,0,-9.1f);
+                for(float time=0;time<.42f;time+=Time.deltaTime){
+                    float t=time/.42f;
+                    model.position=Vector3.Lerp(start,finish,Mathf.SmoothStep(0,1,t))+Vector3.up*(.6f*Mathf.Sin(t*Mathf.PI));
+                    yield return null;
+                }
+                model.localPosition=old;
+            }
+            Recall(selectedPassenger);
+            yield return new WaitForSeconds(.46f);
+        }finally{casting=false;}
+    }
+    void Recall(PassengerGroup selectedPassenger){
+        bool isAtStop = selectedPassenger!=null;
 
         if (isAtStop)
         {
@@ -355,6 +399,8 @@ public class AbilityManager : MonoBehaviour
 
     public bool IsAbilityAvailable(AbilityType type)
     {
+        if(casting && type==AbilityType.RemoveWagons)return false;
+        if(type==AbilityType.RemoveWagons)return HasTarget();
         switch (type)
         {
             case AbilityType.AddNewStop:

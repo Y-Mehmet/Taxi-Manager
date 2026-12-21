@@ -33655,7 +33655,7 @@ IL_0034:
 		return;
 	}
 }
-// Method Definition Index: 58278
+// Method Definition Index: 58285
 IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR int32_t UnsafeUtility_SizeOf_TisTouchState_tB05024FB4BCE85BAB82D2224AD4BF1E8B4589A97_m78E10AF537B2D423CD2CD837F1F1D9604F043039_inline (const RuntimeMethod* method) 
 {
 	{
@@ -33699,7 +33699,7 @@ IL_0006:
 		return L_3;
 	}
 }
-// Method Definition Index: 64378
+// Method Definition Index: 64386
 IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR int32_t UnsafeUtilityInternal_SizeOf_TisTouchState_tB05024FB4BCE85BAB82D2224AD4BF1E8B4589A97_m44B5900B801CAA7EF0E3F9FC75B1E025185A74C4_inline (const RuntimeMethod* method) 
 {
 	{

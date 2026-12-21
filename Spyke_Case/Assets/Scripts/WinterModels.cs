@@ -7,12 +7,14 @@ internal static class WinterModels
     static readonly Color gold=Hex(0xffbd31), dark=Hex(0x121932), cream=Hex(0xffe8b7),
         red=Hex(0xee172b), snow=Hex(0xfffbf0), brown=Hex(0xb85b24), oak=Hex(0x693419),
         fur=Hex(0xe69049), coal=Hex(0x140f1c),claret=Hex(0x950e28);
-    static Mesh santa, arrow, present, rival, head, darkHead, feet, mitt, trail, torso, darkTorso, lines;
-    public static Mesh Sled(bool black)
+    static Mesh frostyHead,frostyBody;
+    static Mesh[] outfits=new Mesh[4],gloves=new Mesh[4];
+    static Mesh arrow, present, rival, head, darkHead, feet, mitt, trail, torso, darkTorso, lines;
+    public static Mesh Sled(bool black,bool aurora=false)
     {
         var m=new FactoryMesh{CoachPaint=true};
         var enamel=black?Hex(0x101729):Paint;
-        var trim=black?Hex(0xc5dcff):gold;
+        var trim=black?Hex(0xc5dcff):aurora?Hex(0x46fffe):gold;
         // A rigid coach box, recessed deck and brass runner hardware.
         m.Box(0,.103f,-.164f,.63f,.105f,.534f,dark);
         m.Box(0,.185f,-.164f,.674f,.163f,.578f,enamel,.013f);
@@ -44,9 +46,9 @@ internal static class WinterModels
         return m.Finish(black?"Rival sled":"Gift sleigh");
     }
 
-    static Mesh Body(bool black){
+    static Mesh Body(bool black,bool winter=false){
         var m=new FactoryMesh();
-        Color coat=black?Hex(0x38354a):brown;
+        Color coat=black?Hex(0x38354a):winter?Hex(0xfff4dd):brown;
         m.Soft(new(0,.202f,.259f),new(.119f,.115f,.174f),coat,12);
         m.Soft(new(0,.254f,.352f),new(.108f,.124f,.095f),cream,12);
         m.Soft(new(0,.286f,.319f),new(.138f,.048f,.131f),black?claret:Hex(0x007c62),12);
@@ -66,11 +68,11 @@ internal static class WinterModels
         return m.Finish("Leather reins");
     }
 
-    static Mesh DeerFace(bool black)
+    static Mesh DeerFace(bool black,bool winter=false)
     {
         var m=new FactoryMesh();
         Color coat=black?Hex(0x47465e):brown;
-        Color caramel=black?Hex(0x777689):fur;
+        Color caramel=black?Hex(0x777689):winter?Hex(0xbde6ff):fur;
         Color horn=black?Hex(0xd3e4ff):Hex(0x69341d);
         m.Soft(new(0,.058f,0),new(.161f,.145f,.142f),coat,16);
         m.Soft(new(0,.071f,.051f),new(.156f,.125f,.111f),caramel,14);
@@ -102,7 +104,14 @@ internal static class WinterModels
         return m.Finish("Diagonal hooves");
     }
 
-    static Mesh Santa()
+    static void HatStar(FactoryMesh m,Vector3 center,float size){
+        m.Soft(center,Vector3.one*(size*.52f),gold,10);
+        for(int k=0;k<5;k++){
+            float a=k*Mathf.PI*.4f;
+            m.Tube(gold,size*.34f,.004f,center,center+new Vector3(0,Mathf.Cos(a),Mathf.Sin(a))*size);
+        }
+    }
+    static Mesh Santa(Color red,int style)
     {
         var m=new FactoryMesh();
         var skin=Hex(0xffb082);
@@ -127,9 +136,44 @@ internal static class WinterModels
             m.Soft(new(0,.37f,s*.164f),new(.05f,.074f,.05f),snow,10);
         }
         m.Soft(new(.209f,.333f,0),new(.048f,.043f,.052f),Hex(0xff9276),12);
-        m.Soft(new(0,.493f,0),new(.177f,.129f,.178f),red,16);
-        m.Tube(red,.107f,.027f,new Vector3(-.056f,.548f,0),new(-.088f,.601f,.081f),new(-.11f,.611f,.161f),new(-.124f,.549f,.257f));
-        m.Soft(new(-.123f,.517f,.26f),new(.071f,.071f,.071f),snow,12);
+        if(style==0){
+            m.Soft(new(0,.493f,0),new(.177f,.129f,.178f),red,16);
+            m.Tube(red,.107f,.027f,new Vector3(-.056f,.548f,0),new(-.088f,.601f,.081f),new(-.11f,.611f,.161f),new(-.124f,.549f,.257f));
+            m.Soft(new(-.123f,.517f,.26f),new(.071f,.071f,.071f),snow,12);
+        }else if(style==1){
+            // Stacked pine boughs, cranberry ornaments and a golden tree topper.
+            for(int i=0;i<3;i++){
+                float radius=.217f-i*.046f, y=.49f+i*.079f;
+                m.Tube(i==1?Hex(0x03905a):Hex(0x0db779),radius,.026f,new Vector3(0,y,0),new(0,y+.156f,0));
+                for(int k=0;k<10;k++){
+                    float a=k*.628319f+i*.32f;
+                    var dir=new Vector3(Mathf.Cos(a),0,Mathf.Sin(a));
+                    m.Soft(Vector3.up*y+dir*(radius-.041f),new(.062f,.032f,.063f),Hex(0x087548),8);
+                    if(k%2==0)m.Soft(Vector3.up*(y+.012f)+dir*radius,Vector3.one*.029f,k%4==0?Hex(0xff2845):gold,9);
+                }
+            }
+            HatStar(m,new(0,.823f,0),.093f);
+        }else if(style==2){
+            m.Tube(Hex(0x182171),.203f,.025f,new Vector3(0,.472f,0),new(-.02f,.607f,.02f),new(-.04f,.736f,.104f),new(-.021f,.745f,.254f));
+            m.Soft(new(0,.494f,0),new(.212f,.04f,.21f),gold,16);
+            HatStar(m,new(.149f,.588f,.038f),.062f);
+            HatStar(m,new(.099f,.663f,.088f),.032f);
+            for(int k=0;k<10;k++){
+                float a=k*.47f-.53f;
+                m.Soft(new(-.02f,.677f+.081f*Mathf.Cos(a),.259f-.076f*Mathf.Sin(a)),Vector3.one*(.009f+.035f*Mathf.Sin(k*.349f)),gold,9);
+            }
+        }else{
+            m.Soft(new(0,.553f,0),new(.19f,.149f,.19f),red,18);
+            m.Soft(new(0,.514f,0),new(.225f,.055f,.225f),gold,20);
+            for(int i=0;i<8;i++){
+                float a=i*.785398f;
+                Vector3 d=new(Mathf.Cos(a),0,Mathf.Sin(a));
+                Vector3 tip=Vector3.up*(i%2==0?.733f:.666f)+d*.216f;
+                m.Tube(gold,.068f,.014f,Vector3.up*.525f+d*.17f,tip);
+                m.Soft(tip,Vector3.one*.032f,cream,10);
+                m.Gem(.22f*d.x,.542f,.22f*d.z,.035f,.047f,.035f,i%2==0?Hex(0x14f6fc):Hex(0xff2465));
+            }
+        }
         m.Soft(new(0,.445f,0),new(.206f,.059f,.199f),snow,18);
         m.Tube(red,.071f,.049f,new Vector3(.005f,.196f,.134f),new(.053f,.146f,.205f),new(.173f,.198f,.21f));
         m.Soft(new(.16f,.195f,.208f),new(.04f,.063f,.061f),snow);
@@ -137,7 +181,7 @@ internal static class WinterModels
         return m.Finish("Noel Baba");
     }
 
-    static Mesh Mitten(){
+    static Mesh Mitten(Color red){
         var m=new FactoryMesh();
         m.Tube(red,.074f,.053f,Vector3.zero,new(.017f,.088f,-.06f),new(.042f,.191f,-.078f));
         m.Soft(new(.044f,.188f,-.079f),new(.068f,.034f,.07f),snow,12);
@@ -163,8 +207,11 @@ internal static class WinterModels
         var mat=FactoryArt.FinishMaterial();
         if(!torso)torso=Body(false);
         if(black && !darkTorso)darkTorso=Body(true);
-        var animal=FactoryArt.Place(sled,black?darkTorso:torso,mat).transform;
-        var face=FactoryArt.Place(animal,black?darkHead:head,mat).transform;
+        bool frosty=!black && NorthPole.Equipped(1);
+        if(frosty && !frostyHead)frostyHead=DeerFace(false,true);
+        if(frosty && !frostyBody)frostyBody=Body(false,true);
+        var animal=FactoryArt.Place(sled,black?darkTorso:frosty?frostyBody:torso,mat).transform;
+        var face=FactoryArt.Place(animal,black?darkHead:frosty?frostyHead:head,mat).transform;
         face.localPosition=new Vector3(0,.319f,.324f);
         var a=FactoryArt.Place(animal,feet,mat).transform;
         var b=FactoryArt.Place(animal,feet,mat).transform;
@@ -233,12 +280,17 @@ internal static class WinterModels
     {
         var sled=group.modelTransform?group.modelTransform.Find("Gift sleigh"):null;
         if(!sled)return;
-        if(!santa)santa=Santa();
+        int style=NorthPole.Equipped(0)?1:NorthPole.Equipped(3)?2:NorthPole.Equipped(4)?3:0;
+        Color coat=style==1?Hex(0x069452):style==2?Hex(0x3863ec):style==3?Hex(0x971bdd):red;
+        if(!outfits[style])outfits[style]=Santa(coat,style);
+        var santa=outfits[style];
         var driver=FactoryArt.Place(sled,santa,FactoryArt.FinishMaterial()).transform;
+        SleighSparkles.Track(sled.parent,driver);
         driver.localRotation=Quaternion.Euler(0,-15,29);
         driver.localPosition=new Vector3(0,.34f,-.038f);
         driver.localScale=Vector3.zero;
-        if(!mitt)mitt=Mitten();
+        if(!gloves[style])gloves[style]=Mitten(coat);
+        var mitt=gloves[style];
         var arm=FactoryArt.Place(driver,mitt,FactoryArt.FinishMaterial()).transform;
         arm.localPosition=new Vector3(.012f,.195f,-.149f);
         arm.localRotation=Quaternion.Euler(-47,0,0);

@@ -64,6 +64,15 @@ public class ResourceManager : MonoBehaviour
     {
         if (data == null) return;
         
+        if (!data.winterMigrated) {
+            // Retire the old perks and return their star budget once.
+            int earned=0;
+            if(data.levelStarsCount!=null)foreach(int score in data.levelStarsCount)earned+=score;
+            data.totalStarsEarned=Mathf.Max(data.totalStarsEarned,earned);
+            data.activeTaxJoker=data.activeRepairJoker=0;
+            data.jokerRemainingGames?.Clear();
+            data.winterMigrated=true;
+        }
         CurrentCoins = data.coinCount;
         CurrentLevel = data.levelIndex;
         MaxOpenedLevel = data.maxOpenedLevel;

@@ -9,8 +9,14 @@ internal static class WinterIcons
     public static Sprite Get(string key)
     {
         if(cache.TryGetValue(key,out var prior) && prior)return prior;
+        var sheet=Resources.Load<Texture2D>("RushTools");
+        if(sheet){
+            int quadrant=key=="AddPark"?0:key=="Flasher"?1:key=="Tow"?2:3;
+            int w=sheet.width/2,h=sheet.height/2;
+            return cache[key]=Sprite.Create(sheet,new Rect((quadrant%2)*w,(1-quadrant/2)*h,w,h),Vector2.one*.5f,100,0,SpriteMeshType.FullRect);
+        }
         if(key=="Flasher")return cache[key]=YuleUI.SpriteFor("FlyingSleigh");
-        var baked=Resources.Load<Texture2D>("SnowTool"+key);
+        var baked=key=="Tow"?null:Resources.Load<Texture2D>("SnowTool"+key);
         if(baked)return cache[key]=Sprite.Create(baked,new Rect(0,0,baked.width,baked.height),Vector2.one*.5f);
         // Fallback for projects with only the original UI resources.
         const int n=128;
@@ -38,7 +44,20 @@ internal static class WinterIcons
             Stroke(x,y,x2,y2,10,c);
             Stroke(x2-16,y2+16,x2,y2,9,c);Stroke(x2-16,y2-16,x2,y2,9,c);
         }
-        if(key=="AddPark"){
+        if(key=="Tow"){
+            for(int k=0;k<3;k++){
+                float w=9-2*k;
+                var c=k==0?dark:k==1?Hex(0xbf5516):Hex(0xffd35e);
+                Stroke(60,47,39,20,w,c);Stroke(39,20,15,30,w,c);
+                for(int j=0;j<48;j++){
+                    float t=j*Mathf.PI/24;
+                    Vector2 P(float angle)=>new Vector2(68+41*Mathf.Cos(angle)+9*Mathf.Sin(angle),76+32*Mathf.Sin(angle));
+                    var p=P(t);var b=P(t+.14f);
+                    Stroke(p.x,p.y,b.x,b.y,w,k==2&&j%3==0?Hex(0xf69921):c);
+                }
+            }
+            Stroke(48,45,63,34,10,dark);Stroke(48,46,63,35,7,red);
+        }else if(key=="AddPark"){
             Stroke(22,27,74,27,15,dark); Stroke(20,34,74,34,14,steel);
             Stroke(37,73,71,73,36,dark); Stroke(37,79,71,79,35,blue);
             Stroke(40,55,40,101,7,white);Stroke(40,100,62,100,7,white);

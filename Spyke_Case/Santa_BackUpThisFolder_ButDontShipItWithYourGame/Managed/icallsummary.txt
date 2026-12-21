@@ -1186,7 +1186,6 @@ UnityEngine.ObjectDispatcher::EnableTypeTracking
 UnityEngine.ObjectDispatcher::SetMaxDispatchHistoryFramesCount
 UnityEngine.ObjectGUIState::Internal_Create
 UnityEngine.ObjectGUIState::Internal_Destroy
-UnityEngine.ParticleSystem::get_isPlaying_Injected
 UnityEngine.ParticleSystem::GetParticles_Injected
 UnityEngine.ParticleSystem::GetParticleCurrentSize_Injected
 UnityEngine.ParticleSystem::Emit_Internal_Injected
@@ -1227,6 +1226,7 @@ UnityEngine.Physics::Internal_RaycastAll_Injected
 UnityEngine.Physics::SendOnCollisionEnter_Injected
 UnityEngine.Physics::SendOnCollisionExit_Injected
 UnityEngine.Physics::SendOnCollisionStay_Injected
+UnityEngine.Physics::SyncTransforms
 UnityEngine.Physics2D::get_queriesHitTriggers
 UnityEngine.Physics2D::GetRayIntersectionAll_Internal_Injected
 UnityEngine.PhysicsScene::Internal_Raycast_Injected
@@ -2134,8 +2134,8 @@ UnityEngine.Transform::FindRelativeTransformWithPath_Injected
 UnityEngine.Transform::GetChild_Injected
 UnityEngine.Transform::GetParent_Injected
 UnityEngine.Transform::GetRoot_Injected
-UnityEngine.Transform::Internal_LookAt_Injected
 UnityEngine.Transform::InverseTransformPoint_Injected
+UnityEngine.Transform::InverseTransformVector_Injected
 UnityEngine.Transform::RotateAroundInternal_Injected
 UnityEngine.Transform::SetAsFirstSibling_Injected
 UnityEngine.Transform::SetAsLastSibling_Injected

@@ -5,12 +5,12 @@ using static YuleUI;
 
 public sealed class WinterLesson : MonoBehaviour
 {
-    static readonly string[] Names={"Extra Bay","Flying Sleigh","Tow","Shuffle"};
+    static readonly string[] Names={"Extra Bay","Flying Sleigh","Lasso","Shuffle"};
     static readonly string[] Keys={"AddPark","Flasher","Tow","Shuffle"};
     static readonly string[] Before={
         "All bays full? Open one more loading bay for a sleigh.",
         "Pick a sleigh and watch it fly to a free loading bay!",
-        "Choose a parked sleigh to send it back and free its bay.",
+        "Throw a lasso at a parked sleigh to pull it back and free its bay.",
         "Mix the gift colors on the belt to find a better match."
     };
     static readonly string[] After={

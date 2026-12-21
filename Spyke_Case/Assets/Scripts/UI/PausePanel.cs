@@ -46,17 +46,7 @@ public class PausePanel : MonoBehaviour
     
     private void OnRestartClicked()
     {
-        // Refund booster cost if used (player is restarting mid-game)
-        if (GameManager.Instance != null && GameManager.Instance.CurrentInvoice != null)
-        {
-            int boosterCost = GameManager.Instance.CurrentInvoice.boosterCost;
-            if (boosterCost > 0 && GameEconomy.Instance != null)
-            {
-                GameEconomy.Instance.AddMainCoins(boosterCost);
-                /* Debug.Log($"[PausePanel] Refunded {boosterCost} coins for booster usage (Restart)."); */
-            }
-        }
-        
+        if(NorthPole.Data!=null){NorthPole.Data.streak=0;NorthPole.Save();}
         // First resume time scale so scene can load properly
         Time.timeScale = 1f;
         

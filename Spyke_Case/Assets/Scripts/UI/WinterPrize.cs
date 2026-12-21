@@ -2,7 +2,7 @@ using UnityEngine;
 using DG.Tweening;
 using static YuleUI;
 
-// Preview only. The existing Continue callback settles the invoice.
+// The payout was credited before the result panel opened.
 internal static class WinterPrize
 {
     public static void Animate(RectTransform sheet,int stars,int net)
@@ -23,13 +23,14 @@ internal static class WinterPrize
             }
         }
         if(net<=0 || !ResourceManager.Instance)return;
-        int balance=ResourceManager.Instance.CurrentCoins;
+        int balance=Mathf.Max(0,ResourceManager.Instance.CurrentCoins-net);
         var target=new Vector2(228,449);
         var badge=Pic(sheet,"Night",target.x,target.y,215,90);
         Pic(badge.transform,"Coin",-75,4,61,61);
         var counter=Label(badge.transform,balance.ToString(),21,6,35,142);
         counter.resizeTextForBestFit=true;counter.resizeTextMaxSize=70;counter.resizeTextMinSize=24;
-        Label(badge.transform,"After Continue",0,-55,22,220);
+        counter.gameObject.name="AwardBalance";
+        Label(badge.transform,"Balance",0,-55,22,220);
         int count=Mathf.Min(net,12);
         for(int i=0;i<count;i++){
             int step=i+1;
@@ -46,7 +47,7 @@ internal static class WinterPrize
             }).SetEase(Ease.InOutSine));
             tween.AppendCallback(()=>{
                 token.gameObject.SetActive(false);
-                counter.text=(balance+(int)((long)net*step/count)).ToString();
+                if(ResourceManager.Instance.CurrentCoins==balance+net)counter.text=(balance+(int)((long)net*step/count)).ToString();
                 if(step==count)badge.transform.DOPunchScale(Vector3.one*.14f,.26f,3).SetUpdate(true).SetLink(badge.gameObject);
             });
         }

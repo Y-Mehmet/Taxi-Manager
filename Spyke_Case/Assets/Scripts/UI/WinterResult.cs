@@ -38,11 +38,15 @@ public static class WinterResult
             int net=invoice!=null?invoice.CalculateNetEarnings():coins;
             var reward=Pic(sheet,"Ice",0,-276,435,105);
             Pic(reward.transform,"Coin",-154,5,80,80);
-            Label(reward.transform,(net>0?"+":"")+net,31,6,49,295);
+            var total=Label(reward.transform,(net>0?"+":"")+net,31,6,49,295);
             WinterPrize.Animate(sheet,stars,invoice!=null?net:0);
             if(invoice!=null){
-                Label(sheet,"Gift income   +"+invoice.CalculateTotalIncome()+"     Tax   -"+invoice.taxAmount,0,-91,29,574);
-                Label(sheet,"Repairs  "+(-invoice.crashPenalty)+"    Rivals  "+(-invoice.uberPenalty)+"    Boosts  "+(-invoice.boosterCost),0,-153,26,576);
+                string pay="Delivery +"+invoice.reward;
+                if(invoice.perfect>0)pay+="   Perfect +"+invoice.perfect;
+                if(invoice.factoryBonus>0)pay+="   Factory +"+invoice.factoryBonus;
+                Label(sheet,pay,0,-73,24,575);
+                Label(sheet,invoice.prize??"",0,-115,26,575).color=new Color32(255,221,106,255);
+                SnowShop.DoubleOffer(sheet,invoice,total);
             }else Label(sheet,"Coins",0,-134,37,460);
         }else{
             Pic(sheet,"Present",0,-4,117,112);

@@ -17,7 +17,7 @@ MonoBehaviour:
   - position: {x: 3, y: 6}
     direction: {x: -1, y: 0}
     color: 0
-  - position: {x: 3, y: 4}
+  - position: {x: 2, y: 4}
     direction: {x: 1, y: 0}
     color: 1
   underpasses: []

@@ -62,7 +62,8 @@ public class PauseManager : MonoBehaviour
         }
         
         // Show pause panel from ObjectPool
-        ShowPausePanel();
+        var hud=GameObject.Find("PauseBtn");
+        if(hud)SnowShop.Options(hud.transform,true);else ShowPausePanel();
         
         /* Debug.Log("[PauseManager] Game Paused"); */
     }

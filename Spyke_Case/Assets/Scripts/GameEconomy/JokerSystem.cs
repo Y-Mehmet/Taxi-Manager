@@ -416,7 +416,7 @@ public class JokerSystem : MonoBehaviour
         activeRepairJoker = (JokerType)data.activeRepairJoker;
 
         // Recalculate totalStarsEarned if it's not set (backward compatibility)
-        if (data.totalStarsEarned == 0 && data.levelStarsCount != null && data.levelStarsCount.Count > 0)
+        if (!data.winterMigrated && data.totalStarsEarned == 0 && data.levelStarsCount != null && data.levelStarsCount.Count > 0)
         {
             RecalculateTotalStarsEarned();
         }

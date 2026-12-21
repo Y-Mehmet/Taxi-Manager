@@ -13,7 +13,7 @@ public sealed class WinterMap : MonoBehaviour
     float panFrom,panTo,panTime;
     ScrollRect scroll;
     Image[] nodes;
-    Text play,coins,message,stars;
+    Text play,coins,message,stars,trailTitle;
     int selected=-1,latest;
     const float Gap=154;
     static int departure=-1;
@@ -26,13 +26,23 @@ public sealed class WinterMap : MonoBehaviour
     RectTransform[] pines=new RectTransform[4];
     RectTransform[] flakes=new RectTransform[25];
     static Vector2 Dock(int i)=>At(i)+new Vector2(At(i).x>1?-209:209,7);
+    static string Portrait()=>NorthPole.Equipped(0)?"Wardrobe0":NorthPole.Equipped(3)?"Wardrobe3":NorthPole.Equipped(4)?"Wardrobe4":"Santa";
+    static void DressDriver(Image driver){
+        var key=Portrait();driver.sprite=SpriteFor(key);
+        driver.rectTransform.sizeDelta=Vector2.one*(key=="Santa"?99:144);
+        driver.rectTransform.anchoredPosition=new Vector2(-21,key=="Santa"?39:50);
+    }
+    int wornMask=-1;
+    Image driverImage;
     internal static RectTransform SantaSled(Transform parent,bool sad=false)
     {
         var body=Rect(parent,"Santa express",0,0,174,146,0);
         var shadow=Pic(body,"Pearl",0,-56,151,23);
         shadow.color=new Color(.06f,.12f,.32f,.35f);
         Pic(body,"Gift1",40,14,64,64);
-        Pic(body,sad?"SadSanta":"Santa",-21,39,99,99);
+        var driver=Pic(body,sad?"SadSanta":"Santa",-21,39,99,99);
+        if(!sad) DressDriver(driver);
+        driver.name="Driver";
         Pic(body,"Express",0,-13,175,114);
         return body;
     }
@@ -89,6 +99,10 @@ public sealed class WinterMap : MonoBehaviour
             int id=i;
             var node=nodes[i]=Pic(route,i>latest?"Frost":"Azure",v.x,v.y,148,134,0);
             Tap(node,()=>Choose(id));
+            if(UberManager.TargetFor(i+1)>0){
+                var badge=Pic(node.transform,"Present",-58,37,54,54);
+                badge.raycastTarget=false;
+            }
             Label(node.transform,(i+1).ToString(),0,i>latest?-1:9,49,123);
             if(i>latest)Pic(node.transform,"Lock",0,44,37,37);
             else if(data.LevelStars!=null && i<data.LevelStars.Count)
@@ -113,6 +127,8 @@ public sealed class WinterMap : MonoBehaviour
         trim.rectTransform.offsetMin=new Vector2(0,2);
         trim.color=new Color32(255,209,52,255);
         sleigh=SantaSled(marker);
+        driverImage=sleigh.Find("Driver").GetComponent<Image>();
+        Tap(driverImage,()=>SnowShop.Style(this));
         var shade=Pic(marker,"Pearl",95,-54,92,18);
         shade.color=new Color(.06f,.12f,.32f,.27f);
         footprint=shade.rectTransform;
@@ -137,20 +153,21 @@ public sealed class WinterMap : MonoBehaviour
         if(JokerSystem.Instance)total=JokerSystem.Instance.GetTotalStars();
         stars=Label(top,total.ToString(),-189,4,37,150);
         JokerSystem.OnTotalStarsChanged+=UpdateStars;
-        Pic(top,"Night",41,0,253,78);Pic(top,"Coin",-62,2,74,74);
+        Tap(Pic(top,"Night",41,0,253,78),()=>SnowShop.Store(this));Pic(top,"Coin",-62,2,74,74);
+        var add=Pic(top,"Leaf",151,0,65,68);Label(add.transform,"+",0,3,42,60);Tap(add,()=>SnowShop.Store(this));
         coins=Label(top,"",60,4,37,200);
         UpdateCoins(data.CurrentCoins);ResourceManager.OnCoinsChanged+=UpdateCoins;
         var gear=Pic(top,"Ice",291,0,96,93);
         Pic(gear.transform,"Gear",0,4,54,54);
-        Tap(gear,()=>PanelManager.Instance.ShowPanel(PanelID.Settings));
+        Tap(gear,()=>SnowShop.Options(this,false));
         var header=Pic(transform,"Berry",0,-167,479,99,1);
-        Label(header.transform,"North Pole Trail",0,5,46,455);
+        trailTitle=Label(header.transform,"North Pole Trail",0,5,46,455);
         Pic(header.transform,"Star",-228,3,58,58);
         Pic(header.transform,"Star",228,3,58,58);
         var footer=Rect(transform,"Actions",0,82,720,156,0);
         var perks=Pic(footer,"Ice",-258,0,163,130);
         Pic(perks.transform,"Present",0,23,65,65);
-        Label(perks.transform,"Perks",0,-28,29,130);
+        Label(perks.transform,"Workshop",0,-28,23,155);
         Tap(perks,OpenPerks);
         var go=Pic(footer,"Leaf",0,0,338,129);
         play=Label(go.transform,"",0,6,43,320);
@@ -202,10 +219,18 @@ public sealed class WinterMap : MonoBehaviour
         duration=steps==0?.01f:steps*.305f;
         elapsed=0;
         beat=-1;
-        play.text="Play Level "+(i+1);
+        CancelInvoke(nameof(Clear));
+        Clear();
+        play.text=UberManager.TargetFor(i+1)>0 ? "Rescue "+(i+1) : "Play Level "+(i+1);
         levels.SelectLevel(i);
     }
-    void Clear()=>message.text="";
+    void Clear()
+    {
+        int target=UberManager.TargetFor(selected+1);
+        message.text="";
+        trailTitle.fontSize=target==0 ? 92 : 65;
+        trailTitle.text=target==0 ? "North Pole Trail" : target+" in a row = 1 shield";
+    }
     void UpdateCoins(int n)=>coins.text=n.ToString();
     void UpdateStars(int n)=>stars.text=n.ToString();
     void OnDestroy()
@@ -213,23 +238,13 @@ public sealed class WinterMap : MonoBehaviour
         ResourceManager.OnCoinsChanged-=UpdateCoins;
         JokerSystem.OnTotalStarsChanged-=UpdateStars;
     }
-    void OpenPerks()
-    {
-        PanelManager.Instance.ShowPanel(PanelID.PerksPanel);
-        var panel=transform.root.Find("ObjectPool/PerksPanel/Popup");
-        if(!panel)return;
-        var bg=panel.GetComponent<Image>();
-        if(bg){
-            bg.sprite=SpriteFor("Night");bg.color=Color.white;
-            bg.type=Image.Type.Sliced;
-        }
-        foreach(var label in panel.GetComponentsInChildren<TMPro.TMP_Text>(true)){
-            if(label.text.Trim()=="Management")label.text="Workshop";
-            if(label.name=="Text_Info")label.text="Choose one tax perk and one repair perk.\nA new perk replaces the previous one of its kind.";
-        }
-    }
+    void OpenPerks()=>SnowShop.Workshop(this);
     void Update()
     {
+        if(driverImage && NorthPole.Data!=null && wornMask!=NorthPole.Data.worn){
+            wornMask=NorthPole.Data.worn;
+            DressDriver(driverImage);
+        }
         if(selected<0)return;
         float t=Mathf.Sin(Time.unscaledTime*3);
         nodes[selected].transform.localScale=Vector3.one*(1.11f+t*.025f);

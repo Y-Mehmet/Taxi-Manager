@@ -163,6 +163,20 @@ public sealed class FactoryHud : MonoBehaviour
         if(white)tx.color=Color.white;
     }
 
+    TMP_Text rescue;
+    int displayed = -1;
+    void LateUpdate()
+    {
+        if (!rescue || !UberManager.Instance) return;
+        var team=UberManager.Instance;
+        int state=team.ShieldUsed ? 100 : team.RescueStreak;
+        if (team.RescueTarget==0 || state==displayed) return;
+        displayed=state;
+        rescue.color=Hex(team.ShieldReady ? 0x78ffcb : 0xffda76);
+        rescue.text=team.ShieldUsed ? "Gift saved!" : team.ShieldReady ? "Shield ready!" :
+            "Streak "+state+"/"+team.RescueTarget+"  -  Shield";
+    }
+
     IEnumerator Start()
     {
         yield return null;
@@ -182,6 +196,7 @@ public sealed class FactoryHud : MonoBehaviour
         var amount=GameObject.Find("uberCount");
         if(remaining && amount)RemainingBadge(remaining.transform,amount.transform);
         var root=(RectTransform)canvas.transform;
+        if(!root.GetComponent<SleighGuide>())root.gameObject.AddComponent<SleighGuide>();
         float width=root.rect.width;
         float u=width/1440f;
         if(u<=0)yield break;
@@ -217,7 +232,19 @@ public sealed class FactoryHud : MonoBehaviour
         label.text="Level "+number;
         var copy=speed ? speed.GetComponentInChildren<TMP_Text>() : null;
         if(copy){label.font=copy.font;label.fontSharedMaterial=copy.fontSharedMaterial;}
-        Type(label.transform,66);
+        bool mission=UberManager.TargetFor(number)>0;
+        Type(label.transform,mission?46:66);
+        if (mission){
+            Fit(label.transform,.5f,.5f,0,25,424,57);
+            label.text="Rescue "+number;
+            rescue=new GameObject("Shield progress",typeof(RectTransform),typeof(TextMeshProUGUI)).GetComponent<TextMeshProUGUI>();
+            rescue.transform.SetParent(plate.transform,false);
+            Fit(rescue.transform,.5f,.5f,0,-22,426,48);
+            rescue.font=label.font;
+            rescue.fontSharedMaterial=label.fontSharedMaterial;
+            rescue.raycastTarget=false;
+            Type(rescue.transform,35,false);
+        }
         label.characterSpacing=-2;
         label.faceColor=Color.white;
         var shadow=label.gameObject.AddComponent<UnityEngine.UI.Shadow>();
@@ -247,11 +274,9 @@ public sealed class FactoryHud : MonoBehaviour
         if(!bottom)yield break;
         var row=bottom.Find("Panel");
         if(!row)yield break;
-        Fit(bottom,.5f,0,0,177*u+lower,1440,344).localScale=Vector3.one*u;
-        Fit(row,.5f,.5f,0,0,1250,330);
-        var tray=NewPlate(bottom,"Tool tray",steel);
-        Fit(tray.transform,.5f,.5f,0,-18,1570,368);
-        tray.transform.SetAsFirstSibling();
+        Fit(bottom,.5f,0,0,142*u+lower,1440,284).localScale=Vector3.one*u;
+        Fit(row,.5f,.5f,0,0,1250,280);
+
         foreach(var t in new[]{bottom,row}){
             if(t.TryGetComponent<LayoutGroup>(out var l))l.enabled=false;
             if(t.TryGetComponent<Image>(out var bg))bg.color=Color.clear;
@@ -260,11 +285,11 @@ public sealed class FactoryHud : MonoBehaviour
         for(int i=0;i<keys.Length;i++){
             var btn=row.Find(keys[i]);
             if(!btn)continue;
-            Fit(btn,.5f,.5f,(i-1.5f)*300,30,258,215);
-            Skin(btn,gold);
+            Fit(btn,.5f,.5f,(i-1.5f)*300,18,242,191);
+            Skin(btn,steel);
             if(btn.TryGetComponent<Button>(out var button)){
                 var palette=button.colors;
-                palette.disabledColor=new Color(.98f,.98f,.98f,1);
+                palette.disabledColor=new Color(.62f,.68f,.78f,1);
                 button.colors=palette;
             }
             var icon=btn.Find("abilityicon");
@@ -272,7 +297,7 @@ public sealed class FactoryHud : MonoBehaviour
                 var symbol=NewPlate(btn,"Tool symbol",WinterIcons.Get(keys[i]));
                 symbol.type=Image.Type.Simple;
                 symbol.preserveAspect=true;
-                Fit(symbol.transform,.5f,.5f,0,19,166,166);
+                Fit(symbol.transform,.5f,.5f,0,21,150,150);
                 symbol.transform.SetAsFirstSibling();
                 // Keep the live lock graphic and its native unlock state.
                 if(icon.TryGetComponent<Image>(out var image)){
@@ -294,15 +319,15 @@ public sealed class FactoryHud : MonoBehaviour
                 Type(caption,31);
             }
             var nameLabel=btn.Find("abilityNameText");
-            Fit(nameLabel,.5f,.5f,0,-68,219,46);Type(nameLabel,i==1?27:34);
+            Fit(nameLabel,.5f,.5f,0,-59,219,46);Type(nameLabel,i==1?27:34);
             if(nameLabel && nameLabel.TryGetComponent<TMP_Text>(out var captionText))
-                captionText.text=new[]{"Extra Bay","Flying Sleigh","Tow","Shuffle"}[i];
+                captionText.text=new[]{"Extra Bay","Flying Sleigh","Lasso","Shuffle"}[i];
             var cost=btn.Find("costText");
             if(cost){
                 var foot=NewPlate(btn,"Cost plate",steel);
-                Fit(foot.transform,.5f,.5f,0,-135,207,61);
+                Fit(foot.transform,.5f,.5f,0,-120,207,54);
                 foot.transform.SetAsFirstSibling();
-                Fit(cost,.5f,.5f,0,-132,181,55);
+                Fit(cost,.5f,.5f,0,-118,181,50);
                 Type(cost,36,false);
             }
         }

@@ -46,9 +46,46 @@ public class UberManager : MonoBehaviour
         else Destroy(gameObject);
     }
 
+    // One shield per rescue stage. Misses reset only an unfinished streak.
+    public static int TargetFor(int level)
+    {
+        if (level < 10 || level > 100 || level % 10 != 0) return 0;
+        return level <= 30 ? 3 : level <= 70 ? 4 : 5;
+    }
+    public int RescueTarget { get; private set; }
+    public int RescueStreak { get; private set; }
+    public bool ShieldReady => RescueTarget > 0 && RescueStreak >= RescueTarget && !ShieldUsed;
+    public bool ShieldUsed { get; private set; }
+    public int MissedGifts { get; private set; }
+
+    public void RecordFullSleigh()
+    {
+        if (RescueTarget > 0 && RescueStreak < RescueTarget) RescueStreak++;
+    }
+
+    void RecordMiss()
+    {
+        MissedGifts++;
+        var invoice=GameManager.Instance ? GameManager.Instance.CurrentInvoice : null;
+        if(invoice!=null && invoice.startShield){invoice.startShield=false;return;}
+        if (ShieldReady)
+        {
+            ShieldUsed = true;
+            return;
+        }
+        if (!ShieldUsed) RescueStreak = 0;
+        UberCount++;
+        OnUberCountChanged?.Invoke(UberCount);
+        if (GameManager.Instance != null && GameManager.Instance.CurrentInvoice != null)
+            GameManager.Instance.CurrentInvoice.OnUberPickup();
+    }
+
     void Start()
     {
-        if (uberPrefab == null || waitingPoint == null || parkingSpots.Count < poolSize)
+        int level = ResourceManager.Instance ? ResourceManager.Instance.CurrentLevel + 1 : 0;
+        RescueTarget = TargetFor(level);
+
+        if (uberPrefab == null || waitingPoint == null || poolSize < 3 || parkingSpots == null || parkingSpots.Count < poolSize || parkingSpots.Exists(spot => !spot))
         {
             Debug.LogError("UberManager is not configured correctly! Assign Uber Prefab, Waiting Point, and all Parking Spots.");
             this.enabled = false;
@@ -75,17 +112,19 @@ public class UberManager : MonoBehaviour
 
         // Ä°lk Uber'i bekleme noktasÄ±na taÅŸÄ±.
         first.Value.transform.DOMove(waitingPoint.position, 1.5f).SetEase(Ease.OutQuad);
+        if (wagonQueue.Count > 0 && !isSequenceRunning) StartCoroutine(ProcessUberSequence());
     }
 
     public void ProcessFinishedWagon(MetroWagon wagon)
     {
-        if (wagon == null || wagonQueue.Contains(wagon)) return;
+        if (!isActiveAndEnabled || wagon == null || wagonQueue.Contains(wagon)) return;
+        // A wagon may finish before Start populates the pool.
 
         /* Debug.Log($"<color=magenta>UBER:</color> Wagon '{wagon.name}' requested an Uber and is now in queue."); */
         SoundManager.instance.PlaySfx(SoundType.Slurp);
         wagonQueue.Enqueue(wagon);
 
-        if (!isSequenceRunning)
+        if (!isSequenceRunning && uberPool.Count >= 3)
         {
             StartCoroutine(ProcessUberSequence());
         }
@@ -101,29 +140,7 @@ public class UberManager : MonoBehaviour
             MetroWagon wagonToCollect = wagonQueue.Dequeue();
             if (wagonToCollect == null) continue;
 
-            // SayacÄ± GÃ–REV BAÅINDA artÄ±r
-            UberCount++;
-            OnUberCountChanged?.Invoke(UberCount);
-            
-            // Notify invoice about Uber pickup
-            if (GameManager.Instance != null && GameManager.Instance.CurrentInvoice != null)
-            {
-                GameManager.Instance.CurrentInvoice.OnUberPickup();
-            }
-            
-            // Deduct from temp coins (penalty will be shown in invoice)
-            if (GameEconomy.Instance != null)
-            {
-                GameEconomy.Instance.DeductTempCoins(100);
-                
-                // Show penalty animation
-                if (CoinAnimationManager.Instance != null && waitingPoint != null)
-                {
-                    CoinAnimationManager.Instance.ShowSpendingFeedback(100, waitingPoint.position);
-                }
-            }
-            
-            /* Debug.Log($"<color=magenta>UBER:</color> Mission started. Total count: {UberCount}"); */
+            RecordMiss();
 
             bool isLastMission = UberCount >= maxUberCount;
 
@@ -155,7 +172,7 @@ public class UberManager : MonoBehaviour
             // Unparent the wagon so it can move freely in world space
             wagonTransform.SetParent(null); 
 
-            Sequence collectSequence = DOTween.Sequence();
+            Sequence collectSequence = DOTween.Sequence().SetLink(gameObject);
             collectSequence.Append(wagonTransform.DOMove(uberTransform.position, 0.5f).SetEase(Ease.InQuad));
             collectSequence.Join(wagonTransform.DOScale(Vector3.zero, 0.5f).SetEase(Ease.InQuad));
             collectSequence.OnComplete(() => {
@@ -166,14 +183,14 @@ public class UberManager : MonoBehaviour
             yield return collectSequence.WaitForCompletion();
 
             // RESUME METRO WAGONS
-            if (MetroManager.Instance != null)
+            if (!isLastMission && MetroManager.Instance != null)
             {
                 MetroManager.Instance.ResumeAllWagons();
                 MetroManager.StartMovement();
             }
 
             // AnimasyonlarÄ± oluÅŸtur
-            Sequence sequence = DOTween.Sequence();
+            Sequence sequence = DOTween.Sequence().SetLink(gameObject);
             Vector3 uber1_startPos = uber1_mission.transform.position;
             Vector3 targetPos1 = new Vector3(uber1_startPos.x, uber1_startPos.y, uber1_startPos.z + targetZOffset);
             sequence.Append(uber1_mission.transform.DOMove(targetPos1, animationDuration).SetEase(animationEase));
@@ -197,11 +214,33 @@ public class UberManager : MonoBehaviour
             // --- Animasyon SonrasÄ± MantÄ±k ---
             uber1_mission.SetActive(false); // GÃ¶revdeki Uber her zaman pasif olur
 
+            var bill=GameManager.Instance ? GameManager.Instance.CurrentInvoice : null;
+            if(isLastMission && bill!=null && !bill.offered && WagonManager.Instance.GetActiveWagons().Count>0){
+                var hud=GameObject.Find("PauseBtn");
+                if(hud && (NorthPole.Gold>=400 || SnowShop.Available("continue"))){
+                    bill.offered=true;
+                    float scale=Time.timeScale;Time.timeScale=0;
+                    bool? accept=null;
+                    SnowShop.ContinueOffer(hud.transform,ok=>accept=ok);
+                    yield return new WaitUntil(()=>accept.HasValue);
+                    Time.timeScale=scale;
+                    if(accept==true){
+                        bill.continued=true;
+                        if(MetroManager.Instance != null){MetroManager.Instance.ResumeAllWagons(); MetroManager.StartMovement();}
+                        UberCount=Mathf.Max(1,UberCount-3);
+                        OnUberCountChanged?.Invoke(UberCount);
+                        isLastMission=false;
+                        var next=uberPool.First.Next.Value;
+                        next.transform.position=waitingPoint.position;
+                        next.SetActive(true);
+                    }
+                }
+            }
             if (isLastMission)
             {
                 // SON GÃ–REV TAMAMLANDI: Oyunu bitir.
                 OnGameOver?.Invoke();
-                Debug.LogError("GAME OVER: Last Uber has completed its mission!");
+                Debug.Log("GAME OVER: Last Uber has completed its mission!");
                 isSequenceRunning = false;
                 yield break; // Coroutine'i tamamen sonlandÄ±r.
             }

@@ -171,7 +171,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool UIElementsRuntimeUtility_AnyOverlayPanel
 #pragma clang diagnostic ignored "-Winvalid-offsetof"
 #pragma clang diagnostic ignored "-Wunused-variable"
 #endif
-// Method Definition Index: 66705
+// Method Definition Index: 66709
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void SortingLayerBridge_add_layerChanged_mC7E7092B0E70159A932EE29CBE0CA70E3AC66F22 (Action_tD00B0A84D7945E50C2DFFC28EFEE6ED44ED2AD07* ___0_value, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -194,7 +194,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void SortingLayerBridge_add_layerChanged_mC7E
 		return;
 	}
 }
-// Method Definition Index: 66706
+// Method Definition Index: 66710
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void SortingLayerBridge_remove_layerChanged_m11801199AEAD2B9032483E583B1BCCCD0D1F82A4 (Action_tD00B0A84D7945E50C2DFFC28EFEE6ED44ED2AD07* ___0_value, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -225,7 +225,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void SortingLayerBridge_remove_layerChanged_m
 #pragma clang diagnostic ignored "-Winvalid-offsetof"
 #pragma clang diagnostic ignored "-Wunused-variable"
 #endif
-// Method Definition Index: 66707
+// Method Definition Index: 66711
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool SystemInfoBridge_get_canStoreMemorylessTextures_mDE5A57CE3EC80EE39DE4F38BD39E9087F59C529C (const RuntimeMethod* method) 
 {
 	{
@@ -243,7 +243,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool SystemInfoBridge_get_canStoreMemorylessT
 #pragma clang diagnostic ignored "-Winvalid-offsetof"
 #pragma clang diagnostic ignored "-Wunused-variable"
 #endif
-// Method Definition Index: 66708
+// Method Definition Index: 66712
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool UIElementsRuntimeUtilityBridge_AnyOverlayPanelHasBackdropFilter_mF8FC5FD8ED807B937F4EC4DE3A0FAC0DF76C607D (const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;

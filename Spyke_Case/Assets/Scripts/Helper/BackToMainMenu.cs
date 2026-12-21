@@ -23,16 +23,7 @@ public class BackToMainMenu : MonoBehaviour
         if (!button.interactable) return;
         
         // Refund booster cost if used (player is leaving mid-game)
-        if (GameManager.Instance != null && GameManager.Instance.CurrentInvoice != null)
-        {
-            int boosterCost = GameManager.Instance.CurrentInvoice.boosterCost;
-            if (boosterCost > 0 && GameEconomy.Instance != null)
-            {
-                GameEconomy.Instance.AddMainCoins(boosterCost);
-                /* Debug.Log($"[BackToMainMenu] Refunded {boosterCost} coins for booster usage (Back to Main Menu)."); */
-            }
-        }
-        
+        if(NorthPole.Data!=null){NorthPole.Data.streak=0;NorthPole.Save();}
         ResourceManager.Instance.SaveData(GameDataManager.Instance.GetSaveData());
 
 

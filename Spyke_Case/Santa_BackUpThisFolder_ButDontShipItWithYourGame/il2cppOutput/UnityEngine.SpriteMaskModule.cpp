@@ -140,7 +140,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool SpriteMaskUtility_HasSpriteMaskInLayerRa
 #pragma clang diagnostic ignored "-Winvalid-offsetof"
 #pragma clang diagnostic ignored "-Wunused-variable"
 #endif
-// Method Definition Index: 66372
+// Method Definition Index: 66376
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void EmbeddedAttribute__ctor_m6D304AD5293B8A76BD9CCDC8984253182FD5476D (EmbeddedAttribute_tC1EFE339FB14BE608943A1F4001F22A30C53873C* __this, const RuntimeMethod* method) 
 {
 	//<source_info:<no-source>:1>
@@ -157,7 +157,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void EmbeddedAttribute__ctor_m6D304AD5293B8A7
 #pragma clang diagnostic ignored "-Winvalid-offsetof"
 #pragma clang diagnostic ignored "-Wunused-variable"
 #endif
-// Method Definition Index: 66373
+// Method Definition Index: 66377
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void RefSafetyRulesAttribute__ctor_mCEDCFCA0E2A72F2FF6F27D117E92FF8AE5157D13 (RefSafetyRulesAttribute_t73AF31CAA47D9F0EB94F80C14120729B39CDA8C4* __this, int32_t ___0_p, const RuntimeMethod* method) 
 {
 	//<source_info:<no-source>:1>
@@ -176,7 +176,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void RefSafetyRulesAttribute__ctor_mCEDCFCA0E
 #pragma clang diagnostic ignored "-Winvalid-offsetof"
 #pragma clang diagnostic ignored "-Wunused-variable"
 #endif
-// Method Definition Index: 66374
+// Method Definition Index: 66378
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void __UnityModuleInitialization_Initialize_mB41EBB108B82E9AF119FE4E60023DC6C8A6FF463 (const RuntimeMethod* method) 
 {
 	{
@@ -194,7 +194,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void __UnityModuleInitialization_Initialize_m
 #pragma clang diagnostic ignored "-Winvalid-offsetof"
 #pragma clang diagnostic ignored "-Wunused-variable"
 #endif
-// Method Definition Index: 66375
+// Method Definition Index: 66379
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR RuntimeObject* UnityEngine__SpriteMaskModule__SFR_FCC8d_mA52A3812361F1F176133E281DCB9BF740C58E4E5 (const RuntimeMethod* method) 
 {
 	//<source_info:<no-source>:1>
@@ -202,7 +202,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR RuntimeObject* UnityEngine__SpriteMaskModule_
 		return NULL;
 	}
 }
-// Method Definition Index: 66376
+// Method Definition Index: 66380
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void UnityEngine__SpriteMaskModule__SFR_FEiCH_m99A31239D166F37DB15EC4DC79E816D5E5FD0F4D (const RuntimeMethod* method) 
 {
 	//<source_info:<no-source>:1>
@@ -210,7 +210,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void UnityEngine__SpriteMaskModule__SFR_FEiCH
 		return;
 	}
 }
-// Method Definition Index: 66377
+// Method Definition Index: 66381
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void UnityEngine__SpriteMaskModule__SFR_Register_m1999270F8ED42F8A6B029E226B5CA9BDBB4AC152 (const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -263,7 +263,7 @@ IL_002a:
 		return;
 	}
 }
-// Method Definition Index: 66378
+// Method Definition Index: 66382
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void UnityEngine__SpriteMaskModule__SFR_RegisterLifecycleMethod_mBD1C81B83C834B08B36E5B5C74FF930564BF1CB0 (const RuntimeMethod* method) 
 {
 	{
@@ -281,7 +281,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void UnityEngine__SpriteMaskModule__SFR_Regis
 #pragma clang diagnostic ignored "-Winvalid-offsetof"
 #pragma clang diagnostic ignored "-Wunused-variable"
 #endif
-// Method Definition Index: 66379
+// Method Definition Index: 66383
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool SpriteMaskUtility_HasSpriteMaskInLayerRange_m7E522D077F4992310FECE3D2911B0C1EE1F72F6B (SortingLayerRange_t96D04CFB4E8824978FEB2CFFFCFEAC37E56D52C9 ___0_range, const RuntimeMethod* method) 
 {
 	//<source_info:<no-source>:1>
@@ -291,7 +291,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool SpriteMaskUtility_HasSpriteMaskInLayerRa
 		return L_0;
 	}
 }
-// Method Definition Index: 66380
+// Method Definition Index: 66384
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool SpriteMaskUtility_HasSpriteMaskInLayerRange_Injected_m2C4AA54A7B3110F8F11DEEA22FBA36A1CC77B7CD (SortingLayerRange_t96D04CFB4E8824978FEB2CFFFCFEAC37E56D52C9* ___0_range, const RuntimeMethod* method) 
 {
 	//<source_info:<no-source>:1>
@@ -305,7 +305,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool SpriteMaskUtility_HasSpriteMaskInLayerRa
 #ifdef __clang__
 #pragma clang diagnostic pop
 #endif
-// Method Definition Index: 66376
+// Method Definition Index: 66380
 IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR void UnityEngine__SpriteMaskModule__SFR_FEiCH_m99A31239D166F37DB15EC4DC79E816D5E5FD0F4D_inline (const RuntimeMethod* method) 
 {
 	//<source_info:<no-source>:1>

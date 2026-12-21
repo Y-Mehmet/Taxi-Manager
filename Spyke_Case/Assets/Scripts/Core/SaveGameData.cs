@@ -1,4 +1,4 @@
-﻿using System.Collections.Generic;
+using System.Collections.Generic;
 using UnityEngine;
 
 
@@ -8,8 +8,15 @@ using UnityEngine;
 [System.Serializable]
 public class SaveGameData
 {
+    public List<string> santaOrders = new List<string>();
     // ResourceManager
     public int coinCount;
+    // Winter economy. Legacy saves preserve their existing balance and progress.
+    public int workshop, outfits, worn, stageWins, streak, lastAdWin;
+    public int giftDay, giftIndex, goldDay, chestDay;
+    public int snowyStamps, snowyVideoDay;
+    public int[] winterBoosts = new int[4];
+    public bool snowShield, starterClaimed, noAds, muteVibration, winterMigrated;
 
     // AbilityManager
     public int abilityUniversalPathfindingCount;
@@ -65,7 +72,7 @@ public class SaveGameData
     public SaveGameData()
     {
         // BaÅŸlangÄ±Ã§ deÄŸerleri
-        coinCount = 500;
+        coinCount = 300;
         levelIndex = 0;
         maxOpenedLevel = 0; // Start with only level 0 unlocked
         levelStarsCount = new List<int>();

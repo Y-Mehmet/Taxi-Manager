@@ -54,6 +54,7 @@ public class TutorialManager : MonoBehaviour
 
     private void Start()
     {
+        if(gameObject.scene.name=="AllLevel"){if(tutorialCanvas)tutorialCanvas.SetActive(false);enabled=false;return;}
         // Inspector hatasÄ±nÄ± Ã¶nlemek iÃ§in tutorialLevel'i zorla 0 yap
         tutorialLevel = 0;
 

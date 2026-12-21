@@ -41,14 +41,7 @@ public class GameManager : MonoBehaviour
     {
         CurrentInvoice = new LevelInvoiceData();
         
-        // Notify joker system that game started (decrements counters)
-        if (JokerSystem.Instance != null)
-        {
-            JokerSystem.Instance.OnGameStarted();
-            /* Debug.Log($"[GameManager] Invoice initialized with active jokers"); */
-        }
-        
-        // Reset ability usage tracker
+        NorthPole.Start(CurrentInvoice,ResourceManager.Instance.CurrentLevel+1);
         if (AbilityUsageTracker.Instance != null)
         {
             AbilityUsageTracker.Instance.ResetUsageCounts();
@@ -101,17 +94,7 @@ public class GameManager : MonoBehaviour
 
 //         Debug.LogWarning($"<color=green>LEVEL WON!</color> You earned {stars} stars.");
 
-        // Print invoice (but DON'T transfer coins yet - wait for Continue/Retry button)
-        if (CurrentInvoice != null)
-        {
-            CurrentInvoice.PrintInvoice();
-            
-            // DON'T transfer coins here - let LevelUpPanel do it when player clicks Continue/Retry
-            // if (GameEconomy.Instance != null)
-            // {
-            //     GameEconomy.Instance.TransferTempToMain(CurrentInvoice);
-            // }
-        }
+        NorthPole.Win(CurrentInvoice);
 
         int justCompletedLevel = -1;
 
@@ -156,6 +139,7 @@ public class GameManager : MonoBehaviour
             }
         }
 
+        NorthPole.Save();
         StartCoroutine(ShowLevelUpPanelRoutine(stars, justCompletedLevel));
     }
 
@@ -184,8 +168,9 @@ public class GameManager : MonoBehaviour
         if (CurrentState != GameState.Playing) return;
 
         CurrentState = GameState.Lost;
+        if(NorthPole.Data!=null){NorthPole.Data.streak=0;NorthPole.Save();}
         LevelFlow.End("loss");
-        Debug.LogError("GAME OVER! You ran out of ubers.");
+        Debug.Log("GAME OVER! You ran out of ubers.");
 
         // TODO: Show game over screen
         PanelManager.Instance.ShowPanel(PanelID.TryAgainPanel);
@@ -200,6 +185,10 @@ public class GameManager : MonoBehaviour
         //bool noUnderpassPassengers = UnderpassManager.Instance.AreAllQueuesEmpty();
         // TODO: Add check for conveyor passengers if needed. For now, assume they are handled by other means.
 
+        // The last lost parcel is removed before the rival finishes its animation.
+        // Let the pending game-over event resolve instead of awarding a zero-life win.
+        var rivals = UberManager.Instance;
+        if (rivals && rivals.UberCount >= rivals.maxUberCount) return;
         if (noWagonsLeft)
         {
             WinLevel();

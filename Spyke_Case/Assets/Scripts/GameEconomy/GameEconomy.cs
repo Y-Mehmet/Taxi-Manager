@@ -111,63 +111,6 @@ public class GameEconomy : MonoBehaviour
     /// Level sonu: Temp coins'i fatura ile birlikte Main Resource'a aktar
     /// Negatif kazanÃ§ durumunda main resource'tan dÃ¼ÅŸer ama asla 0'Ä±n altÄ±na inmez
     /// </summary>
-    public void TransferTempToMain(LevelInvoiceData invoice)
-    {
-        if (invoice == null)
-        {
-            Debug.LogError("[GameEconomy] Invoice is null!");
-            return;
-        }
-
-        int netEarnings = invoice.CalculateNetEarnings();
-        
-        if (netEarnings > 0)
-        {
-            // Pozitif kazanÃ§: Main resource'a ekle
-            AddMainCoins(netEarnings);
-            /* Debug.Log($"[GameEconomy] Added {netEarnings} coins to main resource. New balance: {MainCoins}"); */
-        }
-        else if (netEarnings < 0)
-        {
-            // Negatif kazanÃ§: Main resource'tan dÃ¼ÅŸ ama 0'Ä±n altÄ±na inme
-            if (ResourceManager.Instance != null)
-            {
-                int currentCoins = ResourceManager.Instance.CurrentCoins;
-                int deductAmount = Mathf.Abs(netEarnings); // Pozitif deÄŸer yap
-                
-                if (currentCoins >= deductAmount)
-                {
-                    // Yeterli para var, tam olarak dÃ¼ÅŸ
-                    ResourceManager.Instance.SpendCoins(deductAmount);
-//                     Debug.LogWarning($"[GameEconomy] Deducted {deductAmount} coins from main resource. New balance: {MainCoins}");
-                }
-                else if (currentCoins > 0)
-                {
-                    // Yeterli para yok, sadece mevcut parayÄ± sÄ±fÄ±rla
-                    ResourceManager.Instance.SpendCoins(currentCoins);
-//                     Debug.LogWarning($"[GameEconomy] Insufficient coins! Deducted only {currentCoins} coins (wanted {deductAmount}). Balance set to 0.");
-                }
-                else
-                {
-                    // Zaten 0 para var
-//                     Debug.LogWarning($"[GameEconomy] Net earnings are {netEarnings} but main resource is already 0. No deduction.");
-                }
-                
-                OnMainCoinsChanged?.Invoke(MainCoins);
-            }
-        }
-        else
-        {
-            // Net kazanÃ§ 0
-            /* Debug.Log("[GameEconomy] Net earnings are 0. No change to main resource."); */
-        }
-
-        /* Debug.Log($"[GameEconomy] Level completed. Net earnings: {netEarnings}. Final main balance: {MainCoins}"); */
-        
-        // Temp coins sÄ±fÄ±rla
-        ResetTempCoins();
-    }
-
     public int GetTempCoins() => tempCoins;
     public int GetMainCoins() => MainCoins;
 

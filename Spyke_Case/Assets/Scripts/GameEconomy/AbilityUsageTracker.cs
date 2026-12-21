@@ -13,7 +13,6 @@ public class AbilityUsageTracker : MonoBehaviour
     private Dictionary<AbilityType, int> usageCount = new Dictionary<AbilityType, int>();
 
     // Ä°lk kullanÄ±m maliyeti
-    private const int BASE_COST = 100;
 
     private void Awake()
     {
@@ -50,15 +49,7 @@ public class AbilityUsageTracker : MonoBehaviour
     /// 3. kullanÄ±m: 400
     /// 4. kullanÄ±m: 800
     /// </summary>
-    public int GetAbilityCost(AbilityType type)
-    {
-        int currentUsage = GetUsageCount(type);
-        
-        // 2^currentUsage * BASE_COST
-        int cost = BASE_COST * (int)Mathf.Pow(2, currentUsage);
-        
-        return cost;
-    }
+    public int GetAbilityCost(AbilityType type) => NorthPole.Cost(type);
 
     /// <summary>
     /// Ability kullanÄ±ldÄ±ÄŸÄ±nda sayacÄ± artÄ±r
@@ -90,9 +81,5 @@ public class AbilityUsageTracker : MonoBehaviour
     /// <summary>
     /// Ability'nin bir sonraki kullanÄ±m maliyetini dÃ¶ndÃ¼r (kullanÄ±m sonrasÄ±)
     /// </summary>
-    public int GetNextCost(AbilityType type)
-    {
-        int nextUsage = GetUsageCount(type) + 1;
-        return BASE_COST * (int)Mathf.Pow(2, nextUsage);
-    }
+    public int GetNextCost(AbilityType type) => NorthPole.Cost(type);
 }

@@ -12,7 +12,7 @@ public sealed class LevelFlow : MonoBehaviour
         public string id, install, session, version, build, outcome, source;
         public long started, updated;
         public int level, attempt, winsBefore, total, remaining, missed, deliveries, crashes;
-        public int taps, column, row, speedChanges, pauses, stalls, revision;
+        public bool shieldEarned, shieldUsed; public int taps, column, row, speedChanges, pauses, stalls, revision;
         public float active, firstTap=-1, longestGap, startSpeed, endSpeed;
     }
 
@@ -20,12 +20,12 @@ public sealed class LevelFlow : MonoBehaviour
     static string session, install;
     static bool recovered;
     static LevelFlow current;
-    const string Campaign="winter100-v1";
+    const string Campaign="aurora100-v2";
     public static string Folder => Path.Combine(Application.persistentDataPath,
-        Application.isEditor ? "FlowPlaytest" : "Flow", Campaign);
+        Application.isEditor ? "FlowPlaytest" : "Flow", "winter100-v1");
     static string Pending => Path.Combine(Folder,"pending.json");
     static string Ledger => Path.Combine(Folder,"attempts.jsonl");
-    static string Counts(int level) => Path.Combine(Folder,"level-"+level+".json");
+    static string Counts(int level) => Path.Combine(Folder,Campaign+"-level-"+level+".json");
     static long Now => DateTimeOffset.UtcNow.ToUnixTimeMilliseconds();
     Attempt a;
     string relayAtStart;
@@ -150,7 +150,12 @@ public sealed class LevelFlow : MonoBehaviour
             if(left<a.remaining){gap=0;stalled=false;}
             a.remaining=left;
         }
-        if(UberManager.Instance)a.missed=Mathf.Max(0,UberManager.Instance.UberCount-1);
+        if(UberManager.Instance){
+            var rival=UberManager.Instance;
+            a.missed=rival.MissedGifts;
+            a.shieldEarned=rival.ShieldReady || rival.ShieldUsed;
+            a.shieldUsed=rival.ShieldUsed;
+        }
         var inv=GameManager.Instance?GameManager.Instance.CurrentInvoice:null;
         if(inv!=null){a.crashes=inv.crashCount;a.deliveries=inv.completedPassengers;}
         if(a.attempt>0 && MetroManager.Instance && a.endSpeed!=MetroManager.Instance.PlaySpeed){

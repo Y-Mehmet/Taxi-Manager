@@ -75,10 +75,10 @@ public static class YuleUI
         var art=Rect(root,"Christmas Express",0,80,720,660);
         Pic(art,"Santa",0,163,340,340);
         Pic(art,"Berry",0,-69,622,171);
-        var logo=Label(art,"Cargo Factory",0,-62,87,620);
+        var logo=Label(art,"Santa Rush",0,-62,87,620);
         logo.color=new Color32(255,242,163,255);
         Pic(art,"Night",0,-175,500,93);
-        Label(art,"CHRISTMAS EXPRESS",0,-170,35,450);
+        Label(art,"COLOR JAM",0,-170,35,450);
         Pic(art,"Star",-250,-172,65,65);
         Pic(art,"Star",250,-172,65,65);
         return art;

@@ -19,7 +19,10 @@ Shader "CargoFactory/Enamel" {
  Surf vert(Input i){
   Surf o;
   o.world=TransformObjectToWorld(i.vertex.xyz);
-  o.pos=TransformWorldToHClip(WinterPosition(o.world));
+  float3 framed=WinterPosition(o.world);
+  // FactoryMesh.Tile uses UV.x 4..5. Keep every column aligned up to the bays.
+  if(i.uv.x>3 && i.uv.x<7) framed.x=o.world.x;
+  o.pos=TransformWorldToHClip(framed);
   o.normal=TransformObjectToWorldNormal(i.normal);
   o.rgb=float4(lerp(_Paint.rgb*i.color.rgb,i.color.rgb,i.color.a),1-i.color.a);
   o.uv=i.uv;

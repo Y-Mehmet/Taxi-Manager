@@ -103,7 +103,7 @@ public class AbilityButton : MonoBehaviour
         // Check if we're in AllLevel scene (build index 1)
         int currentSceneIndex = UnityEngine.SceneManagement.SceneManager.GetActiveScene().buildIndex;
         
-        if (currentSceneIndex == 2) // AllLevel scene
+        if (gameObject.scene.name == "AllLevel") // AllLevel scene
         {
             // Check if ability is unlocked
             if (AbilityUnlockManager.Instance != null)
@@ -123,52 +123,40 @@ public class AbilityButton : MonoBehaviour
         UpdateButtonUI(currentCoins);
     }
 
+    bool wasReady;
+    int lastStock=-1;
+    void LateUpdate(){
+        if(abilityType!=AbilityType.RemoveWagons || !AbilityManager.Instance || !NorthPoleReady())return;
+        bool ready=AbilityManager.Instance.IsAbilityAvailable(abilityType);
+        int stock=NorthPole.Stock(abilityType);
+        if(ready!=wasReady||stock!=lastStock){
+            wasReady=ready;lastStock=stock;UpdateButtonUI(NorthPole.Gold);
+        }
+    }
+    bool NorthPoleReady()=>GameEconomy.Instance && NorthPole.Data!=null && button;
     private void HandleButtonClick()
     {
         if (AbilityManager.Instance == null || GameEconomy.Instance == null) return;
         if (AbilityUsageTracker.Instance == null) return;
 
-        // Get current cost based on usage count
-        int currentCost = AbilityUsageTracker.Instance.GetAbilityCost(abilityType);
-        int currentCoins = GameEconomy.Instance.GetMainCoins();
-
-        if (currentCoins < currentCost)
-        {
-//             Debug.LogWarning($"[AbilityButton] Not enough coins to buy {abilityType}. Required: {currentCost}, Have: {currentCoins}");
+        if (!AbilityManager.Instance.IsAbilityAvailable(abilityType) ||
+            AbilityUnlockManager.Instance && !AbilityUnlockManager.Instance.IsAbilityUnlocked(abilityType)) return;
+        int cost=NorthPole.Stock(abilityType)>0 ? 0 : NorthPole.Cost(abilityType);
+        if(abilityType==AbilityType.RemoveWagons && (cost<=NorthPole.Gold || AbilityManager.Instance.LassoActive)){
+            AbilityManager.Instance.ExecuteAbilityDirect(abilityType);
             return;
         }
-
-        // Convert UI position to world position for animation
-        Vector3 worldPosition = GetWorldPositionFromUI();
-        
-        /* Debug.Log($"[AbilityButton] Buying ability from position: {worldPosition}, Cost: {currentCost}"); */
-        
-        // Spend coins from main resource
-        if (GameEconomy.Instance.SpendMainCoins(currentCost))
-        {
-            // Notify invoice about booster usage
-            if (GameManager.Instance != null && GameManager.Instance.CurrentInvoice != null)
-            {
-                GameManager.Instance.CurrentInvoice.OnBoosterUsed(currentCost);
-            }
-
-            // Show spending animation with shake effect (only for abilities)
-            if (CoinAnimationManager.Instance != null)
-            {
-                CoinAnimationManager.Instance.ShowCoinSpendWithShake(currentCost, worldPosition);
-            }
-
-            // Track usage (increments counter for next use)
-            AbilityUsageTracker.Instance.OnAbilityUsed(abilityType);
-
-            // Execute ability
-            AbilityManager.Instance.ExecuteAbilityDirect(abilityType);
-
-            /* Debug.Log($"[AbilityButton] Successfully purchased and used {abilityType}."); */
-            
-            // Update UI immediately
-            UpdateButtonUI(GameEconomy.Instance.GetMainCoins());
+        if(!NorthPole.Use(abilityType)){
+            SnowShop.FreeBoost(this,abilityType,()=>UpdateButtonUI(NorthPole.Gold));
+            return;
         }
+        if(cost>0){
+            GameManager.Instance?.CurrentInvoice?.OnBoosterUsed(cost);
+            if(CoinAnimationManager.Instance)CoinAnimationManager.Instance.ShowCoinSpendWithShake(cost,GetWorldPositionFromUI());
+        }
+        AbilityUsageTracker.Instance.OnAbilityUsed(abilityType);
+        AbilityManager.Instance.ExecuteAbilityDirect(abilityType);
+        UpdateButtonUI(NorthPole.Gold);
     }
 
     /// <summary>
@@ -232,7 +220,7 @@ public class AbilityButton : MonoBehaviour
         // Check if we're in AllLevel scene (build index 1)
         int currentSceneIndex = UnityEngine.SceneManagement.SceneManager.GetActiveScene().buildIndex;
         
-        if (currentSceneIndex == 2) // AllLevel scene
+        if (gameObject.scene.name == "AllLevel") // AllLevel scene
         {
             // Check if ability is unlocked
             if (AbilityUnlockManager.Instance != null)
@@ -262,34 +250,23 @@ public class AbilityButton : MonoBehaviour
 
         if (!isAvailable)
         {
-            costText.text = "MAX";
+            costText.text = abilityType==AbilityType.RemoveWagons?"—":"MAX";
             costText.color = Color.white;
             button.interactable = false;
             return;
         }
 
         // Get current cost based on usage count
-        int currentCost = AbilityUsageTracker.Instance.GetAbilityCost(abilityType);
-
-        // Display cost
-        costText.text = currentCost.ToString();
-
-        // Set color based on affordability
-        if (coinCount >= currentCost)
-        {
-            costText.color = Color.white; // Can afford - white
-            button.interactable = true;
-        }
-        else
-        {
-            costText.color = Color.red; // Cannot afford - red
-            button.interactable = false;
-        }
+        int stock=NorthPole.Stock(abilityType);
+        int cost=NorthPole.Cost(abilityType);
+        bool canPay=stock>0 || coinCount>=cost;
+        bool video=!canPay && GameManager.Instance && GameManager.Instance.CurrentInvoice!=null &&
+            !GameManager.Instance.CurrentInvoice.usedVideo && SnowShop.Available("boost");
+        costText.text=stock>0?"Free x"+stock:video?"Video":cost.ToString();
+        costText.color=canPay||video?Color.white:Color.red;
+        button.interactable=canPay||video;
     }
-    
-    /// <summary>
-    /// Locked durumunu ayarlar (icon, text, interactable)
-    /// </summary>
+
     private void SetLockedState()
     {
         if (AbilityUnlockManager.Instance == null) return;

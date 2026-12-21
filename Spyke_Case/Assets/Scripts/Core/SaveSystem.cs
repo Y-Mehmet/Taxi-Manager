@@ -13,19 +13,26 @@ public static class SaveSystem
     /// Verilen SaveGameData nesnesini JSON olarak diske kaydeder.
     /// </summary>
     /// <param name="data">Kaydedilecek veri nesnesi.</param>
-    public static void Save(SaveGameData data)
+    public static void Save(SaveGameData data) => TrySave(data);
+
+    public static bool TrySave(SaveGameData data)
     {
-        if (NoelDeneme.TestData != null) return;
+        if (NoelDeneme.TestData != null) return false;
         string path = Path.Combine(Application.persistentDataPath, SAVE_FILE_NAME);
         try
         {
             string json = JsonUtility.ToJson(data, true); // 'true' for pretty print
-            File.WriteAllText(path, json);
+            string temp = path + ".tmp";
+            File.WriteAllText(temp, json);
+            if (File.Exists(path)) File.Replace(temp, path, null);
+            else File.Move(temp, path);
+            return true;
             /* Debug.Log($"<color=green>Game saved successfully to:</color> {path}"); */
         }
         catch (System.Exception e)
         {
             Debug.LogError($"Failed to save data to {path}. Error: {e.Message}");
+            return false;
         }
     }
 

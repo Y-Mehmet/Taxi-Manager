@@ -7,7 +7,7 @@ public static class FactoryArt
 {
     static readonly Color Steel=Hex(0x536984), Ink=Hex(0x182638), Silver=Hex(0xb0c4da),
         Amber=Hex(0xffae18), White=Hex(0xfffdfa), Glass=Hex(0x173457);
-    static Mesh sleigh;
+    static Mesh sleigh,auroraSleigh;
     internal static MetroCheckpointPath Belt {get; private set;}
     static readonly Dictionary<HyperCasualColor,Material> fleet=new();
     static Material enamel;
@@ -59,7 +59,9 @@ public static class FactoryArt
             }
             else if(r is MeshRenderer || r is SpriteRenderer)r.enabled=false;
         }
-        var visual=Place(model,sleigh,Livery(group.groupColor));
+        bool special=NorthPole.Equipped(2);
+        if(special && !auroraSleigh)auroraSleigh=WinterModels.Sled(false,true);
+        var visual=Place(model,special?auroraSleigh:sleigh,Livery(group.groupColor));
         visual.transform.localScale=new Vector3(1.145f,1.065f,1.008f);
         WinterModels.Equip(visual.transform);
         WinterModels.ArrowContrast(visual.transform,group.groupColor);
@@ -98,10 +100,6 @@ public static class FactoryArt
             bool outer=x==0 || x==grid.width-1 || y==0 || y==grid.height-1;
             m.Tile(p,grid.cellSize,outer?Hex(0x99abc5):Hex(0xc2cde0));
         }
-        // The road shares the factory projection so it cannot cover the bay markers.
-        m.Box(0,.012f,2.025f,8.12f,.045f,1.04f,Hex(0x45556c));
-        for(int i=-3;i<=3;i++)
-            m.Box(i*1.12f,.042f,2.04f,.63f,.009f,.036f,Silver);
         Belt=Object.FindFirstObjectByType<MetroCheckpointPath>();
         // A single row of gifts runs between long polished guide rails.
         m.Box(0,-.042f,6.15f,7.32f,.19f,3.27f,Ink,.025f);
@@ -168,7 +166,7 @@ public static class FactoryArt
             m.Box(x,.09f,6,.24f,.34f,4.2f,Steel,.04f);
             m.Box(x,.268f,6,.15f,.023f,4.1f,Silver);
             m.Box(x,.06f,-3.48f,.12f,.18f,10.00f,Silver,.018f);
-            for(int i=0;i<11;i++){
+            for(int i=0;i<10;i++){
                 float z=i-8;
                 m.Box(s*4.44f,-.043f,z,1.34f,.2f,.984f,Steel,.035f);
                 m.Box(s*3.94f,.08f,z,.117f,.072f,.134f,Ink);
@@ -182,16 +180,7 @@ public static class FactoryArt
                 m.Box(s*4.29f,.031f,4.39f+i*.791f,.94f,.15f,.78f,Steel,.043f);
                 m.Box(s*4.29f,.13f,4.39f+i*.791f,.51f,.092f,.121f,i%2==0?White:Hex(0xd62a40),.014f,30*s);
             }
-            if(!lower)Hazard(m,2.87f*s,-8.63f);
-        }
-        // Stacked cartons, strapped pallets and the delivery cottage outside the playable area.
-        for(int i=0;i<3;i++){
-            float x=i==1?4.74f:-4.76f,z=i==0?2.87f:i==1?-4.95f:-6.8f;
-            m.Box(x,.066f,z,1.02f,.131f,1.38f,Amber);
-            for(int j=0;j<2;j++){
-                m.Box(x,.366f,z+j*.594f-.30f,.80f,.49f,.562f,Hex(0xc58a54),.015f);
-                m.Box(x,.617f,z+j*.594f-.30f,.136f,.015f,.555f,Hex(0xffd694));
-            }
+
         }
         var air=new GameObject("Christmas snowfall");
         air.layer=level.gameObject.layer;
@@ -313,10 +302,5 @@ public static class FactoryArt
             m.Box(c.x+s*.179f,c.y,c.z,.075f,.067f,.414f,White,.021f);
             m.Box(c.x,c.y,c.z+s*.179f,.30f,.067f,.076f,White,.016f);
         }
-    }
-    static void Hazard(FactoryMesh m,float x,float z)
-    {
-        m.Box(x,.084f,z,1.28f,.161f,.153f,Ink,.021f);
-        for(int i=-2;i<=2;i++)m.Box(x+.245f*i,.168f,z,.125f,.015f,.164f,z>0?(i%2==0?White:Hex(0xf12940)):Amber,0,32);
     }
 }

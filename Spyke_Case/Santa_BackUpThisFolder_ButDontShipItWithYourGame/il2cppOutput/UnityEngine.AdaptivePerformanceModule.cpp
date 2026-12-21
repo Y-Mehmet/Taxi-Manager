@@ -182,7 +182,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void UnityEngine__AdaptivePerformanceModule__
 #pragma clang diagnostic ignored "-Winvalid-offsetof"
 #pragma clang diagnostic ignored "-Wunused-variable"
 #endif
-// Method Definition Index: 66197
+// Method Definition Index: 66201
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void EmbeddedAttribute__ctor_m0FDF4083A188E1969B2CEDBE8427D59B66E97525 (EmbeddedAttribute_tD49F7619526CE58E87808B237D056F411A839EA3* __this, const RuntimeMethod* method) 
 {
 	//<source_info:<no-source>:1>
@@ -199,7 +199,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void EmbeddedAttribute__ctor_m0FDF4083A188E19
 #pragma clang diagnostic ignored "-Winvalid-offsetof"
 #pragma clang diagnostic ignored "-Wunused-variable"
 #endif
-// Method Definition Index: 66198
+// Method Definition Index: 66202
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void RefSafetyRulesAttribute__ctor_m4B2B90F41D61436103CA5670CF7E613F957D67C7 (RefSafetyRulesAttribute_t0AF9234A29720776753B31F96BD883BE8F32BF93* __this, int32_t ___0_p, const RuntimeMethod* method) 
 {
 	//<source_info:<no-source>:1>
@@ -218,7 +218,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void RefSafetyRulesAttribute__ctor_m4B2B90F41
 #pragma clang diagnostic ignored "-Winvalid-offsetof"
 #pragma clang diagnostic ignored "-Wunused-variable"
 #endif
-// Method Definition Index: 66199
+// Method Definition Index: 66203
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void __UnityModuleInitialization_Initialize_mABF0987CA29963D24C7883C97FC2BE23B08BEB6F (const RuntimeMethod* method) 
 {
 	{
@@ -236,7 +236,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void __UnityModuleInitialization_Initialize_m
 #pragma clang diagnostic ignored "-Winvalid-offsetof"
 #pragma clang diagnostic ignored "-Wunused-variable"
 #endif
-// Method Definition Index: 66200
+// Method Definition Index: 66204
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR RuntimeObject* UnityEngine__AdaptivePerformanceModule__SFR_FBAyj_m148791782CD315951B5F40268B4E31D46B4C9439 (const RuntimeMethod* method) 
 {
 	//<source_info:<no-source>:1>
@@ -244,7 +244,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR RuntimeObject* UnityEngine__AdaptivePerforman
 		return NULL;
 	}
 }
-// Method Definition Index: 66201
+// Method Definition Index: 66205
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void UnityEngine__AdaptivePerformanceModule__SFR_F3QQq_mC101281821959B59D659DC8F0324C7BAD1BF0A87 (const RuntimeMethod* method) 
 {
 	//<source_info:<no-source>:1>
@@ -252,7 +252,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void UnityEngine__AdaptivePerformanceModule__
 		return;
 	}
 }
-// Method Definition Index: 66202
+// Method Definition Index: 66206
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR RuntimeObject* UnityEngine__AdaptivePerformanceModule__SFR_FBQOU_mA6720BB9B8DA226D620C5E9CDFBA9EE56D94025D (const RuntimeMethod* method) 
 {
 	//<source_info:<no-source>:1>
@@ -260,7 +260,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR RuntimeObject* UnityEngine__AdaptivePerforman
 		return NULL;
 	}
 }
-// Method Definition Index: 66203
+// Method Definition Index: 66207
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void UnityEngine__AdaptivePerformanceModule__SFR_F6uF1_m9A6B193A2E4B5C8D56BF827901044EC195CCDA5E (const RuntimeMethod* method) 
 {
 	//<source_info:<no-source>:1>
@@ -268,7 +268,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void UnityEngine__AdaptivePerformanceModule__
 		return;
 	}
 }
-// Method Definition Index: 66204
+// Method Definition Index: 66208
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR RuntimeObject* UnityEngine__AdaptivePerformanceModule__SFR_F2sHm_mC94F509AD498971DDCB943CFABB247A5DC4A8A99 (const RuntimeMethod* method) 
 {
 	//<source_info:<no-source>:1>
@@ -276,7 +276,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR RuntimeObject* UnityEngine__AdaptivePerforman
 		return NULL;
 	}
 }
-// Method Definition Index: 66205
+// Method Definition Index: 66209
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void UnityEngine__AdaptivePerformanceModule__SFR_F3sBA_mE4C18D4D0F01905A526C3FA0F0D21D494C5073FF (const RuntimeMethod* method) 
 {
 	//<source_info:<no-source>:1>
@@ -284,7 +284,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void UnityEngine__AdaptivePerformanceModule__
 		return;
 	}
 }
-// Method Definition Index: 66206
+// Method Definition Index: 66210
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR RuntimeObject* UnityEngine__AdaptivePerformanceModule__SFR_F4cl1_m47F36157DAAE46DAA5D95E55DD798754BBF142E9 (const RuntimeMethod* method) 
 {
 	//<source_info:<no-source>:1>
@@ -292,7 +292,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR RuntimeObject* UnityEngine__AdaptivePerforman
 		return NULL;
 	}
 }
-// Method Definition Index: 66207
+// Method Definition Index: 66211
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void UnityEngine__AdaptivePerformanceModule__SFR_F4Bef_m3715A57B26AB03FC9F3A2551A2DF7BFBADC0B33D (const RuntimeMethod* method) 
 {
 	//<source_info:<no-source>:1>
@@ -300,7 +300,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void UnityEngine__AdaptivePerformanceModule__
 		return;
 	}
 }
-// Method Definition Index: 66208
+// Method Definition Index: 66212
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR RuntimeObject* UnityEngine__AdaptivePerformanceModule__SFR_F2qSE_mA0B9675407DEC2EA3E1D90D24B0102061FC98411 (const RuntimeMethod* method) 
 {
 	//<source_info:<no-source>:1>
@@ -308,7 +308,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR RuntimeObject* UnityEngine__AdaptivePerforman
 		return NULL;
 	}
 }
-// Method Definition Index: 66209
+// Method Definition Index: 66213
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void UnityEngine__AdaptivePerformanceModule__SFR_F3pV5_m114F8A19FE90FDE41E07CDDA9C48A4460B24217C (const RuntimeMethod* method) 
 {
 	//<source_info:<no-source>:1>
@@ -316,7 +316,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void UnityEngine__AdaptivePerformanceModule__
 		return;
 	}
 }
-// Method Definition Index: 66210
+// Method Definition Index: 66214
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR RuntimeObject* UnityEngine__AdaptivePerformanceModule__SFR_F2RJx_mD6556B50E2F290BF5C1BD92337AAC81F8898A4E2 (const RuntimeMethod* method) 
 {
 	//<source_info:<no-source>:1>
@@ -324,7 +324,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR RuntimeObject* UnityEngine__AdaptivePerforman
 		return NULL;
 	}
 }
-// Method Definition Index: 66211
+// Method Definition Index: 66215
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void UnityEngine__AdaptivePerformanceModule__SFR_F7hsE_m31EE330867E2CDD2277EF1792C280CCDC8524341 (const RuntimeMethod* method) 
 {
 	//<source_info:<no-source>:1>
@@ -332,7 +332,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void UnityEngine__AdaptivePerformanceModule__
 		return;
 	}
 }
-// Method Definition Index: 66212
+// Method Definition Index: 66216
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR RuntimeObject* UnityEngine__AdaptivePerformanceModule__SFR_FEmbv_m420688D5F43CFBF8DFD2DCEFD270297393B85148 (const RuntimeMethod* method) 
 {
 	//<source_info:<no-source>:1>
@@ -340,7 +340,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR RuntimeObject* UnityEngine__AdaptivePerforman
 		return NULL;
 	}
 }
-// Method Definition Index: 66213
+// Method Definition Index: 66217
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void UnityEngine__AdaptivePerformanceModule__SFR_FDDvt_mCCC20E77927D716E7FEAA1473D16D9C6DBF3D0DB (const RuntimeMethod* method) 
 {
 	//<source_info:<no-source>:1>
@@ -348,7 +348,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void UnityEngine__AdaptivePerformanceModule__
 		return;
 	}
 }
-// Method Definition Index: 66214
+// Method Definition Index: 66218
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR RuntimeObject* UnityEngine__AdaptivePerformanceModule__SFR_F2lxz_m47CF7213779231308187320343BD98BC8BBE8630 (const RuntimeMethod* method) 
 {
 	//<source_info:<no-source>:1>
@@ -356,7 +356,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR RuntimeObject* UnityEngine__AdaptivePerforman
 		return NULL;
 	}
 }
-// Method Definition Index: 66215
+// Method Definition Index: 66219
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void UnityEngine__AdaptivePerformanceModule__SFR_FJ2OM_m5EBFE67F90017B1D983FDD1F9104B13171967A7A (const RuntimeMethod* method) 
 {
 	//<source_info:<no-source>:1>
@@ -364,7 +364,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void UnityEngine__AdaptivePerformanceModule__
 		return;
 	}
 }
-// Method Definition Index: 66216
+// Method Definition Index: 66220
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR RuntimeObject* UnityEngine__AdaptivePerformanceModule__SFR_FGwQm_mE4655A4E3D74F8CADBD617762BF686CF8A72DB64 (const RuntimeMethod* method) 
 {
 	//<source_info:<no-source>:1>
@@ -372,7 +372,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR RuntimeObject* UnityEngine__AdaptivePerforman
 		return NULL;
 	}
 }
-// Method Definition Index: 66217
+// Method Definition Index: 66221
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void UnityEngine__AdaptivePerformanceModule__SFR_F1SFE_m64646B9A01CA2E50E3B5905975325FF9282452D4 (const RuntimeMethod* method) 
 {
 	//<source_info:<no-source>:1>
@@ -380,7 +380,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void UnityEngine__AdaptivePerformanceModule__
 		return;
 	}
 }
-// Method Definition Index: 66218
+// Method Definition Index: 66222
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR RuntimeObject* UnityEngine__AdaptivePerformanceModule__SFR_F8XLD_m3DCBC3E027504444319B0B42530824F3E6E7327B (const RuntimeMethod* method) 
 {
 	//<source_info:<no-source>:1>
@@ -388,7 +388,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR RuntimeObject* UnityEngine__AdaptivePerforman
 		return NULL;
 	}
 }
-// Method Definition Index: 66219
+// Method Definition Index: 66223
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void UnityEngine__AdaptivePerformanceModule__SFR_FtazX_mD76ABFE32C41AA5F14270A0A50F2D40C41BF5A10 (const RuntimeMethod* method) 
 {
 	//<source_info:<no-source>:1>
@@ -396,7 +396,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void UnityEngine__AdaptivePerformanceModule__
 		return;
 	}
 }
-// Method Definition Index: 66220
+// Method Definition Index: 66224
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR RuntimeObject* UnityEngine__AdaptivePerformanceModule__SFR_FJVoU_m280C9F87C01820C74298921B4A304AA6DA2D63AF (const RuntimeMethod* method) 
 {
 	//<source_info:<no-source>:1>
@@ -404,7 +404,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR RuntimeObject* UnityEngine__AdaptivePerforman
 		return NULL;
 	}
 }
-// Method Definition Index: 66221
+// Method Definition Index: 66225
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void UnityEngine__AdaptivePerformanceModule__SFR_F3CBi_m8A57B5E64AC920DE232F46CB4D7E44354A55F28B (const RuntimeMethod* method) 
 {
 	//<source_info:<no-source>:1>
@@ -412,7 +412,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void UnityEngine__AdaptivePerformanceModule__
 		return;
 	}
 }
-// Method Definition Index: 66222
+// Method Definition Index: 66226
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR RuntimeObject* UnityEngine__AdaptivePerformanceModule__SFR_F8Sa3_mCBA440C05F93155C7FEB490484D177599DEDCAA4 (const RuntimeMethod* method) 
 {
 	//<source_info:<no-source>:1>
@@ -420,7 +420,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR RuntimeObject* UnityEngine__AdaptivePerforman
 		return NULL;
 	}
 }
-// Method Definition Index: 66223
+// Method Definition Index: 66227
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void UnityEngine__AdaptivePerformanceModule__SFR_FGUhg_mA5241EF193FA71C9E5A82248420A84820FE04243 (const RuntimeMethod* method) 
 {
 	//<source_info:<no-source>:1>
@@ -428,7 +428,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void UnityEngine__AdaptivePerformanceModule__
 		return;
 	}
 }
-// Method Definition Index: 66224
+// Method Definition Index: 66228
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR RuntimeObject* UnityEngine__AdaptivePerformanceModule__SFR_F8vUD_mF283612FBB6130509CFC3C6CDBBC19DB97742EB5 (const RuntimeMethod* method) 
 {
 	//<source_info:<no-source>:1>
@@ -436,7 +436,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR RuntimeObject* UnityEngine__AdaptivePerforman
 		return NULL;
 	}
 }
-// Method Definition Index: 66225
+// Method Definition Index: 66229
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void UnityEngine__AdaptivePerformanceModule__SFR_FEFdq_mAAD4A6DD0AAFE8B4A81AF96C86D4FD4A83BB3AE9 (const RuntimeMethod* method) 
 {
 	//<source_info:<no-source>:1>
@@ -444,7 +444,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void UnityEngine__AdaptivePerformanceModule__
 		return;
 	}
 }
-// Method Definition Index: 66226
+// Method Definition Index: 66230
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR RuntimeObject* UnityEngine__AdaptivePerformanceModule__SFR_F3LfC_m29910DDD534D5721AA1C28E6AC811090EFD6B3A5 (const RuntimeMethod* method) 
 {
 	//<source_info:<no-source>:1>
@@ -452,7 +452,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR RuntimeObject* UnityEngine__AdaptivePerforman
 		return NULL;
 	}
 }
-// Method Definition Index: 66227
+// Method Definition Index: 66231
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void UnityEngine__AdaptivePerformanceModule__SFR_F27aP_m68DA71F961F69CDB671C1AEBBB3E81417AC8D99D (const RuntimeMethod* method) 
 {
 	//<source_info:<no-source>:1>
@@ -460,7 +460,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void UnityEngine__AdaptivePerformanceModule__
 		return;
 	}
 }
-// Method Definition Index: 66228
+// Method Definition Index: 66232
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR RuntimeObject* UnityEngine__AdaptivePerformanceModule__SFR_FHwE1_m71904DF9837444E072826DD5F0BA23DD176286ED (const RuntimeMethod* method) 
 {
 	//<source_info:<no-source>:1>
@@ -468,7 +468,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR RuntimeObject* UnityEngine__AdaptivePerforman
 		return NULL;
 	}
 }
-// Method Definition Index: 66229
+// Method Definition Index: 66233
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void UnityEngine__AdaptivePerformanceModule__SFR_F9MLM_m91F9FAA5F073C0FD8FDA3903B3FDA85F2593BA6B (const RuntimeMethod* method) 
 {
 	//<source_info:<no-source>:1>
@@ -476,7 +476,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void UnityEngine__AdaptivePerformanceModule__
 		return;
 	}
 }
-// Method Definition Index: 66230
+// Method Definition Index: 66234
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR RuntimeObject* UnityEngine__AdaptivePerformanceModule__SFR_F3383_m57047E3909F6A8D1B666810A983D27588EFDA6BD (const RuntimeMethod* method) 
 {
 	//<source_info:<no-source>:1>
@@ -484,7 +484,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR RuntimeObject* UnityEngine__AdaptivePerforman
 		return NULL;
 	}
 }
-// Method Definition Index: 66231
+// Method Definition Index: 66235
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void UnityEngine__AdaptivePerformanceModule__SFR_F77I6_m4B449A2A815C46EFFDD369786C21575E9B770B16 (const RuntimeMethod* method) 
 {
 	//<source_info:<no-source>:1>
@@ -492,7 +492,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void UnityEngine__AdaptivePerformanceModule__
 		return;
 	}
 }
-// Method Definition Index: 66232
+// Method Definition Index: 66236
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR RuntimeObject* UnityEngine__AdaptivePerformanceModule__SFR_F3uIp_m2F10973C1AD0C9AAE14C7AC430582DFF22EAB486 (const RuntimeMethod* method) 
 {
 	//<source_info:<no-source>:1>
@@ -500,7 +500,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR RuntimeObject* UnityEngine__AdaptivePerforman
 		return NULL;
 	}
 }
-// Method Definition Index: 66233
+// Method Definition Index: 66237
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void UnityEngine__AdaptivePerformanceModule__SFR_F1J98_m95232F186D4123890BC774C0B340D70156A04EB5 (const RuntimeMethod* method) 
 {
 	//<source_info:<no-source>:1>
@@ -508,7 +508,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void UnityEngine__AdaptivePerformanceModule__
 		return;
 	}
 }
-// Method Definition Index: 66234
+// Method Definition Index: 66238
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR RuntimeObject* UnityEngine__AdaptivePerformanceModule__SFR_F59gw_m9B558D6871A7405A05F3CB9F68AD253D12DB0AB8 (const RuntimeMethod* method) 
 {
 	//<source_info:<no-source>:1>
@@ -516,7 +516,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR RuntimeObject* UnityEngine__AdaptivePerforman
 		return NULL;
 	}
 }
-// Method Definition Index: 66235
+// Method Definition Index: 66239
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void UnityEngine__AdaptivePerformanceModule__SFR_FCUmw_m83ABA2FE8F887A7C6ABDC2A6DE076FD0995BDA17 (const RuntimeMethod* method) 
 {
 	//<source_info:<no-source>:1>
@@ -524,7 +524,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void UnityEngine__AdaptivePerformanceModule__
 		return;
 	}
 }
-// Method Definition Index: 66236
+// Method Definition Index: 66240
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR RuntimeObject* UnityEngine__AdaptivePerformanceModule__SFR_FGUPy_m446441E366AB83EFB547B0A6BAB009B24B0FFA7A (const RuntimeMethod* method) 
 {
 	//<source_info:<no-source>:1>
@@ -532,7 +532,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR RuntimeObject* UnityEngine__AdaptivePerforman
 		return NULL;
 	}
 }
-// Method Definition Index: 66237
+// Method Definition Index: 66241
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void UnityEngine__AdaptivePerformanceModule__SFR_FDN85_m403ED5C00C0F0FF171BB6D596BF63E55AC9F0541 (const RuntimeMethod* method) 
 {
 	//<source_info:<no-source>:1>
@@ -540,7 +540,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void UnityEngine__AdaptivePerformanceModule__
 		return;
 	}
 }
-// Method Definition Index: 66238
+// Method Definition Index: 66242
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR RuntimeObject* UnityEngine__AdaptivePerformanceModule__SFR_F1Glb_m59F3A68A0BE6AAD3732A177F43313F33879EF738 (const RuntimeMethod* method) 
 {
 	//<source_info:<no-source>:1>
@@ -548,7 +548,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR RuntimeObject* UnityEngine__AdaptivePerforman
 		return NULL;
 	}
 }
-// Method Definition Index: 66239
+// Method Definition Index: 66243
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void UnityEngine__AdaptivePerformanceModule__SFR_FGspJ_m073E0FBBF6AAE03B9E2088B6F85BA8ABC83B1A54 (const RuntimeMethod* method) 
 {
 	//<source_info:<no-source>:1>
@@ -556,7 +556,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void UnityEngine__AdaptivePerformanceModule__
 		return;
 	}
 }
-// Method Definition Index: 66240
+// Method Definition Index: 66244
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR RuntimeObject* UnityEngine__AdaptivePerformanceModule__SFR_F2Td2_mA5580791CF0DAA96F9DB715969BA531A9A5115FE (const RuntimeMethod* method) 
 {
 	//<source_info:<no-source>:1>
@@ -564,7 +564,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR RuntimeObject* UnityEngine__AdaptivePerforman
 		return NULL;
 	}
 }
-// Method Definition Index: 66241
+// Method Definition Index: 66245
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void UnityEngine__AdaptivePerformanceModule__SFR_FDojq_m538099C520E7F8BCC5E5BD5ED1748B0F4347C2B7 (const RuntimeMethod* method) 
 {
 	//<source_info:<no-source>:1>
@@ -572,7 +572,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void UnityEngine__AdaptivePerformanceModule__
 		return;
 	}
 }
-// Method Definition Index: 66242
+// Method Definition Index: 66246
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR RuntimeObject* UnityEngine__AdaptivePerformanceModule__SFR_FJ9cb_m02FF87D4794E9C26BD7C4407C493427BF97ECCCA (const RuntimeMethod* method) 
 {
 	//<source_info:<no-source>:1>
@@ -580,7 +580,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR RuntimeObject* UnityEngine__AdaptivePerforman
 		return NULL;
 	}
 }
-// Method Definition Index: 66243
+// Method Definition Index: 66247
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void UnityEngine__AdaptivePerformanceModule__SFR_F2YhS_mF869409AB2A892E877970F2D86B6AED228898E09 (const RuntimeMethod* method) 
 {
 	//<source_info:<no-source>:1>
@@ -588,7 +588,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void UnityEngine__AdaptivePerformanceModule__
 		return;
 	}
 }
-// Method Definition Index: 66244
+// Method Definition Index: 66248
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR RuntimeObject* UnityEngine__AdaptivePerformanceModule__SFR_F62X1_m41260F4E6FD1548AABBB07C135E1B83EE1A93F10 (const RuntimeMethod* method) 
 {
 	//<source_info:<no-source>:1>
@@ -596,7 +596,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR RuntimeObject* UnityEngine__AdaptivePerforman
 		return NULL;
 	}
 }
-// Method Definition Index: 66245
+// Method Definition Index: 66249
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void UnityEngine__AdaptivePerformanceModule__SFR_FCLVV_mD15F194642F3BA98B2CF928EFB30B8572AEBB2F2 (const RuntimeMethod* method) 
 {
 	//<source_info:<no-source>:1>
@@ -604,7 +604,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void UnityEngine__AdaptivePerformanceModule__
 		return;
 	}
 }
-// Method Definition Index: 66246
+// Method Definition Index: 66250
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR RuntimeObject* UnityEngine__AdaptivePerformanceModule__SFR_FKO2n_mD4ADBEE376C913E270D1CDA7AC824EDEFC936B3F (const RuntimeMethod* method) 
 {
 	//<source_info:<no-source>:1>
@@ -612,7 +612,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR RuntimeObject* UnityEngine__AdaptivePerforman
 		return NULL;
 	}
 }
-// Method Definition Index: 66247
+// Method Definition Index: 66251
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void UnityEngine__AdaptivePerformanceModule__SFR_F4SR0_mCA9945CE8F11F7B1747116FA0AAE5E5721F80CF5 (const RuntimeMethod* method) 
 {
 	//<source_info:<no-source>:1>
@@ -620,7 +620,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void UnityEngine__AdaptivePerformanceModule__
 		return;
 	}
 }
-// Method Definition Index: 66248
+// Method Definition Index: 66252
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR RuntimeObject* UnityEngine__AdaptivePerformanceModule__SFR_F8wfO_m3C98F14F0A3F5529A18CB6BF06B8138A5BE673F3 (const RuntimeMethod* method) 
 {
 	//<source_info:<no-source>:1>
@@ -628,7 +628,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR RuntimeObject* UnityEngine__AdaptivePerforman
 		return NULL;
 	}
 }
-// Method Definition Index: 66249
+// Method Definition Index: 66253
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void UnityEngine__AdaptivePerformanceModule__SFR_F2ckr_m0CCB4FF0B60B2080FA7AE72B76C77AE693DBC11A (const RuntimeMethod* method) 
 {
 	//<source_info:<no-source>:1>
@@ -636,7 +636,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void UnityEngine__AdaptivePerformanceModule__
 		return;
 	}
 }
-// Method Definition Index: 66250
+// Method Definition Index: 66254
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR RuntimeObject* UnityEngine__AdaptivePerformanceModule__SFR_FLKu2_m9C79AC7DA6F3CB1E312B470D288CB901F401C9F8 (const RuntimeMethod* method) 
 {
 	//<source_info:<no-source>:1>
@@ -644,7 +644,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR RuntimeObject* UnityEngine__AdaptivePerforman
 		return NULL;
 	}
 }
-// Method Definition Index: 66251
+// Method Definition Index: 66255
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void UnityEngine__AdaptivePerformanceModule__SFR_FC80R_m97C4592B0FEB80B9BBF5C8D124B9966AEDC2B21C (const RuntimeMethod* method) 
 {
 	//<source_info:<no-source>:1>
@@ -652,7 +652,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void UnityEngine__AdaptivePerformanceModule__
 		return;
 	}
 }
-// Method Definition Index: 66252
+// Method Definition Index: 66256
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR RuntimeObject* UnityEngine__AdaptivePerformanceModule__SFR_F7gaH_mB13349195896BA04CB7BCAD79C434C102768FDFF (const RuntimeMethod* method) 
 {
 	//<source_info:<no-source>:1>
@@ -660,7 +660,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR RuntimeObject* UnityEngine__AdaptivePerforman
 		return NULL;
 	}
 }
-// Method Definition Index: 66253
+// Method Definition Index: 66257
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void UnityEngine__AdaptivePerformanceModule__SFR_FHUwd_m31502F3D974D8ED97F72D4060D043855990057B9 (const RuntimeMethod* method) 
 {
 	//<source_info:<no-source>:1>
@@ -668,7 +668,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void UnityEngine__AdaptivePerformanceModule__
 		return;
 	}
 }
-// Method Definition Index: 66254
+// Method Definition Index: 66258
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR RuntimeObject* UnityEngine__AdaptivePerformanceModule__SFR_F7TIV_m3A577CA57A25F10BD67E821F474224BA913A311A (const RuntimeMethod* method) 
 {
 	//<source_info:<no-source>:1>
@@ -676,7 +676,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR RuntimeObject* UnityEngine__AdaptivePerforman
 		return NULL;
 	}
 }
-// Method Definition Index: 66255
+// Method Definition Index: 66259
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void UnityEngine__AdaptivePerformanceModule__SFR_FDwoY_m54ABCB2BA76066A4151CC741B66BF648B09D8FA2 (const RuntimeMethod* method) 
 {
 	//<source_info:<no-source>:1>
@@ -684,7 +684,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void UnityEngine__AdaptivePerformanceModule__
 		return;
 	}
 }
-// Method Definition Index: 66256
+// Method Definition Index: 66260
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR RuntimeObject* UnityEngine__AdaptivePerformanceModule__SFR_FGyTy_m39CCEFC7F4461ED565898C073C6A9C590D760372 (const RuntimeMethod* method) 
 {
 	//<source_info:<no-source>:1>
@@ -692,7 +692,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR RuntimeObject* UnityEngine__AdaptivePerforman
 		return NULL;
 	}
 }
-// Method Definition Index: 66257
+// Method Definition Index: 66261
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void UnityEngine__AdaptivePerformanceModule__SFR_F9sT3_m9464FBD07A1D69405B7AEDD473D88E91EF440B63 (const RuntimeMethod* method) 
 {
 	//<source_info:<no-source>:1>
@@ -700,7 +700,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void UnityEngine__AdaptivePerformanceModule__
 		return;
 	}
 }
-// Method Definition Index: 66258
+// Method Definition Index: 66262
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR RuntimeObject* UnityEngine__AdaptivePerformanceModule__SFR_FKqeI_m64073FB205CAF105167CA7370A8169F4157830C8 (const RuntimeMethod* method) 
 {
 	//<source_info:<no-source>:1>
@@ -708,7 +708,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR RuntimeObject* UnityEngine__AdaptivePerforman
 		return NULL;
 	}
 }
-// Method Definition Index: 66259
+// Method Definition Index: 66263
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void UnityEngine__AdaptivePerformanceModule__SFR_FupNN_m459C656DC5F1D574C6E39DD09623A3C1F053948E (const RuntimeMethod* method) 
 {
 	//<source_info:<no-source>:1>
@@ -716,7 +716,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void UnityEngine__AdaptivePerformanceModule__
 		return;
 	}
 }
-// Method Definition Index: 66260
+// Method Definition Index: 66264
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR RuntimeObject* UnityEngine__AdaptivePerformanceModule__SFR_F80Gn_m43D9AAE93F2F93ACB66A57667A856CF1F4D15134 (const RuntimeMethod* method) 
 {
 	//<source_info:<no-source>:1>
@@ -724,7 +724,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR RuntimeObject* UnityEngine__AdaptivePerforman
 		return NULL;
 	}
 }
-// Method Definition Index: 66261
+// Method Definition Index: 66265
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void UnityEngine__AdaptivePerformanceModule__SFR_FCkRY_m4F48EC4906111A45D1448D139B6AC764F3C02D27 (const RuntimeMethod* method) 
 {
 	//<source_info:<no-source>:1>
@@ -732,7 +732,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void UnityEngine__AdaptivePerformanceModule__
 		return;
 	}
 }
-// Method Definition Index: 66262
+// Method Definition Index: 66266
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void UnityEngine__AdaptivePerformanceModule__SFR_Register_mA766B84256D9A99BA541AE21F83C74D62A72385B (const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -845,7 +845,7 @@ IL_00c0:
 		return;
 	}
 }
-// Method Definition Index: 66263
+// Method Definition Index: 66267
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void UnityEngine__AdaptivePerformanceModule__SFR_RegisterLifecycleMethod_mA481E4DBEEC2A2DD8702F29091AEE4AE973A1C1B (const RuntimeMethod* method) 
 {
 	{
@@ -863,7 +863,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void UnityEngine__AdaptivePerformanceModule__
 #pragma clang diagnostic ignored "-Winvalid-offsetof"
 #pragma clang diagnostic ignored "-Wunused-variable"
 #endif
-// Method Definition Index: 66264
+// Method Definition Index: 66268
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR float AdaptivePerformanceRenderSettings_get_MainLightShadowmapResolutionMultiplier_m1C321FC5CE335F500CC453F77D2C5D65AC09FE04 (const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -880,7 +880,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR float AdaptivePerformanceRenderSettings_get_M
 		return L_0;
 	}
 }
-// Method Definition Index: 66265
+// Method Definition Index: 66269
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR float AdaptivePerformanceRenderSettings_get_DecalsDrawDistance_m8AF659B95A9FE171DEB3E3E78D8D9E9E998979F0 (const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -897,7 +897,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR float AdaptivePerformanceRenderSettings_get_D
 		return L_0;
 	}
 }
-// Method Definition Index: 66266
+// Method Definition Index: 66270
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR int32_t AdaptivePerformanceRenderSettings_get_MainLightShadowCascadesCountBias_m3947CFDDEBDAEB4946390D6B4974FE71EE198FE7 (const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -914,7 +914,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR int32_t AdaptivePerformanceRenderSettings_get
 		return L_0;
 	}
 }
-// Method Definition Index: 66267
+// Method Definition Index: 66271
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR int32_t AdaptivePerformanceRenderSettings_get_ShadowQualityBias_m8BBA723E51D4603E8F2FBA544145F96075EF0C29 (const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -931,7 +931,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR int32_t AdaptivePerformanceRenderSettings_get
 		return L_0;
 	}
 }
-// Method Definition Index: 66268
+// Method Definition Index: 66272
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR float AdaptivePerformanceRenderSettings_get_LutBias_mA1A9D48AD9489390B87E4584569CDE3B68B2FEE1 (const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -948,7 +948,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR float AdaptivePerformanceRenderSettings_get_L
 		return L_0;
 	}
 }
-// Method Definition Index: 66269
+// Method Definition Index: 66273
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR float AdaptivePerformanceRenderSettings_get_MaxShadowDistanceMultiplier_mEE56BC01EF9E54E376E829FDA3AD3847C3CF097B (const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -965,7 +965,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR float AdaptivePerformanceRenderSettings_get_M
 		return L_0;
 	}
 }
-// Method Definition Index: 66270
+// Method Definition Index: 66274
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR float AdaptivePerformanceRenderSettings_get_RenderScaleMultiplier_mCCF91DB09F0BC934D15030DF71DB15A0B0184666 (const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -982,7 +982,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR float AdaptivePerformanceRenderSettings_get_R
 		return L_0;
 	}
 }
-// Method Definition Index: 66271
+// Method Definition Index: 66275
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR int32_t AdaptivePerformanceRenderSettings_get_AntiAliasingQualityBias_mEBB5ED9C94908FFBF82393A9C82028602D29B9C3 (const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -999,7 +999,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR int32_t AdaptivePerformanceRenderSettings_get
 		return L_0;
 	}
 }
-// Method Definition Index: 66272
+// Method Definition Index: 66276
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool AdaptivePerformanceRenderSettings_get_SkipFrontToBackSorting_m4E9D5CD20F1869E93DB9FFAD874B607668732D25 (const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -1016,7 +1016,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool AdaptivePerformanceRenderSettings_get_Sk
 		return L_0;
 	}
 }
-// Method Definition Index: 66273
+// Method Definition Index: 66277
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool AdaptivePerformanceRenderSettings_get_SkipTransparentObjects_mF14292D682D98CD5D4BF34B9CA606FDE38918F6E (const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -1033,7 +1033,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool AdaptivePerformanceRenderSettings_get_Sk
 		return L_0;
 	}
 }
-// Method Definition Index: 66274
+// Method Definition Index: 66278
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void AdaptivePerformanceRenderSettings__cctor_mAA2D2F6F74CADD156149ADB4939A7D4ABDDD118D (const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -1057,7 +1057,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void AdaptivePerformanceRenderSettings__cctor
 #ifdef __clang__
 #pragma clang diagnostic pop
 #endif
-// Method Definition Index: 66201
+// Method Definition Index: 66205
 IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR void UnityEngine__AdaptivePerformanceModule__SFR_F3QQq_mC101281821959B59D659DC8F0324C7BAD1BF0A87_inline (const RuntimeMethod* method) 
 {
 	//<source_info:<no-source>:1>
@@ -1065,7 +1065,7 @@ IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR void UnityEngine__AdaptivePerform
 		return;
 	}
 }
-// Method Definition Index: 66203
+// Method Definition Index: 66207
 IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR void UnityEngine__AdaptivePerformanceModule__SFR_F6uF1_m9A6B193A2E4B5C8D56BF827901044EC195CCDA5E_inline (const RuntimeMethod* method) 
 {
 	//<source_info:<no-source>:1>
@@ -1073,7 +1073,7 @@ IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR void UnityEngine__AdaptivePerform
 		return;
 	}
 }
-// Method Definition Index: 66205
+// Method Definition Index: 66209
 IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR void UnityEngine__AdaptivePerformanceModule__SFR_F3sBA_mE4C18D4D0F01905A526C3FA0F0D21D494C5073FF_inline (const RuntimeMethod* method) 
 {
 	//<source_info:<no-source>:1>
@@ -1081,7 +1081,7 @@ IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR void UnityEngine__AdaptivePerform
 		return;
 	}
 }
-// Method Definition Index: 66207
+// Method Definition Index: 66211
 IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR void UnityEngine__AdaptivePerformanceModule__SFR_F4Bef_m3715A57B26AB03FC9F3A2551A2DF7BFBADC0B33D_inline (const RuntimeMethod* method) 
 {
 	//<source_info:<no-source>:1>
@@ -1089,7 +1089,7 @@ IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR void UnityEngine__AdaptivePerform
 		return;
 	}
 }
-// Method Definition Index: 66209
+// Method Definition Index: 66213
 IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR void UnityEngine__AdaptivePerformanceModule__SFR_F3pV5_m114F8A19FE90FDE41E07CDDA9C48A4460B24217C_inline (const RuntimeMethod* method) 
 {
 	//<source_info:<no-source>:1>
@@ -1097,7 +1097,7 @@ IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR void UnityEngine__AdaptivePerform
 		return;
 	}
 }
-// Method Definition Index: 66211
+// Method Definition Index: 66215
 IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR void UnityEngine__AdaptivePerformanceModule__SFR_F7hsE_m31EE330867E2CDD2277EF1792C280CCDC8524341_inline (const RuntimeMethod* method) 
 {
 	//<source_info:<no-source>:1>
@@ -1105,7 +1105,7 @@ IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR void UnityEngine__AdaptivePerform
 		return;
 	}
 }
-// Method Definition Index: 66213
+// Method Definition Index: 66217
 IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR void UnityEngine__AdaptivePerformanceModule__SFR_FDDvt_mCCC20E77927D716E7FEAA1473D16D9C6DBF3D0DB_inline (const RuntimeMethod* method) 
 {
 	//<source_info:<no-source>:1>
@@ -1113,7 +1113,7 @@ IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR void UnityEngine__AdaptivePerform
 		return;
 	}
 }
-// Method Definition Index: 66215
+// Method Definition Index: 66219
 IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR void UnityEngine__AdaptivePerformanceModule__SFR_FJ2OM_m5EBFE67F90017B1D983FDD1F9104B13171967A7A_inline (const RuntimeMethod* method) 
 {
 	//<source_info:<no-source>:1>
@@ -1121,7 +1121,7 @@ IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR void UnityEngine__AdaptivePerform
 		return;
 	}
 }
-// Method Definition Index: 66217
+// Method Definition Index: 66221
 IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR void UnityEngine__AdaptivePerformanceModule__SFR_F1SFE_m64646B9A01CA2E50E3B5905975325FF9282452D4_inline (const RuntimeMethod* method) 
 {
 	//<source_info:<no-source>:1>
@@ -1129,7 +1129,7 @@ IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR void UnityEngine__AdaptivePerform
 		return;
 	}
 }
-// Method Definition Index: 66219
+// Method Definition Index: 66223
 IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR void UnityEngine__AdaptivePerformanceModule__SFR_FtazX_mD76ABFE32C41AA5F14270A0A50F2D40C41BF5A10_inline (const RuntimeMethod* method) 
 {
 	//<source_info:<no-source>:1>
@@ -1137,7 +1137,7 @@ IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR void UnityEngine__AdaptivePerform
 		return;
 	}
 }
-// Method Definition Index: 66221
+// Method Definition Index: 66225
 IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR void UnityEngine__AdaptivePerformanceModule__SFR_F3CBi_m8A57B5E64AC920DE232F46CB4D7E44354A55F28B_inline (const RuntimeMethod* method) 
 {
 	//<source_info:<no-source>:1>
@@ -1145,7 +1145,7 @@ IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR void UnityEngine__AdaptivePerform
 		return;
 	}
 }
-// Method Definition Index: 66223
+// Method Definition Index: 66227
 IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR void UnityEngine__AdaptivePerformanceModule__SFR_FGUhg_mA5241EF193FA71C9E5A82248420A84820FE04243_inline (const RuntimeMethod* method) 
 {
 	//<source_info:<no-source>:1>
@@ -1153,7 +1153,7 @@ IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR void UnityEngine__AdaptivePerform
 		return;
 	}
 }
-// Method Definition Index: 66225
+// Method Definition Index: 66229
 IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR void UnityEngine__AdaptivePerformanceModule__SFR_FEFdq_mAAD4A6DD0AAFE8B4A81AF96C86D4FD4A83BB3AE9_inline (const RuntimeMethod* method) 
 {
 	//<source_info:<no-source>:1>
@@ -1161,7 +1161,7 @@ IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR void UnityEngine__AdaptivePerform
 		return;
 	}
 }
-// Method Definition Index: 66227
+// Method Definition Index: 66231
 IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR void UnityEngine__AdaptivePerformanceModule__SFR_F27aP_m68DA71F961F69CDB671C1AEBBB3E81417AC8D99D_inline (const RuntimeMethod* method) 
 {
 	//<source_info:<no-source>:1>
@@ -1169,7 +1169,7 @@ IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR void UnityEngine__AdaptivePerform
 		return;
 	}
 }
-// Method Definition Index: 66229
+// Method Definition Index: 66233
 IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR void UnityEngine__AdaptivePerformanceModule__SFR_F9MLM_m91F9FAA5F073C0FD8FDA3903B3FDA85F2593BA6B_inline (const RuntimeMethod* method) 
 {
 	//<source_info:<no-source>:1>
@@ -1177,7 +1177,7 @@ IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR void UnityEngine__AdaptivePerform
 		return;
 	}
 }
-// Method Definition Index: 66231
+// Method Definition Index: 66235
 IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR void UnityEngine__AdaptivePerformanceModule__SFR_F77I6_m4B449A2A815C46EFFDD369786C21575E9B770B16_inline (const RuntimeMethod* method) 
 {
 	//<source_info:<no-source>:1>
@@ -1185,7 +1185,7 @@ IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR void UnityEngine__AdaptivePerform
 		return;
 	}
 }
-// Method Definition Index: 66233
+// Method Definition Index: 66237
 IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR void UnityEngine__AdaptivePerformanceModule__SFR_F1J98_m95232F186D4123890BC774C0B340D70156A04EB5_inline (const RuntimeMethod* method) 
 {
 	//<source_info:<no-source>:1>
@@ -1193,7 +1193,7 @@ IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR void UnityEngine__AdaptivePerform
 		return;
 	}
 }
-// Method Definition Index: 66235
+// Method Definition Index: 66239
 IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR void UnityEngine__AdaptivePerformanceModule__SFR_FCUmw_m83ABA2FE8F887A7C6ABDC2A6DE076FD0995BDA17_inline (const RuntimeMethod* method) 
 {
 	//<source_info:<no-source>:1>
@@ -1201,7 +1201,7 @@ IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR void UnityEngine__AdaptivePerform
 		return;
 	}
 }
-// Method Definition Index: 66237
+// Method Definition Index: 66241
 IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR void UnityEngine__AdaptivePerformanceModule__SFR_FDN85_m403ED5C00C0F0FF171BB6D596BF63E55AC9F0541_inline (const RuntimeMethod* method) 
 {
 	//<source_info:<no-source>:1>
@@ -1209,7 +1209,7 @@ IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR void UnityEngine__AdaptivePerform
 		return;
 	}
 }
-// Method Definition Index: 66239
+// Method Definition Index: 66243
 IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR void UnityEngine__AdaptivePerformanceModule__SFR_FGspJ_m073E0FBBF6AAE03B9E2088B6F85BA8ABC83B1A54_inline (const RuntimeMethod* method) 
 {
 	//<source_info:<no-source>:1>
@@ -1217,7 +1217,7 @@ IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR void UnityEngine__AdaptivePerform
 		return;
 	}
 }
-// Method Definition Index: 66241
+// Method Definition Index: 66245
 IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR void UnityEngine__AdaptivePerformanceModule__SFR_FDojq_m538099C520E7F8BCC5E5BD5ED1748B0F4347C2B7_inline (const RuntimeMethod* method) 
 {
 	//<source_info:<no-source>:1>
@@ -1225,7 +1225,7 @@ IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR void UnityEngine__AdaptivePerform
 		return;
 	}
 }
-// Method Definition Index: 66243
+// Method Definition Index: 66247
 IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR void UnityEngine__AdaptivePerformanceModule__SFR_F2YhS_mF869409AB2A892E877970F2D86B6AED228898E09_inline (const RuntimeMethod* method) 
 {
 	//<source_info:<no-source>:1>
@@ -1233,7 +1233,7 @@ IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR void UnityEngine__AdaptivePerform
 		return;
 	}
 }
-// Method Definition Index: 66245
+// Method Definition Index: 66249
 IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR void UnityEngine__AdaptivePerformanceModule__SFR_FCLVV_mD15F194642F3BA98B2CF928EFB30B8572AEBB2F2_inline (const RuntimeMethod* method) 
 {
 	//<source_info:<no-source>:1>
@@ -1241,7 +1241,7 @@ IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR void UnityEngine__AdaptivePerform
 		return;
 	}
 }
-// Method Definition Index: 66247
+// Method Definition Index: 66251
 IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR void UnityEngine__AdaptivePerformanceModule__SFR_F4SR0_mCA9945CE8F11F7B1747116FA0AAE5E5721F80CF5_inline (const RuntimeMethod* method) 
 {
 	//<source_info:<no-source>:1>
@@ -1249,7 +1249,7 @@ IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR void UnityEngine__AdaptivePerform
 		return;
 	}
 }
-// Method Definition Index: 66249
+// Method Definition Index: 66253
 IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR void UnityEngine__AdaptivePerformanceModule__SFR_F2ckr_m0CCB4FF0B60B2080FA7AE72B76C77AE693DBC11A_inline (const RuntimeMethod* method) 
 {
 	//<source_info:<no-source>:1>
@@ -1257,7 +1257,7 @@ IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR void UnityEngine__AdaptivePerform
 		return;
 	}
 }
-// Method Definition Index: 66251
+// Method Definition Index: 66255
 IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR void UnityEngine__AdaptivePerformanceModule__SFR_FC80R_m97C4592B0FEB80B9BBF5C8D124B9966AEDC2B21C_inline (const RuntimeMethod* method) 
 {
 	//<source_info:<no-source>:1>
@@ -1265,7 +1265,7 @@ IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR void UnityEngine__AdaptivePerform
 		return;
 	}
 }
-// Method Definition Index: 66253
+// Method Definition Index: 66257
 IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR void UnityEngine__AdaptivePerformanceModule__SFR_FHUwd_m31502F3D974D8ED97F72D4060D043855990057B9_inline (const RuntimeMethod* method) 
 {
 	//<source_info:<no-source>:1>
@@ -1273,7 +1273,7 @@ IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR void UnityEngine__AdaptivePerform
 		return;
 	}
 }
-// Method Definition Index: 66255
+// Method Definition Index: 66259
 IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR void UnityEngine__AdaptivePerformanceModule__SFR_FDwoY_m54ABCB2BA76066A4151CC741B66BF648B09D8FA2_inline (const RuntimeMethod* method) 
 {
 	//<source_info:<no-source>:1>
@@ -1281,7 +1281,7 @@ IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR void UnityEngine__AdaptivePerform
 		return;
 	}
 }
-// Method Definition Index: 66257
+// Method Definition Index: 66261
 IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR void UnityEngine__AdaptivePerformanceModule__SFR_F9sT3_m9464FBD07A1D69405B7AEDD473D88E91EF440B63_inline (const RuntimeMethod* method) 
 {
 	//<source_info:<no-source>:1>
@@ -1289,7 +1289,7 @@ IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR void UnityEngine__AdaptivePerform
 		return;
 	}
 }
-// Method Definition Index: 66259
+// Method Definition Index: 66263
 IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR void UnityEngine__AdaptivePerformanceModule__SFR_FupNN_m459C656DC5F1D574C6E39DD09623A3C1F053948E_inline (const RuntimeMethod* method) 
 {
 	//<source_info:<no-source>:1>
@@ -1297,7 +1297,7 @@ IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR void UnityEngine__AdaptivePerform
 		return;
 	}
 }
-// Method Definition Index: 66261
+// Method Definition Index: 66265
 IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR void UnityEngine__AdaptivePerformanceModule__SFR_FCkRY_m4F48EC4906111A45D1448D139B6AC764F3C02D27_inline (const RuntimeMethod* method) 
 {
 	//<source_info:<no-source>:1>

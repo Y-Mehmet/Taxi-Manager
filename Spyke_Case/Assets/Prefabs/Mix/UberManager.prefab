@@ -44,7 +44,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6bddf1ec7ef763e4f8c9106a4165f9c9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  uberPrefab: {fileID: 1598571670682870768, guid: 2f3e7536f881d2c4eaf4798813fc7614, type: 3}
+  uberPrefab: {fileID: 7178841147936778599, guid: 0d6dc29b4e594f18bfcaa42dab7e352f, type: 3}
   poolSize: 3
   parkingSpots:
   - {fileID: 0}

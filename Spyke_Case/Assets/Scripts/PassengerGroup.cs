@@ -86,6 +86,7 @@ public class PassengerGroup : MonoBehaviour
     private bool processingFollowQueue = false;
     private Queue<int> checkpointQueue = new Queue<int>();
     private bool processingCheckpointQueue = false; // Renamed to avoid conflict
+    public bool Moving => isMoving;
     private bool isMoving = false;
     private Tween activeMovementTween = null;
     private float activeTweenBaseSpeed = 1f;
@@ -167,6 +168,7 @@ public class PassengerGroup : MonoBehaviour
     {
         if (tappedGroup != this) return;
 
+        if (AbilityManager.Instance && AbilityManager.Instance.LassoActive) return;
         if (onConveyorBelt)
         {
             TryMoveToWaitingArea();
@@ -628,27 +630,42 @@ public class PassengerGroup : MonoBehaviour
                 Transform transformToRotate = modelTransform != null ? modelTransform : transform;
 
                 activeFlight = fly && isFinalSegment ? SleighFlight.Begin(modelTransform, stopWorldPos, worldSegment[worldSegment.Count-1], duration, moveSpeed) : null;
+                if(fromConveyor) SleighHop.ReadLane(modelTransform,worldSegment);
+                SleighSparkles.Track(modelTransform);
                 var pathTween = transform.DOPath(worldSegment.ToArray(), duration, PathType.Linear).SetEase(Ease.InQuad);
                 activeMovementTween = pathTween;
                 activeTweenBaseSpeed = moveSpeed;
                 activeMovementType = MovementType.Path;
                 activeMovementPathPoints = worldSegment.ToArray();
                 
+                // Keep cell occupancy and tween timing on the root. Only the rig rounds corners.
+                var rig = modelTransform ? modelTransform.GetComponentInChildren<ReindeerStride>() : null;
+                Vector3 rest = rig ? rig.transform.localPosition : Vector3.zero;
+                float reach = .44f / worldSegment.Count;
                 pathTween.OnUpdate(() =>
                 {
                     if (activeFlight != null) activeFlight.Travel(pathTween.ElapsedPercentage());
-                    float lookAheadPercentage = pathTween.ElapsedPercentage() + 0.05f; 
-                    if (lookAheadPercentage > 1f) lookAheadPercentage = 1f;
-                    Vector3 lookAtPos = pathTween.PathGetPoint(lookAheadPercentage);
-                    if (Vector3.Distance(transform.position, lookAtPos) > 0.1f)
+                    // InQuad distance, not elapsed time, locates the hitch on this linear path.
+                    float t = pathTween.ElapsedPercentage();
+                    float s = t * t;
+                    float radius = Mathf.Min(reach, Mathf.Min(s, 1f - s));
+                    if (radius < .00001f) return;
+                    Vector3 rear = pathTween.PathGetPoint(s - radius);
+                    Vector3 lead = pathTween.PathGetPoint(s + radius);
+                    Vector3 tangent = Vector3.ProjectOnPlane(lead - rear, Vector3.up);
+                    if (tangent.sqrMagnitude < .000001f) return;
+                    transformToRotate.rotation = Quaternion.LookRotation(tangent);
+                    if (rig && activeFlight == null)
                     {
-                        Vector3 lookTarget = new Vector3(lookAtPos.x, transformToRotate.position.y, lookAtPos.z);
-                        transformToRotate.LookAt(lookTarget, Vector3.up);
-                        Vector3 e = transformToRotate.eulerAngles;
-                        transformToRotate.rotation = Quaternion.Euler(0f, e.y, 0f);
+                        Vector3 bend = (rear + lead - 2f * transform.position) * .25f;
+                        bend.y = 0;
+                        rig.transform.localPosition = rest + transformToRotate.InverseTransformVector(bend);
+                        rig.Steer(Vector3.SignedAngle(tangent, lead - transform.position, Vector3.up));
                     }
                 });
-                
+                pathTween.OnKill(() => {
+                    if (rig && activeFlight == null) { rig.transform.localPosition = rest; rig.Steer(0); }
+                });
                 pathTween.OnComplete(() => {
                     if (activeMovementTween == pathTween) { activeMovementTween = null; activeMovementType = MovementType.None; activeMovementPathPoints = null; }
                 });
@@ -662,6 +679,7 @@ public class PassengerGroup : MonoBehaviour
                 {
                     // Move to the stop position
                     float finalMoveDuration = (Vector3.Distance(transform.position, stopWorldPos) / moveSpeed) * 0.5f;
+                    if(activeFlight==null) SleighHop.Begin(modelTransform,true,stopWorldPos,finalMoveDuration+.295f);
                     Sequence finalMoveSequence = DOTween.Sequence();
                     Vector3 directionToStop = (stopWorldPos - transform.position).normalized;
                     directionToStop.y = 0;
@@ -671,7 +689,7 @@ public class PassengerGroup : MonoBehaviour
                         lookAtStopRotation = Quaternion.LookRotation(directionToStop);
                     }
                     finalMoveSequence.Join(transform.DOMove(stopWorldPos, finalMoveDuration).SetEase(Ease.InQuad));
-                    finalMoveSequence.Join(transformToRotate.DORotateQuaternion(lookAtStopRotation, finalMoveDuration * 0.5f).SetEase(Ease.Linear));
+                    finalMoveSequence.Join(transformToRotate.DORotateQuaternion(lookAtStopRotation, finalMoveDuration * 0.8f).SetEase(Ease.InOutSine));
                     if (activeFlight != null) finalMoveSequence.OnUpdate(() => activeFlight?.Land(finalMoveSequence.ElapsedPercentage()));
                     yield return finalMoveSequence.WaitForCompletion();
                     EndFlight();
@@ -681,7 +699,7 @@ public class PassengerGroup : MonoBehaviour
 
                     // Park the passenger
                     Quaternion finalParkingRotation = Quaternion.LookRotation(Vector3.right); // Changed to (1,0) direction
-                    var parkingTween = transformToRotate.DORotateQuaternion(finalParkingRotation, 0.3f).SetEase(Ease.OutSine);
+                    var parkingTween = transformToRotate.DORotateQuaternion(finalParkingRotation, 0.3f).SetEase(Ease.InOutSine);
 
                     parkingTween.OnComplete(() => {
                         PassengerGrid.Instance.UnregisterOccupant(endOfSegmentPos, this);
@@ -716,7 +734,7 @@ public class PassengerGroup : MonoBehaviour
                         if(obstacle != null)
                         {
                             Transform transformToShake = obstacle.modelTransform != null ? obstacle.modelTransform : obstacle.transform;
-                            transformToShake.DOShakeRotation(0.5f, new Vector3(0, 45, 0), 10, 90, true);
+                            transformToShake.DOShakeRotation(0.27f, new Vector3(0, 12, 0), 6, 90, true);
                         }
                         if (stopIndex != -1) StopManager.Instance.CancelReservation(stopIndex, this);
                         if (fromConveyor) { yield return StartCoroutine(ReturnToConveyor()); }
@@ -729,7 +747,7 @@ public class PassengerGroup : MonoBehaviour
 //                 Debug.LogWarning($"[ContinuousPath] Path at {step} is blocked by non-jumpable obstacle '{obstacle.name}'. Returning to origin.");
                 if(obstacle != null)
                 { 
-                    SoundManager.instance.PlaySfxSequentially(SoundType.Crush, SoundType.Corna);
+                    if(SoundManager.instance)SoundManager.instance.AntlerBump();
                     Transform transformToShake = obstacle.modelTransform != null ? obstacle.modelTransform : obstacle.transform;
                     transformToShake.DOShakeRotation(0.5f, new Vector3(0, 45, 0), 10, 90, true);
                     if (GameManager.Instance != null && GameManager.Instance.CurrentInvoice != null)
@@ -739,7 +757,7 @@ public class PassengerGroup : MonoBehaviour
                             
                             if (UIManager.Instance != null)
                             {
-                                UIManager.Instance.ShowFloatingText("-500", transform.position);
+                                UIManager.Instance.ShowFloatingText("Oops!", transform.position);
                             }
                         }
                 }
@@ -773,11 +791,11 @@ public class PassengerGroup : MonoBehaviour
             finalRotation = Quaternion.Euler(0f, rot.eulerAngles.y, 0f);
         }
 
-        float spinDuration = 0.5f;
+        float settleDuration = 0.5f;
         Transform transformToRotate = modelTransform != null ? modelTransform : transform;
         
-        yield return transformToRotate.DORotate(finalRotation.eulerAngles + new Vector3(0, 360, 0), spinDuration, RotateMode.FastBeyond360)
-            .SetEase(Ease.OutSine)
+        yield return transformToRotate.DORotateQuaternion(finalRotation, settleDuration)
+            .SetEase(Ease.InOutSine)
             .WaitForCompletion();
 
         transformToRotate.rotation = finalRotation;
@@ -1003,11 +1021,11 @@ public class PassengerGroup : MonoBehaviour
                 finalRotation = Quaternion.Euler(0f, rot.eulerAngles.y, 0f);
             }
 
-            float spinDuration = 0.5f;
+            float settleDuration = 0.5f;
             Transform transformToRotate = modelTransform != null ? modelTransform : transform;
             
-            yield return transformToRotate.DORotate(finalRotation.eulerAngles + new Vector3(0, 360, 0), spinDuration, RotateMode.FastBeyond360)
-                .SetEase(Ease.OutSine)
+            yield return transformToRotate.DORotateQuaternion(finalRotation, settleDuration)
+                .SetEase(Ease.InOutSine)
                 .WaitForCompletion();
 
             transformToRotate.rotation = finalRotation;
@@ -1053,7 +1071,7 @@ public class PassengerGroup : MonoBehaviour
         var col = GetComponent<Collider>();
         if(col != null) col.enabled = false;
 
-        Sequence departureSequence = DOTween.Sequence();
+        Sequence departureSequence = DOTween.Sequence().SetLink(gameObject);
 
 
         // 1. Wait for 0.5 seconds.
@@ -1133,7 +1151,7 @@ public class PassengerGroup : MonoBehaviour
 //             Debug.LogWarning($"[{name}] Aborting move: The closest waiting area cell {closestCell.position} is occupied by another group.");
             if (UIManager.Instance != null)
             {
-                UIManager.Instance.ShowFloatingText("Blocked by Vehicles!", transform.position);
+                UIManager.Instance.ShowFloatingText("Path blocked!", transform.position);
             }
             if (modelTransform != null) modelTransform.DOShakePosition(0.3f, 0.15f);
             return;
@@ -1176,6 +1194,8 @@ public class PassengerGroup : MonoBehaviour
         Debug.DrawRay(startPos - new Vector3(0, boxHalfExtents.y, 0), direction * maxDistance, Color.green, 2f);
         
         // Perform the BoxCast
+        // The belt moves transforms in Update. Query this frame's colliders, not the previous physics step.
+        Physics.SyncTransforms();
         RaycastHit[] hits = Physics.BoxCastAll(startPos, boxHalfExtents, direction, Quaternion.identity, maxDistance);
         
         // Check if we hit any PassengerGroup obstacles
@@ -1189,7 +1209,7 @@ public class PassengerGroup : MonoBehaviour
 //                     Debug.LogWarning($"[{name}] Aborting move from conveyor: Path is blocked by '{obstacle.name}' at distance {hit.distance}.");
                     if (UIManager.Instance != null)
                     {
-                        UIManager.Instance.ShowFloatingText("Blocked by Vehicles!", transform.position);
+                        UIManager.Instance.ShowFloatingText("Path blocked!", transform.position);
                     }
                     if (modelTransform != null) modelTransform.DOShakePosition(0.3f, 0.15f);
                     return;
@@ -1203,6 +1223,8 @@ public class PassengerGroup : MonoBehaviour
 
         // Step 3: Teleport to the candidate cell and remove from conveyor
         gridPos = closestCell.position;
+        SleighHop.Begin(modelTransform,false,PassengerGrid.Instance.GetWorldPosition(gridPos),.30f);
+        SleighSparkles.Track(modelTransform);
         transform.position = PassengerGrid.Instance.GetWorldPosition(gridPos);
         PassengerGrid.Instance.RegisterOccupant(gridPos, this);
         if (ConveyorManager.Instance != null)

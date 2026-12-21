@@ -14,95 +14,79 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   gridData: {fileID: 11400000, guid: 83d622d7c165c5443bc7848147e7cc49, type: 2}
   initialPassengerGroups:
+  - position: {x: 2, y: 4}
+    direction: {x: -1, y: 0}
+    color: 1
+  - position: {x: 3, y: 4}
+    direction: {x: -1, y: 0}
+    color: 2
   - position: {x: 1, y: 2}
     direction: {x: 0, y: -1}
     color: 0
-  - position: {x: 3, y: 5}
-    direction: {x: 1, y: 0}
-    color: 1
-  - position: {x: 4, y: 8}
-    direction: {x: 0, y: 1}
-    color: 2
-  - position: {x: 1, y: 4}
-    direction: {x: 0, y: 1}
-    color: 3
-  - position: {x: 1, y: 3}
-    direction: {x: 0, y: 1}
-    color: 1
   - position: {x: 3, y: 7}
-    direction: {x: -1, y: 0}
-    color: 2
-  - position: {x: 2, y: 4}
-    direction: {x: -1, y: 0}
-    color: 3
-  - position: {x: 2, y: 6}
-    direction: {x: -1, y: 0}
-    color: 2
-  - position: {x: 3, y: 4}
-    direction: {x: -1, y: 0}
-    color: 1
-  - position: {x: 4, y: 7}
     direction: {x: 0, y: 1}
-    color: 3
-  - position: {x: 2, y: 3}
-    direction: {x: -1, y: 0}
+    color: 5
+  - position: {x: 3, y: 5}
+    direction: {x: 0, y: -1}
     color: 3
   - position: {x: 2, y: 5}
-    direction: {x: 0, y: -1}
-    color: 1
-  - position: {x: 5, y: 9}
-    direction: {x: -1, y: 0}
+    direction: {x: 1, y: 0}
     color: 0
-  - position: {x: 5, y: 8}
+  - position: {x: 2, y: 3}
     direction: {x: 0, y: 1}
     color: 2
-  - position: {x: 3, y: 8}
+  - position: {x: 1, y: 3}
     direction: {x: 1, y: 0}
-    color: 3
+    color: 5
+  - position: {x: 4, y: 7}
+    direction: {x: -1, y: 0}
+    color: 2
+  - position: {x: 5, y: 7}
+    direction: {x: -1, y: 0}
+    color: 1
+  - position: {x: 5, y: 8}
+    direction: {x: 0, y: -1}
+    color: 0
+  - position: {x: 5, y: 9}
+    direction: {x: 0, y: -1}
+    color: 5
+  - position: {x: 4, y: 8}
+    direction: {x: 0, y: 1}
+    color: 0
   underpasses:
   - position: {x: 3, y: 6}
     direction: {x: 1, y: 0}
-    passengerSequence: 000000000000000002000000
+    passengerSequence: 05000000030000000100000003000000
   wagons:
-  - color: 0
-    capacity: 1
-  - color: 0
-    capacity: 1
-  - color: 0
-    capacity: 1
-  - color: 0
+  - color: 1
     capacity: 1
   - color: 1
+    capacity: 1
+  - color: 1
+    capacity: 1
+  - color: 1
+    capacity: 1
+  - color: 5
+    capacity: 1
+  - color: 0
     capacity: 1
   - color: 2
     capacity: 1
-  - color: 2
+  - color: 5
+    capacity: 1
+  - color: 0
+    capacity: 1
+  - color: 5
     capacity: 1
   - color: 2
     capacity: 1
-  - color: 1
-    capacity: 1
-  - color: 1
+  - color: 0
     capacity: 1
   - color: 2
     capacity: 1
-  - color: 1
+  - color: 5
     capacity: 1
-  - color: 3
-    capacity: 1
-  - color: 1
-    capacity: 1
-  - color: 1
-    capacity: 1
-  - color: 1
-    capacity: 1
-  - color: 1
-    capacity: 1
-  - color: 3
-    capacity: 1
-  - color: 3
-    capacity: 1
-  - color: 3
+  - color: 0
     capacity: 1
   - color: 2
     capacity: 1
@@ -114,29 +98,21 @@ MonoBehaviour:
     capacity: 1
   - color: 3
     capacity: 1
-  - color: 2
+  - color: 3
     capacity: 1
-  - color: 2
+  - color: 5
     capacity: 1
-  - color: 2
+  - color: 5
     capacity: 1
-  - color: 0
+  - color: 5
     capacity: 1
-  - color: 0
+  - color: 3
     capacity: 1
-  - color: 2
+  - color: 5
     capacity: 1
-  - color: 0
+  - color: 3
     capacity: 1
-  - color: 2
-    capacity: 1
-  - color: 2
-    capacity: 1
-  - color: 0
-    capacity: 1
-  - color: 2
-    capacity: 1
-  - color: 1
+  - color: 3
     capacity: 1
   - color: 0
     capacity: 1
@@ -146,13 +122,25 @@ MonoBehaviour:
     capacity: 1
   - color: 1
     capacity: 1
+  - color: 2
+    capacity: 1
   - color: 0
+    capacity: 1
+  - color: 2
     capacity: 1
   - color: 0
     capacity: 1
   - color: 1
     capacity: 1
-  - color: 3
+  - color: 1
+    capacity: 1
+  - color: 2
+    capacity: 1
+  - color: 2
+    capacity: 1
+  - color: 5
+    capacity: 1
+  - color: 2
     capacity: 1
   - color: 2
     capacity: 1
@@ -160,15 +148,27 @@ MonoBehaviour:
     capacity: 1
   - color: 2
     capacity: 1
+  - color: 3
+    capacity: 1
+  - color: 5
+    capacity: 1
   - color: 2
     capacity: 1
   - color: 3
     capacity: 1
+  - color: 5
+    capacity: 1
+  - color: 5
+    capacity: 1
   - color: 3
     capacity: 1
-  - color: 2
+  - color: 1
     capacity: 1
-  - color: 3
+  - color: 5
+    capacity: 1
+  - color: 0
+    capacity: 1
+  - color: 5
     capacity: 1
   - color: 1
     capacity: 1
@@ -176,13 +176,13 @@ MonoBehaviour:
     capacity: 1
   - color: 1
     capacity: 1
-  - color: 3
+  - color: 5
     capacity: 1
-  - color: 3
+  - color: 0
     capacity: 1
-  - color: 3
+  - color: 0
     capacity: 1
-  - color: 1
+  - color: 5
     capacity: 1
   - color: 0
     capacity: 1
@@ -190,22 +190,8 @@ MonoBehaviour:
     capacity: 1
   - color: 0
     capacity: 1
-  - color: 2
-    capacity: 1
-  - color: 2
-    capacity: 1
   - color: 0
     capacity: 1
-  - color: 2
-    capacity: 1
-  - color: 2
-    capacity: 1
-  - color: 3
-    capacity: 1
-  - color: 3
-    capacity: 1
-  - color: 3
-    capacity: 1
-  - color: 3
+  - color: 0
     capacity: 1
   conveyorPassengers: []

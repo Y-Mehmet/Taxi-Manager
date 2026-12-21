@@ -13,7 +13,7 @@ workflows:
           set -e
           FILE_ID="1OstdcTQH7FIPHn6w90GpIrYqiBHBkA6y"
           pip install -q gdown
-          gdown --id "$FILE_ID" -O ios.zip
+          gdown "$FILE_ID" -O ios.zip
           unzip -tq ios.zip
           mkdir -p ios_build
           unzip -o ios.zip -d ios_build

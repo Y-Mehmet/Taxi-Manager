@@ -23,7 +23,8 @@ workflows:
       - name: Build IPA
         script: |
           set -e
-          XCODE_PROJ=$(find ios_build -maxdepth 3 -name "Unity-iPhone.xcodeproj" | head -n 1)
+          XCODE_PROJ=$(find ios_build -maxdepth 4 -name "Unity-iPhone.xcodeproj" | head -n 1)
+          test -n "$XCODE_PROJ"
           XCODE_DIR=$(dirname "$XCODE_PROJ")
           cd "$XCODE_DIR"
           xcode-project use-profiles

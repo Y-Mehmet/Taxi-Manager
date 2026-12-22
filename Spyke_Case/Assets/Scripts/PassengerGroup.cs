@@ -86,8 +86,24 @@ public class PassengerGroup : MonoBehaviour
     private bool processingFollowQueue = false;
     private Queue<int> checkpointQueue = new Queue<int>();
     private bool processingCheckpointQueue = false; // Renamed to avoid conflict
-    public bool Moving => isMoving;
+    public bool Moving => isMoving || settling;
     private bool isMoving = false;
+    private bool settling;
+    private Tween bump;
+    private Quaternion beforeBump;
+    private void StopBump(){
+        if(bump==null)return;
+        bump.Kill();
+        bump=null;
+        if(modelTransform)modelTransform.rotation=beforeBump;
+    }
+    private void Bump(){
+        if(!modelTransform||isMoving||settling)return;
+        StopBump();
+        beforeBump=modelTransform.rotation;
+        bump=modelTransform.DOShakeRotation(.29f,new Vector3(0,15,0),7,80,true)
+            .OnComplete(()=>{modelTransform.rotation=beforeBump;bump=null;});
+    }
     private Tween activeMovementTween = null;
     private float activeTweenBaseSpeed = 1f;
     private enum MovementType { None, Path, Move, Jump }
@@ -128,6 +144,7 @@ public class PassengerGroup : MonoBehaviour
     public bool onConveyorBelt = false;
     void Start()
     {
+        moveSpeed *= 1.5f;
         originalPosition = transform.position;
         OnAvailableSlotsChanged += (slots) => /* Debug.Log($"[PassengerGroup] {name} kalan slot: {slots}"); */
         _lastAvailableSlots = AvailableSlots;
@@ -161,6 +178,7 @@ public class PassengerGroup : MonoBehaviour
             }
         }
         homeGridPos = gridPos;
+        WinterCover.Attach(this);
 
         if (!allGroups.Contains(this)) allGroups.Add(this); // Renamed to avoid conflict
     }
@@ -203,6 +221,8 @@ public class PassengerGroup : MonoBehaviour
 
     public void TryMoveForwardWithLog()
     {
+        if(Moving || WinterCover.Locked(this))return;
+        StopBump();
         if (isMoving)
         {
 //             Debug.LogWarning($"Yolcu '{name}' zaten hareket halinde olduÄŸu iÃ§in yeni hareket baÅŸlatÄ±lamadÄ±.");
@@ -247,6 +267,8 @@ public class PassengerGroup : MonoBehaviour
 
     public void TryUniversalMove()
 {
+        if(Moving || WinterCover.Locked(this))return;
+        StopBump();
     if (isMoving)
     {
 //             Debug.LogWarning($"[UniversalMove] Yolcu '{name}' zaten hareket halinde olduğu için yeni hareket başlatılamadı.");
@@ -733,8 +755,7 @@ public class PassengerGroup : MonoBehaviour
 //                         Debug.LogWarning($"[ContinuousPath] Occupant '{obstacle.name}' is still there. Aborting path.");
                         if(obstacle != null)
                         {
-                            Transform transformToShake = obstacle.modelTransform != null ? obstacle.modelTransform : obstacle.transform;
-                            transformToShake.DOShakeRotation(0.27f, new Vector3(0, 12, 0), 6, 90, true);
+                            obstacle.Bump();
                         }
                         if (stopIndex != -1) StopManager.Instance.CancelReservation(stopIndex, this);
                         if (fromConveyor) { yield return StartCoroutine(ReturnToConveyor()); }
@@ -748,8 +769,7 @@ public class PassengerGroup : MonoBehaviour
                 if(obstacle != null)
                 { 
                     if(SoundManager.instance)SoundManager.instance.AntlerBump();
-                    Transform transformToShake = obstacle.modelTransform != null ? obstacle.modelTransform : obstacle.transform;
-                    transformToShake.DOShakeRotation(0.5f, new Vector3(0, 45, 0), 10, 90, true);
+                    obstacle.Bump();
                     if (GameManager.Instance != null && GameManager.Instance.CurrentInvoice != null)
                         {
                             GameManager.Instance.CurrentInvoice.OnCrashOccurred();
@@ -774,6 +794,7 @@ public class PassengerGroup : MonoBehaviour
 
     System.Collections.IEnumerator GoHome()
     {
+        settling=true; StopBump();
         Vector2Int targetPos = homeGridPos;
         if (OriginUnderpass != null)
         {
@@ -799,6 +820,10 @@ public class PassengerGroup : MonoBehaviour
             .WaitForCompletion();
 
         transformToRotate.rotation = finalRotation;
+        var homeCell=PassengerGrid.Instance.GetCell(targetPos.x,targetPos.y);
+        if(gridPos==targetPos && homeCell!=null)
+            transform.position=homeCell.cellTransform ? homeCell.cellTransform.position : PassengerGrid.Instance.GetWorldPosition(targetPos);
+        settling=false;
         isMoving = false;
     }
 
@@ -847,6 +872,8 @@ public class PassengerGroup : MonoBehaviour
 
     System.Collections.IEnumerator BounceVisual()
     {
+        if(Moving)yield break;
+        settling=true;
         Vector3 original = transform.position;
         Vector3 back = original - new Vector3(moveDirection.x * 0.2f, 0, moveDirection.y * 0.2f);
         float t = 0f;
@@ -854,6 +881,7 @@ public class PassengerGroup : MonoBehaviour
         t = 0f;
         while (t < 0.1f) { transform.position = Vector3.Lerp(back, original, t / 0.1f); t += Time.deltaTime; yield return null; }
         transform.position = original;
+        settling=false;
     }
 
     System.Collections.IEnumerator MoveToWorld(Vector3 target, Vector2Int finalGridPos)

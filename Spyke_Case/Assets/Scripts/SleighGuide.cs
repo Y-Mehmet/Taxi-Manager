@@ -31,7 +31,9 @@ public class SleighGuide : MonoBehaviour {
         var spawn=Object.FindFirstObjectByType<LevelSpawner>();
         if(spawn && spawn.levelToSpawn){
             var l=spawn.levelToSpawn;
-            if(l.conveyorPassengers?.Count>0 && !PlayerPrefs.HasKey("Rush.Belt")){tipKey="Rush.Belt";tip="Tap a moving sleigh at an open lane";}
+            if(level==15){tipKey="Ice15";tip="Move the crystal-marked neighbor to break the ice";}
+            else if(level==25){tipKey="Snow25";tip="Clear the sleigh ahead to reveal the color";}
+            else if(l.conveyorPassengers?.Count>0 && !PlayerPrefs.HasKey("Rush.Belt")){tipKey="Rush.Belt";tip="Tap a moving sleigh at an open lane";}
             else if(l.underpasses?.Count>0 && !PlayerPrefs.HasKey("Rush.Tunnel")){tipKey="Rush.Tunnel";tip="Clear the tunnel exit for the next sleigh";}
         }
         InputManager.OnPassengerGroupTapped+=Tapped;
@@ -61,7 +63,7 @@ public class SleighGuide : MonoBehaviour {
         PassengerGroup best=null;
         int max=int.MinValue;
         foreach(var g in Object.FindObjectsByType<PassengerGroup>(FindObjectsSortMode.None)){
-            if(!Open(g))continue;
+            if(!Open(g)||WinterCover.Locked(g)||WinterCover.Hidden(g))continue;
             foreach(var w in WagonManager.Instance.GetActiveWagons()){
                 if(!w || w.IsFull || w.wagonColor!=g.groupColor)continue;
                 int score=w.GetCurrentCheckpointIndex();
@@ -76,14 +78,18 @@ public class SleighGuide : MonoBehaviour {
         bool playing=GameManager.Instance.CurrentState==GameManager.GameState.Playing && Time.timeScale>0;
         idle+=playing?Time.deltaTime:0;
         intro+=playing?Time.deltaTime:0;
-        bool room=StopManager.Instance.HasAvailableStops();
+        var stops=StopManager.Instance;
+        bool room=false;
+        for(int i=0;i<stops.AllStops.Count;i++)
+            if(stops.AllStops[i] && stops.AllStops[i].gameObject.activeInHierarchy && !stops.IsStopReserved(i) && !stops.IsStopOccupied(i)){room=true;break;}
+        if(!room)idle=0;
         int now=StopManager.Instance.GetOccupiedStops().Count;
         if(occupied!=now){scan=0;occupied=now;}
         bool lasso=AbilityManager.Instance && AbilityManager.Instance.LassoSelecting;
-        bool show=playing && room && (first||idle>=6) && !lasso && intro>.6f;
+        bool show=playing && room && (first||idle>=Mathf.Lerp(12f,23f,Mathf.Clamp01((level-1)/99f))) && !lasso && intro>.6f;
         if(!show){hint=null;scan=0;}
         else if((scan-=Time.deltaTime)<=0){scan=.65f;hint=Choose();}
-        bool visible=show && hint && !hint.Moving;
+        bool visible=show && hint && Open(hint) && !WinterCover.Locked(hint);
         shine.gameObject.SetActive(visible);
         if(visible){
             var pos=hint.transform.position;

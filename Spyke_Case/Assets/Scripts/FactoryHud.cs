@@ -229,14 +229,15 @@ public sealed class FactoryHud : MonoBehaviour
         Fit(label.transform,.5f,.5f,0,5,419,100);
         label.raycastTarget=false;
         int number=ResourceManager.Instance ? ResourceManager.Instance.CurrentLevel+1 : 1;
-        label.text="Level "+number;
+        string difficulty=WinterStages.Title(number);
+        label.text=difficulty+" "+number;
         var copy=speed ? speed.GetComponentInChildren<TMP_Text>() : null;
         if(copy){label.font=copy.font;label.fontSharedMaterial=copy.fontSharedMaterial;}
         bool mission=UberManager.TargetFor(number)>0;
-        Type(label.transform,mission?46:66);
+        Type(label.transform,mission?46:difficulty=="Level"?66:49);
         if (mission){
             Fit(label.transform,.5f,.5f,0,25,424,57);
-            label.text="Rescue "+number;
+            label.text=difficulty+" "+number;
             rescue=new GameObject("Shield progress",typeof(RectTransform),typeof(TextMeshProUGUI)).GetComponent<TextMeshProUGUI>();
             rescue.transform.SetParent(plate.transform,false);
             Fit(rescue.transform,.5f,.5f,0,-22,426,48);

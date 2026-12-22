@@ -126,11 +126,15 @@ public class AbilityButton : MonoBehaviour
     bool wasReady;
     int lastStock=-1;
     void LateUpdate(){
-        if(abilityType!=AbilityType.RemoveWagons || !AbilityManager.Instance || !NorthPoleReady())return;
+        if(!AbilityManager.Instance || !NorthPoleReady())return;
         bool ready=AbilityManager.Instance.IsAbilityAvailable(abilityType);
         int stock=NorthPole.Stock(abilityType);
         if(ready!=wasReady||stock!=lastStock){
+            var badge=transform.Find("countImage/countText");
+            if(badge && badge.TryGetComponent<TMPro.TMP_Text>(out var label))label.text=stock.ToString();
             wasReady=ready;lastStock=stock;UpdateButtonUI(NorthPole.Gold);
+            var plate=transform.Find("Cost plate");
+            if(plate && costText)plate.gameObject.SetActive(!string.IsNullOrEmpty(costText.text));
         }
     }
     bool NorthPoleReady()=>GameEconomy.Instance && NorthPole.Data!=null && button;
@@ -250,7 +254,7 @@ public class AbilityButton : MonoBehaviour
 
         if (!isAvailable)
         {
-            costText.text = abilityType==AbilityType.RemoveWagons?"—":"MAX";
+            costText.text = abilityType==AbilityType.RemoveWagons ? (NorthPole.Stock(abilityType)>0?"":NorthPole.Cost(abilityType).ToString()) : "MAX";
             costText.color = Color.white;
             button.interactable = false;
             return;
@@ -262,7 +266,7 @@ public class AbilityButton : MonoBehaviour
         bool canPay=stock>0 || coinCount>=cost;
         bool video=!canPay && GameManager.Instance && GameManager.Instance.CurrentInvoice!=null &&
             !GameManager.Instance.CurrentInvoice.usedVideo && SnowShop.Available("boost");
-        costText.text=stock>0?"Free x"+stock:video?"Video":cost.ToString();
+        costText.text=stock>0?"":cost.ToString();
         costText.color=canPay||video?Color.white:Color.red;
         button.interactable=canPay||video;
     }

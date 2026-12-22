@@ -221,7 +221,7 @@ public sealed class WinterMap : MonoBehaviour
         beat=-1;
         CancelInvoke(nameof(Clear));
         Clear();
-        play.text=UberManager.TargetFor(i+1)>0 ? "Rescue "+(i+1) : "Play Level "+(i+1);
+        play.text=(WinterStages.Get(i+1)[0]>0?WinterStages.Title(i+1):"Play Level")+" "+(i+1);
         levels.SelectLevel(i);
     }
     void Clear()

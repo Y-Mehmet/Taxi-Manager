@@ -25,13 +25,13 @@ MonoBehaviour:
     color: 3
   - position: {x: 2, y: 3}
     direction: {x: 0, y: -1}
-    color: 0
+    color: 2
   - position: {x: 5, y: 8}
     direction: {x: -1, y: 0}
     color: 1
   - position: {x: 5, y: 7}
     direction: {x: 0, y: 1}
-    color: 0
+    color: 1
   - position: {x: 4, y: 7}
     direction: {x: 1, y: 0}
     color: 3
@@ -41,9 +41,17 @@ MonoBehaviour:
     capacity: 1
   - color: 1
     capacity: 1
+  - color: 2
+    capacity: 1
+  - color: 2
+    capacity: 1
   - color: 1
     capacity: 1
   - color: 1
+    capacity: 1
+  - color: 3
+    capacity: 1
+  - color: 3
     capacity: 1
   - color: 2
     capacity: 1
@@ -53,25 +61,29 @@ MonoBehaviour:
     capacity: 1
   - color: 3
     capacity: 1
-  - color: 3
+  - color: 2
+    capacity: 1
+  - color: 2
+    capacity: 1
+  - color: 0
+    capacity: 1
+  - color: 0
+    capacity: 1
+  - color: 1
+    capacity: 1
+  - color: 1
+    capacity: 1
+  - color: 0
+    capacity: 1
+  - color: 0
     capacity: 1
   - color: 2
     capacity: 1
   - color: 2
     capacity: 1
-  - color: 3
+  - color: 1
     capacity: 1
-  - color: 0
-    capacity: 1
-  - color: 0
-    capacity: 1
-  - color: 0
-    capacity: 1
-  - color: 0
-    capacity: 1
-  - color: 0
-    capacity: 1
-  - color: 0
+  - color: 1
     capacity: 1
   - color: 0
     capacity: 1
@@ -81,33 +93,21 @@ MonoBehaviour:
     capacity: 1
   - color: 1
     capacity: 1
+  - color: 3
+    capacity: 1
+  - color: 3
+    capacity: 1
+  - color: 0
+    capacity: 1
+  - color: 0
+    capacity: 1
+  - color: 3
+    capacity: 1
+  - color: 3
+    capacity: 1
   - color: 1
     capacity: 1
   - color: 1
-    capacity: 1
-  - color: 0
-    capacity: 1
-  - color: 0
-    capacity: 1
-  - color: 0
-    capacity: 1
-  - color: 0
-    capacity: 1
-  - color: 0
-    capacity: 1
-  - color: 3
-    capacity: 1
-  - color: 0
-    capacity: 1
-  - color: 3
-    capacity: 1
-  - color: 3
-    capacity: 1
-  - color: 0
-    capacity: 1
-  - color: 0
-    capacity: 1
-  - color: 3
     capacity: 1
   conveyorPassengers:
   - position: {x: 0, y: 0}

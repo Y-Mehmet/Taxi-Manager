@@ -27,7 +27,7 @@ public static class WinterResult
         }
         var title=Pic(sheet,win?"Berry":"Ice",0,win?265:218,665,135);
         Label(title.transform,win?"Level Complete!":"Out of Lives",0,6,60,628);
-        Label(sheet,"Level "+(index+1),0,win?156:106,44,500);
+        Label(sheet,WinterStages.Title(index+1)+" "+(index+1),0,win?156:106,44,500);
         if(win){
             for(int i=0;i<3;i++){
                 float size=i==1?152:117;

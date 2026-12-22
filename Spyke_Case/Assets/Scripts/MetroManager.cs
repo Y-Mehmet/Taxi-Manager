@@ -151,10 +151,7 @@ public class MetroManager : MonoBehaviour
         if (gameObject.scene.name == "AllLevel")
         {
             var level = FindFirstObjectByType<LevelSpawner>()?.levelToSpawn;
-            // Give timed pickups and hidden queues a longer matching window.
-            bool simple = level != null && !(level.conveyorPassengers?.Count > 0)
-                && !(level.underpasses?.Count > 0) && level.initialPassengerGroups.Count <= 12;
-            currentSpeedMultiplier = simple ? 2f : 1f;
+            currentSpeedMultiplier = 1f;
             priming = true;
         }
 

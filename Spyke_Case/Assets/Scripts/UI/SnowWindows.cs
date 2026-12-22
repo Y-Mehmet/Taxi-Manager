@@ -27,11 +27,11 @@ public static partial class SnowShop
         }
         Button(c,claimed?opened?"Opened":"Video  •  Extra chest":"Claim today's gift","Leaf",0,-138,558,105,claimed?(opened?null:video):claim,33);
         Words(c,"Win streak   "+streak+" / 5",0,-249,33,505,Gold);
-        string[] names={"+25","Shuffle","Lasso","Flight","Chest"};
+        string[] names={"1","2","3","4","+25"};
         for(int i=0;i<5;i++){
             float x=(i-2)*116;
             var gem=Pic(c,i<streak?"Leaf":"Ice",x,-356,112,129);
-            Pic(gem.transform,new[]{"Coin","Gift1","Gift2","FlyingSleigh","Present"}[i],0,19,70,69);
+            Pic(gem.transform,i==4?"Coin":"Star",0,19,70,69);
             Words(gem.transform,names[i],0,-33,22,110);
         }
     }

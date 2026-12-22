@@ -64,15 +64,15 @@ public static class NorthPole
             bool unlock=d.stageWins==10 && (d.outfits&1)==0;
             if(unlock)d.outfits|=1;
             d.streak=d.streak%5+1;
-            switch(d.streak){
-                case 1: bill.extra=25;bill.prize="Streak 1   +25 gold";break;
-                case 2: Grant(AbilityType.ShuffleWagonColors);bill.prize="Streak 2   +1 Shuffle";break;
-                case 3: Grant(AbilityType.RemoveWagons);bill.prize="Streak 3   +1 Lasso";break;
-                case 4: Grant(AbilityType.UniversalPathfinding);bill.prize="Streak 4   +1 Flight";break;
-                case 5: bill.extra=25;Grant(AbilityType.AddNewStop);bill.prize="Chest   +25 gold & Extra Bay";break;
+            bill.prize="Win streak   "+d.streak+" / 5";
+            if(d.streak==5){bill.extra=25;bill.prize="Streak chest   +25 gold";}
+            if(d.stageWins%10==0){
+                int index=(d.stageWins/10-1)%4;
+                Grant((AbilityType)index);
+                bill.prize="Milestone   +1 "+new[]{"Extra Bay","Flight","Lasso","Shuffle"}[index];
             }
             if(unlock)bill.prize+=" • Pine Santa unlocked";
-            if(d.stageWins%5==0){
+            if(d.stageWins%20==0){
                 if(Built(2))Grant(AbilityType.RemoveWagons);
                 if(Built(3))d.snowShield=true;
             }

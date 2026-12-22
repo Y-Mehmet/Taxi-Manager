@@ -58,13 +58,13 @@ MonoBehaviour:
     color: 1
   - position: {x: 5, y: 3}
     direction: {x: 0, y: -1}
-    color: 2
+    color: 0
   - position: {x: 1, y: 2}
     direction: {x: 0, y: -1}
-    color: 2
+    color: 5
   - position: {x: 1, y: 3}
     direction: {x: 0, y: -1}
-    color: 7
+    color: 3
   underpasses:
   - position: {x: 4, y: 7}
     direction: {x: 0, y: 1}
@@ -73,95 +73,17 @@ MonoBehaviour:
     direction: {x: 0, y: -1}
     passengerSequence: 05000000030000000700000007000000
   wagons:
+  - color: 2
+    capacity: 1
+  - color: 2
+    capacity: 1
   - color: 0
     capacity: 1
   - color: 0
     capacity: 1
-  - color: 0
-    capacity: 1
-  - color: 0
-    capacity: 1
-  - color: 2
-    capacity: 1
-  - color: 1
-    capacity: 1
-  - color: 2
-    capacity: 1
   - color: 5
     capacity: 1
   - color: 5
-    capacity: 1
-  - color: 1
-    capacity: 1
-  - color: 2
-    capacity: 1
-  - color: 1
-    capacity: 1
-  - color: 5
-    capacity: 1
-  - color: 2
-    capacity: 1
-  - color: 1
-    capacity: 1
-  - color: 5
-    capacity: 1
-  - color: 3
-    capacity: 1
-  - color: 2
-    capacity: 1
-  - color: 7
-    capacity: 1
-  - color: 2
-    capacity: 1
-  - color: 2
-    capacity: 1
-  - color: 3
-    capacity: 1
-  - color: 3
-    capacity: 1
-  - color: 2
-    capacity: 1
-  - color: 7
-    capacity: 1
-  - color: 7
-    capacity: 1
-  - color: 3
-    capacity: 1
-  - color: 7
-    capacity: 1
-  - color: 5
-    capacity: 1
-  - color: 1
-    capacity: 1
-  - color: 5
-    capacity: 1
-  - color: 5
-    capacity: 1
-  - color: 7
-    capacity: 1
-  - color: 7
-    capacity: 1
-  - color: 7
-    capacity: 1
-  - color: 1
-    capacity: 1
-  - color: 1
-    capacity: 1
-  - color: 1
-    capacity: 1
-  - color: 5
-    capacity: 1
-  - color: 7
-    capacity: 1
-  - color: 3
-    capacity: 1
-  - color: 5
-    capacity: 1
-  - color: 0
-    capacity: 1
-  - color: 5
-    capacity: 1
-  - color: 0
     capacity: 1
   - color: 0
     capacity: 1
@@ -173,11 +95,59 @@ MonoBehaviour:
     capacity: 1
   - color: 5
     capacity: 1
+  - color: 5
+    capacity: 1
+  - color: 1
+    capacity: 1
+  - color: 1
+    capacity: 1
+  - color: 2
+    capacity: 1
+  - color: 2
+    capacity: 1
+  - color: 1
+    capacity: 1
+  - color: 1
+    capacity: 1
+  - color: 3
+    capacity: 1
   - color: 3
     capacity: 1
   - color: 5
     capacity: 1
+  - color: 5
+    capacity: 1
+  - color: 7
+    capacity: 1
+  - color: 7
+    capacity: 1
+  - color: 1
+    capacity: 1
+  - color: 1
+    capacity: 1
+  - color: 5
+    capacity: 1
+  - color: 5
+    capacity: 1
+  - color: 7
+    capacity: 1
+  - color: 7
+    capacity: 1
   - color: 2
+    capacity: 1
+  - color: 2
+    capacity: 1
+  - color: 1
+    capacity: 1
+  - color: 1
+    capacity: 1
+  - color: 2
+    capacity: 1
+  - color: 2
+    capacity: 1
+  - color: 0
+    capacity: 1
+  - color: 0
     capacity: 1
   - color: 3
     capacity: 1
@@ -185,35 +155,59 @@ MonoBehaviour:
     capacity: 1
   - color: 7
     capacity: 1
+  - color: 7
+    capacity: 1
+  - color: 0
+    capacity: 1
+  - color: 0
+    capacity: 1
+  - color: 7
+    capacity: 1
+  - color: 7
+    capacity: 1
+  - color: 3
+    capacity: 1
+  - color: 3
+    capacity: 1
+  - color: 2
+    capacity: 1
+  - color: 2
+    capacity: 1
+  - color: 5
+    capacity: 1
+  - color: 5
+    capacity: 1
+  - color: 3
+    capacity: 1
   - color: 3
     capacity: 1
   - color: 7
     capacity: 1
-  - color: 2
+  - color: 7
+    capacity: 1
+  - color: 5
+    capacity: 1
+  - color: 5
     capacity: 1
   - color: 7
     capacity: 1
   - color: 7
     capacity: 1
-  - color: 2
+  - color: 3
     capacity: 1
   - color: 3
     capacity: 1
   - color: 2
     capacity: 1
-  - color: 0
+  - color: 2
+    capacity: 1
+  - color: 1
     capacity: 1
   - color: 1
     capacity: 1
   - color: 7
     capacity: 1
   - color: 7
-    capacity: 1
-  - color: 7
-    capacity: 1
-  - color: 7
-    capacity: 1
-  - color: 0
     capacity: 1
   - color: 0
     capacity: 1
@@ -223,6 +217,26 @@ MonoBehaviour:
     capacity: 1
   - color: 1
     capacity: 1
+  - color: 0
+    capacity: 1
+  - color: 0
+    capacity: 1
+  - color: 7
+    capacity: 1
+  - color: 7
+    capacity: 1
+  - color: 2
+    capacity: 1
+  - color: 2
+    capacity: 1
+  - color: 0
+    capacity: 1
+  - color: 0
+    capacity: 1
+  - color: 2
+    capacity: 1
+  - color: 2
+    capacity: 1
   - color: 1
     capacity: 1
   - color: 1
@@ -233,33 +247,15 @@ MonoBehaviour:
     capacity: 1
   - color: 1
     capacity: 1
-  - color: 2
-    capacity: 1
-  - color: 2
-    capacity: 1
-  - color: 1
-    capacity: 1
-  - color: 2
-    capacity: 1
   - color: 1
     capacity: 1
   - color: 2
     capacity: 1
   - color: 2
     capacity: 1
-  - color: 2
+  - color: 0
     capacity: 1
-  - color: 2
-    capacity: 1
-  - color: 2
-    capacity: 1
-  - color: 2
-    capacity: 1
-  - color: 2
-    capacity: 1
-  - color: 2
-    capacity: 1
-  - color: 2
+  - color: 0
     capacity: 1
   - color: 2
     capacity: 1
@@ -273,29 +269,33 @@ MonoBehaviour:
     capacity: 1
   - color: 7
     capacity: 1
-  - color: 7
+  - color: 5
+    capacity: 1
+  - color: 5
     capacity: 1
   - color: 7
     capacity: 1
   - color: 7
     capacity: 1
-  - color: 2
+  - color: 5
     capacity: 1
-  - color: 2
-    capacity: 1
-  - color: 7
+  - color: 5
     capacity: 1
   - color: 7
     capacity: 1
   - color: 7
     capacity: 1
-  - color: 7
+  - color: 3
+    capacity: 1
+  - color: 3
     capacity: 1
   - color: 7
     capacity: 1
   - color: 7
     capacity: 1
-  - color: 7
+  - color: 3
+    capacity: 1
+  - color: 3
     capacity: 1
   - color: 7
     capacity: 1

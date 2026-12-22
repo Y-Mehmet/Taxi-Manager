@@ -81,7 +81,7 @@ public class InputManager : MonoBehaviour
             if (Physics.Raycast(ray, out RaycastHit hit))
             {
                 PassengerGroup tappedGroup = hit.transform.GetComponent<PassengerGroup>();
-                if (tappedGroup != null)
+                if (tappedGroup != null && !WinterCover.Locked(tappedGroup) && !tappedGroup.Moving)
                 {
                     /* Debug.Log($"[InputManager] Tapped on {tappedGroup.name}"); */
                     OnPassengerGroupTapped?.Invoke(tappedGroup);

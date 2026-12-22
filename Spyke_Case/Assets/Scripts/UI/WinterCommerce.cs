@@ -1,4 +1,5 @@
 using System;
+using DG.Tweening;
 using UnityEngine;
 using UnityEngine.UI;
 using UnityEngine.Events;
@@ -91,13 +92,36 @@ public static partial class SnowShop
             x=>{d.muteVibration=!x;Save();if(x && Application.isMobilePlatform)Handheld.Vibrate();},
             x=>{d.isPushNotificationEnabled=x;Save();});
     }
+    static void Celebrate(Component owner,string title,string art,string name,string detail,UnityAction back){
+        var c=Window(owner,title,back,true);
+        var artBox=Pic(c,art,0,105,318,318);
+        artBox.preserveAspect=true;
+        artBox.transform.DOScale(.12f,.52f).From().SetEase(Ease.OutBack).SetUpdate(true).SetLink(c.gameObject);
+        for(int j=0;j<14;j++){
+            float a=j*2*Mathf.PI/14;
+            var star=Pic(c,"Star",0,105,39,39).rectTransform;
+            star.SetSiblingIndex(artBox.transform.GetSiblingIndex());
+            var ray=new Vector2(Mathf.Cos(a),Mathf.Sin(a));
+            star.anchoredPosition+=ray*145;
+            var end=star.anchoredPosition+ray*90;
+            star.DOAnchorPos(end,.55f).SetDelay(.12f).SetEase(Ease.OutCubic).SetUpdate(true).SetLink(c.gameObject);
+            star.DOLocalRotate(new Vector3(0,0,160),.65f).SetUpdate(true).SetLink(c.gameObject);
+            star.DOScale(0,.44f).SetDelay(.57f).SetUpdate(true).SetLink(c.gameObject);
+        }
+        Words(c,name,0,-102,42,580,Gold);
+        Words(c,detail,0,-181,28,570,Sky);
+        Button(c,"Continue","Leaf",0,-310,380,112,()=>{Hide(c);back();});
+    }
     public static void Workshop(Component owner){
         if(Data==null)return;
         var c=Window(owner,"Workshop",null);
         WorkshopView(c,Data.totalStarsEarned,Data.workshop,i=>{
             if(!Upgrade(i)){Note(c,"Earn more stars by improving your score");return;}
-            Hide(c);Workshop(owner);
-        },()=>{Hide(c);Daily(owner);},()=>{Hide(c);Store(owner);},()=>{Hide(c);Style(owner);});
+            Hide(c);
+            Celebrate(owner,"Perk Unlocked",Icons[i],Names[i],Details[i],()=>{
+                if(i==4)Celebrate(owner,"New Santa","Wardrobe4",Styles[4],"Available in your wardrobe",()=>ShowStyle(owner,4));
+                else Workshop(owner);
+            });},()=>{Hide(c);Daily(owner);},()=>{Hide(c);Store(owner);},()=>{Hide(c);Style(owner);});
     }
     static void Note(Transform c,string msg){
         var note=Pic(c,"Night",0,0,618,131);note.raycastTarget=true;
@@ -176,7 +200,10 @@ public static partial class SnowShop
         Words(c,note,0,-265,28,582,Gold);
         string action=own?worn?"Remove":"Equip":gift?PineReady?"Claim & equip":"Free at 10 wins":locked?"Santa's House":"Buy   •   "+cost.ToString("N0",System.Globalization.CultureInfo.InvariantCulture)+" gold";
         Button(c,action,"Leaf",0,-340,509,107,locked||!own && balance<cost?null:()=>{
-            if(Dress(id))Select(id);
+            if(!Dress(id))return;
+            if(worn){Select(id);return;}
+            Hide(c);
+            Celebrate(owner,id==0||id>=3?"New Santa":"New Look","Wardrobe"+id,Styles[id],StyleDetails[id],()=>ShowStyle(owner,id));
         });
         bool snowy=id==1 && !own && (Available("snowy") || d.snowyStamps>0);
         if(snowy){

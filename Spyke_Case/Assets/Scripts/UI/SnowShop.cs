@@ -116,7 +116,7 @@ public static partial class SnowShop
         return c;
     }
     static readonly string[] Names={"Reindeer Stable","Gift Factory","Magic Workshop","Snow Guardian","Santa's House"};
-    static readonly string[] Details={"Flying Sleigh costs 10% less","Earn 10% more level gold","Lasso every 5 wins","Shield every 5 wins","Unlock the royal outfit"};
+    static readonly string[] Details={"Flying Sleigh costs 10% less","Earn 10% more level gold","Lasso every 20 wins","Shield every 20 wins","Unlock the royal outfit"};
     static readonly string[] Icons={"Rudy","Present","Gift2","Star","House"};
     internal static readonly int[] Costs={10,20,35,50,75};
     static readonly string[] Packs={"Starter Pack","Small Pack","Santa Pack","Sleigh Pack","North Pole Pack","Ad-free Trails"};

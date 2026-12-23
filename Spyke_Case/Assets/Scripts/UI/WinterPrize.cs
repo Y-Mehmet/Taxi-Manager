@@ -8,7 +8,7 @@ internal static class WinterPrize
     public static void Animate(RectTransform sheet,int stars,int net)
     {
         for(int i=0;i<Mathf.Min(3,stars);i++){
-            var start=new Vector2((i-1)*143,i==1?49:22);
+            var start=new Vector2((i-1)*143,i==1?64:40);
             for(int j=0;j<10;j++){
                 float angle=(j*.2f+i*.07f)*Mathf.PI;
                 Vector2 delta=new Vector2(Mathf.Cos(angle),Mathf.Sin(angle))*(j%2==0?96:76);
@@ -34,14 +34,14 @@ internal static class WinterPrize
         int count=Mathf.Min(net,12);
         for(int i=0;i<count;i++){
             int step=i+1;
-            var token=Pic(sheet,"Coin",-154,-271,56,56).rectTransform;
+            var token=Pic(sheet,"Coin",-106,-60,56,56).rectTransform;
             token.localScale=Vector3.zero;
             var tween=DOTween.Sequence().SetUpdate(true).SetLink(token.gameObject);
             tween.AppendInterval(.92f+i*.055f);
             
             float bend=(i%3-1)*46;
             tween.Append(DOVirtual.Float(0,1,.81f,t=>{
-                token.anchoredPosition=Vector2.Lerp(new Vector2(-154,-271),target+new Vector2(-75,4),t)
+                token.anchoredPosition=Vector2.Lerp(new Vector2(-106,-60),target+new Vector2(-75,4),t)
                     +new Vector2(244+bend,-90)*Mathf.Sin(t*Mathf.PI);
                 token.localScale=new Vector3(.55f+.45f*Mathf.Abs(Mathf.Cos(10*t)),1,1)*Mathf.Clamp01(t*14);
             }).SetEase(Ease.InOutSine));

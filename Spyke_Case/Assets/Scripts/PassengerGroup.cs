@@ -221,7 +221,7 @@ public class PassengerGroup : MonoBehaviour
 
     public void TryMoveForwardWithLog()
     {
-        if(Moving || WinterCover.Locked(this))return;
+        if(Moving)return;
         StopBump();
         if (isMoving)
         {
@@ -267,7 +267,7 @@ public class PassengerGroup : MonoBehaviour
 
     public void TryUniversalMove()
 {
-        if(Moving || WinterCover.Locked(this))return;
+        if(Moving)return;
         StopBump();
     if (isMoving)
     {

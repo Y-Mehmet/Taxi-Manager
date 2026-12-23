@@ -94,7 +94,13 @@ public static partial class SnowShop
     }
     static void Celebrate(Component owner,string title,string art,string name,string detail,UnityAction back){
         var c=Window(owner,title,back,true);
-        var artBox=Pic(c,art,0,105,318,318);
+        HolidayArt.Sparkle(c,92);
+        int perk=System.Array.IndexOf(Icons,art);
+        var artBox=art=="Wardrobe0"?HolidayArt.Cheer(c,0,0,84,310):
+            art=="House"?HolidayArt.Cheer(c,6,0,90,284):
+            perk>=0?HolidayArt.Icon(c,new[]{15,16,13,17,6}[perk],0,88,268):
+            Pic(c,art,0,95,299,299);
+
         artBox.preserveAspect=true;
         artBox.transform.DOScale(.12f,.52f).From().SetEase(Ease.OutBack).SetUpdate(true).SetLink(c.gameObject);
         for(int j=0;j<14;j++){
@@ -182,14 +188,14 @@ public static partial class SnowShop
             star.transform.localRotation=Quaternion.Euler(0,0,i%2==0?18:-18);
         }
         var shade=Pic(c,"Pearl",0,22,239,25);shade.color=new Color(.018f,.066f,.21f,.64f);
-        var model=Pic(c,"Wardrobe"+id,0,157,298,298);
+        var model=id==0?HolidayArt.Cheer(c,0,0,149,239):Pic(c,"Wardrobe"+id,0,157,298,298);
         model.preserveAspect=true;
         Words(c,Styles[id],0,-15,43,540);
         Words(c,id==1 && !own && Available("snowy")?"3 stamps unlock Snowy • 1 video per day":StyleDetails[id],0,-66,27,575,Sky);
         for(int k=0;k<5;k++){
             int choice=k;
             var tab=Pic(c,k==id?"Leaf":"Ice",(k-2)*119,-165,111,114);
-            Pic(tab.transform,"Wardrobe"+k,0,4,95,95).raycastTarget=false;
+            if(k==0)HolidayArt.Icon(tab.transform,0,0,4,95);else Pic(tab.transform,"Wardrobe"+k,0,4,95,95).raycastTarget=false;
             if(Equipped(k))Pic(tab.transform,"Star",39,40,39,39).raycastTarget=false;
             Tap(tab,()=>Select(choice));
         }
@@ -228,12 +234,13 @@ public static partial class SnowShop
     public static void DoubleOffer(RectTransform sheet,LevelInvoiceData bill,Text total){
         if(!Available("double")||bill==null||bill.doubled)return;
         Image btn=null;
-        btn=Button(sheet,"Video   •   2x gold","Leaf",0,-181,456,86,()=>Offer(sheet,"double","Extra gold   +"+bill.CalculateNetEarnings(),()=>{
+        btn=Button(sheet,"     2x","Leaf",0,-270,315,110,()=>Offer(sheet,"double","Extra gold   +"+bill.CalculateNetEarnings(),()=>{
             NorthPole.Double(bill);
             foreach(var label in sheet.GetComponentsInChildren<Text>())if(label.name=="AwardBalance")label.text=GoldBalance().ToString();
             total.text="+"+(2*bill.CalculateNetEarnings());
             btn.gameObject.SetActive(false);
-        }),30);
+        }),50);
+        HolidayArt.Icon(btn.transform,8,-67,6,80);
     }
     public static void ContinueOffer(Component parent,Action<bool> result){
         bool done=false;

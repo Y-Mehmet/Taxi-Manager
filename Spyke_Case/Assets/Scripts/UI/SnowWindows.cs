@@ -38,7 +38,7 @@ public static partial class SnowShop
     static void StoreView(RectTransform c,int balance,System.Func<int,string> price,UnityAction<int> buy,UnityAction video){
         Pic(c,"Coin",-200,333,65,65);
         Words(c,balance.ToString("N0"),-83,333,33,166,Gold);
-        Button(c,"Video  +100","Leaf",157,333,265,86,video,29);
+        if(video!=null){var bonus=Button(c,"     +100","Leaf",157,333,248,84,video,33);HolidayArt.Icon(bonus.transform,8,-70,6,60);}
         for(int i=0;i<Packs.Length;i++){
             int id=i;
             string cost=price(i);

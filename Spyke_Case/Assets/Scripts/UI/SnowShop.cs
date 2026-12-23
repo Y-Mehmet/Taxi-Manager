@@ -30,12 +30,11 @@ public static partial class SnowShop
         var area=Rect(host,"Safe area",0,0,720,1140);host.gameObject.AddComponent<WinterLayout>().Init(area,false);
         var card=Rect(area,title,0,compact?-50:-27,676,compact?850:956);
         float top=card.sizeDelta.y/2;
-        var gold=Pic(card,"Leaf",0,-8,674,top*2+22);gold.color=new Color(.98f,.78f,.39f);
-        Pic(card,"Night",0,0,670,top*2+8);
-        Pic(card,"Tree",-216,top+16,122,166);
-        Pic(card,"Tree",211,top+18,108,144);
-        Pic(card,"Santa",0,top+72,compact?240:186,compact?240:186);
-        var cap=Pic(card,"Berry",0,top-24,605,127);
+        HolidayArt.Panel(card,0,664,top*2+8);
+        Pic(card,"Tree",-214,top-2,109,144);
+        Pic(card,"Tree",214,top-2,109,144);
+        if(!compact)HolidayArt.Icon(card,5,0,top+37,158);
+        var cap=Pic(card,"Berry",0,top-33,614,119);
         Words(cap.transform,title,0,5,50,507);
         Pic(card,"Star",-276,top-27,65,65);
         var x=Pic(card,"Ruby",293,top+6,90,85);
@@ -49,14 +48,19 @@ public static partial class SnowShop
         var root=card.parent.parent.gameObject;root.SetActive(false);Object.Destroy(root);
     }
     static void Row(Transform root,float y,string icon,string name,string body,string cta,UnityAction click,string skin="Leaf"){
-        var line=Pic(root,"Ice",0,y,612,119);
-        line.color=new Color(.56f,.73f,.95f);
-        Pic(line.transform,icon,-245,4,87,87);
-        var caption=Words(line.transform,name,-37,23,32,300);
+        var line=Pic(root,"Ice",0,y,610,114);
+        line.color=click!=null?new Color32(125,181,255,255):new Color32(96,151,208,255);
+        Pic(line.transform,"Night",-239,3,104,97);
+        int frame=System.Array.IndexOf(Names,name);
+        int item=System.Array.IndexOf(Packs,name);
+        if(frame>=0)HolidayArt.Icon(line.transform,new[]{15,16,13,17,6}[frame],-239,5,89);
+        else if(item>=0)HolidayArt.Icon(line.transform,new[]{16,12,13,14,5,17}[item],-239,5,89);
+        else Pic(line.transform,icon,-239,4,83,83);
+        var caption=Words(line.transform,name,-28,23,31,293);
         caption.alignment=TextAnchor.MiddleLeft;
-        var detail=Words(line.transform,body,-35,-16,23,305,Sky);
+        var detail=Words(line.transform,body,-28,-15,23,294,Color.white);
         detail.alignment=TextAnchor.MiddleLeft;
-        Button(line.transform,cta,skin,211,4,164,85,click,26);
+        Button(line.transform,cta,skin,213,3,158,83,click,26);
     }
     static Image Symbol(Transform p,string kind,float x,float y){
         var baseIcon=Pic(p,"Azure",x,y,94,89);

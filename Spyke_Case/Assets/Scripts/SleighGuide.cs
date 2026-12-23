@@ -13,7 +13,7 @@ public class SleighGuide : MonoBehaviour {
     int occupied=-1;
     PassengerGroup hint;
     int level, taps;
-    bool first;
+    bool first, snowOffered;
     Camera lens;
     static SleighGuide current;
     void Start(){
@@ -31,9 +31,7 @@ public class SleighGuide : MonoBehaviour {
         var spawn=Object.FindFirstObjectByType<LevelSpawner>();
         if(spawn && spawn.levelToSpawn){
             var l=spawn.levelToSpawn;
-            if(level==15){tipKey="Ice15";tip="Move the crystal-marked neighbor to break the ice";}
-            else if(level==25){tipKey="Snow25";tip="Clear the sleigh ahead to reveal the color";}
-            else if(l.conveyorPassengers?.Count>0 && !PlayerPrefs.HasKey("Rush.Belt")){tipKey="Rush.Belt";tip="Tap a moving sleigh at an open lane";}
+            if(l.conveyorPassengers?.Count>0 && !PlayerPrefs.HasKey("Rush.Belt")){tipKey="Rush.Belt";tip="Tap a moving sleigh at an open lane";}
             else if(l.underpasses?.Count>0 && !PlayerPrefs.HasKey("Rush.Tunnel")){tipKey="Rush.Tunnel";tip="Clear the tunnel exit for the next sleigh";}
         }
         InputManager.OnPassengerGroupTapped+=Tapped;
@@ -63,7 +61,7 @@ public class SleighGuide : MonoBehaviour {
         PassengerGroup best=null;
         int max=int.MinValue;
         foreach(var g in Object.FindObjectsByType<PassengerGroup>(FindObjectsSortMode.None)){
-            if(!Open(g)||WinterCover.Locked(g)||WinterCover.Hidden(g))continue;
+            if(!Open(g)||WinterCover.Hidden(g))continue;
             foreach(var w in WagonManager.Instance.GetActiveWagons()){
                 if(!w || w.IsFull || w.wagonColor!=g.groupColor)continue;
                 int score=w.GetCurrentCheckpointIndex();
@@ -78,6 +76,11 @@ public class SleighGuide : MonoBehaviour {
         bool playing=GameManager.Instance.CurrentState==GameManager.GameState.Playing && Time.timeScale>0;
         idle+=playing?Time.deltaTime:0;
         intro+=playing?Time.deltaTime:0;
+        if(level==15 && playing && intro>.3f && !snowOffered && !PlayerPrefs.HasKey("Rush.SnowLesson")){
+            snowOffered=true;
+            WinterLesson.ShowSnow(GetComponentInParent<Canvas>().rootCanvas);
+            return;
+        }
         var stops=StopManager.Instance;
         bool room=false;
         for(int i=0;i<stops.AllStops.Count;i++)
@@ -89,7 +92,7 @@ public class SleighGuide : MonoBehaviour {
         bool show=playing && room && (first||idle>=Mathf.Lerp(12f,23f,Mathf.Clamp01((level-1)/99f))) && !lasso && intro>.6f;
         if(!show){hint=null;scan=0;}
         else if((scan-=Time.deltaTime)<=0){scan=.65f;hint=Choose();}
-        bool visible=show && hint && Open(hint) && !WinterCover.Locked(hint);
+        bool visible=show && hint && Open(hint) && !WinterCover.Hidden(hint);
         shine.gameObject.SetActive(visible);
         if(visible){
             var pos=hint.transform.position;

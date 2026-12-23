@@ -17,7 +17,7 @@ workflows:
         script: |
           set -e
 
-          FILE_ID="1OstdcTQH7FIPHn6w90GpIrYqiBHBkA6y"
+          FILE_ID="1Vs5_wHArp6HjP67rJOPYgfQH0n6RjjDV"
 
           pip install -q gdown
           gdown "$FILE_ID" -O ios.zip

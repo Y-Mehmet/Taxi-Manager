@@ -20,6 +20,51 @@ public sealed class WinterLesson : MonoBehaviour
         "The colors have changed. Check the belt again!"
     };
     int id;
+    Image cover;
+    RectTransform[] flakes;
+    bool paused;
+    float prior;
+    public static void ShowSnow(Canvas canvas){
+        var area=ScreenArt((RectTransform)canvas.transform,"Snow lesson");
+        var lesson=area.gameObject.AddComponent<WinterLesson>();
+        lesson.prior=Time.timeScale;
+        lesson.paused=true;
+        Time.timeScale=0;
+        lesson.Build(4,()=>{
+            PlayerPrefs.SetInt("Rush.SnowLesson",1);
+            lesson.Resume();
+            Destroy(area.parent.gameObject);
+        });
+    }
+    void Resume(){if(paused){paused=false;Time.timeScale=prior;}}
+    void OnDestroy()=>Resume();
+    void SnowBoard(){
+        Label(board,"Snowy Sleigh",0,187,52,565);
+        Pic(board,"Night",0,5,562,185);
+        HolidayArt.Icon(board,9,-132,5,224);
+        cover=HolidayArt.Icon(board,10,-132,5,227);
+        sled=HolidayArt.Icon(board,11,111,5,224).rectTransform;
+        flakes=new RectTransform[16];
+        for(int k=0;k<flakes.Length;k++){
+            flakes[k]=Pic(board,"Pearl",0,0,16+k%4*4,16+k%4*4).rectTransform;
+            flakes[k].localScale=Vector3.zero;
+        }
+        hint=Label(board,"Move the red sleigh to reveal the color under the snow!",0,-157,31,529,140);
+        Tap(sled.GetComponent<Image>(),()=>{if(demo.interactable)StartCoroutine(Demonstrate());});
+    }
+    void SnowMove(float t){
+        float move=Mathf.SmoothStep(0,1,Mathf.Clamp01(t*1.8f));
+        sled.anchoredPosition=new Vector2(111+188*move,5+53*Mathf.Sin(move*Mathf.PI));
+        sled.localScale=Vector3.one*(1-move*move);
+        float melt=Mathf.Clamp01((t-.36f)*2.4f);
+        cover.color=new Color(1,1,1,1-melt);
+        float puff=Mathf.Clamp01((t-.33f)*1.55f);
+        for(int j=0;j<flakes.Length;j++){
+            float a=j*Mathf.PI/8;
+            flakes[j].anchoredPosition=new Vector2(-159+Mathf.Cos(a)*120*puff,5+Mathf.Sin(a)*90*puff+57*Mathf.Sin(puff*Mathf.PI));
+            flakes[j].localScale=Vector3.one*Mathf.Sin(puff*Mathf.PI);
+        }
+    }
     RectTransform board,sled,extra;
     Image[] gifts;
     Text hint,action;
@@ -27,13 +72,14 @@ public sealed class WinterLesson : MonoBehaviour
     public void Build(int index,UnityEngine.Events.UnityAction next)
     {
         id=index;
-        Pic(transform,"Santa",0,432,200,200);
+        HolidayArt.Cheer(transform,3,0,420,198);
         var banner=Pic(transform,"Berry",0,298,547,126);
-        Label(banner.transform,"New Boost!",0,6,57,500);
+        Label(banner.transform,id==4?"New Challenge!":"New Boost!",0,6,id==4?43:57,480);
         Pic(banner.transform,"Star",-242,2,70,70);
         Pic(banner.transform,"Star",242,2,70,70);
-        var card=Pic(transform,"Night",0,-24,630,542);
+        var card=HolidayArt.Panel(transform,-24,630,542);
         board=card.rectTransform;
+        if(id==4)SnowBoard();else{
         var icon=Pic(board,null,-167,188,109,109);
         icon.sprite=WinterIcons.Get(Keys[id]);icon.preserveAspect=true;
         Label(board,Names[id],61,186,id==1?46:59,352);
@@ -57,6 +103,7 @@ public sealed class WinterLesson : MonoBehaviour
                 Pic(board,"Sled",0,-49,122,91);
             }
         }
+        }
         demo=Tap(Pic(transform,"Ice",0,-369,300,105),()=>StartCoroutine(Demonstrate()));
         action=Label(demo.transform,"Try it",0,5,40,260);
         var play=Pic(transform,"Leaf",0,-493,390,117);
@@ -65,14 +112,16 @@ public sealed class WinterLesson : MonoBehaviour
     IEnumerator Demonstrate()
     {
         demo.interactable=false;
+        if(id==4)hint.text="Watch the snow fall away!";
         if(id==1 && SoundManager.instance)SoundManager.instance.PlaySfx(SoundType.Siren,0f,true);
-        for(float t=0;t<1.001f;t+=Time.unscaledDeltaTime*(id==1?.94f:1.7f)){
+        for(float t=0;t<1.001f;t+=Time.unscaledDeltaTime*(id==4?.63f:id==1?.94f:1.7f)){
             Animate(t);yield return null;
         }
-        Animate(1);hint.text=After[id];action.text="Replay";demo.interactable=true;
+        Animate(1);hint.text=id==4?"It’s blue! Now match it with blue gifts.":After[id];action.text="Replay";demo.interactable=true;
     }
     void Animate(float time)
     {
+        if(id==4){SnowMove(time);return;}
         float t=Mathf.SmoothStep(0,1,time),arc=Mathf.Sin(t*Mathf.PI);
         if(id==0)extra.localScale=Vector3.one*(t+.3f*arc);
         if(id==1){

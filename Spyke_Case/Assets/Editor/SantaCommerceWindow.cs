@@ -25,10 +25,7 @@ public sealed class SantaCommerceWindow : EditorWindow
         var bundle = PlayerSettings.GetApplicationIdentifier(NamedBuildTarget.iOS);
         EditorGUILayout.LabelField("Player Settings",bundle);
         data.iosBundleId = EditorGUILayout.TextField("Registered Bundle ID",data.iosBundleId).Trim();
-        data.enablePurchases = EditorGUILayout.Toggle("Enable Apple IAP",data.enablePurchases);
-        data.productPrefix = EditorGUILayout.TextField("Product ID prefix",data.productPrefix).Trim();
-        foreach(string key in SnowShop.Products)
-            EditorGUILayout.LabelField(data.productPrefix+key,key=="remove_ads"?"Non-consumable":"Consumable");
+        EditorGUILayout.HelpBox("In-App Purchases are disabled and Unity IAP is removed from this project.",MessageType.Info);
         EditorGUILayout.Space();
         EditorGUILayout.LabelField("Unity LevelPlay   /   iOS",EditorStyles.boldLabel);
         data.levelPlayAppKey = EditorGUILayout.TextField("App Key",data.levelPlayAppKey).Trim();

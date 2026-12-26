@@ -146,28 +146,10 @@ public static partial class SnowShop
     public static void Store(Component owner){
         var c=Window(owner,"Gold Shop",null);
         void Redraw(){if(!c)return;Hide(c);Store(owner);}
-        StoreView(c,GoldBalance(),Price,i=>Offer(c,"pack",Offers[i],()=>{
-            if(!(Provider is SantaCommerce)) GivePack(i);
-            Redraw();
-        },i),Data.goldDay<Today && Available("gold")?()=>Offer(c,"gold","Daily video   +100 gold",()=>{
+        StoreView(c,GoldBalance(),Data.goldDay<Today && Available("gold")?()=>Offer(c,"gold","Daily video   +100 gold",()=>{
             if(Data.goldDay>=Today)return;
             Data.goldDay=Today;Give(100);Save();Redraw();
         }):null);
-#if UNITY_EDITOR
-        if(Provider==null)Words(c,"TEST STORE",0,-450,20,500,Gold);
-#endif
-        if(Provider is SantaCommerce service)
-            Button(c,"Restore Purchases","Ice",0,-446,360,74,()=> {
-                if(busy)return;
-                if(!service.StoreReady){Note(c,"Store unavailable");return;}
-                busy=true;
-                service.Restore(ok=>{
-                    busy=false;
-                    if(!c)return;
-                    if(ok)Redraw();
-                    else Note(c,"No purchases restored");
-                });
-            },26);
     }
     static int GoldBalance()=>NorthPole.Gold;
     public static void Style(Component owner) => ShowStyle(owner,0);

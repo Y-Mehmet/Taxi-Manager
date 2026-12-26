@@ -35,14 +35,15 @@ public static partial class SnowShop
             Words(gem.transform,names[i],0,-33,22,110);
         }
     }
-    static void StoreView(RectTransform c,int balance,System.Func<int,string> price,UnityAction<int> buy,UnityAction video){
-        Pic(c,"Coin",-200,333,65,65);
-        Words(c,balance.ToString("N0"),-83,333,33,166,Gold);
-        if(video!=null){var bonus=Button(c,"     +100","Leaf",157,333,248,84,video,33);HolidayArt.Icon(bonus.transform,8,-70,6,60);}
-        for(int i=0;i<Packs.Length;i++){
-            int id=i;
-            string cost=price(i);
-            Row(c,215-118*i,new[]{"Gift1","Coin","Gift2","Express","Santa","Star"}[i],Packs[i],Offers[i],cost,cost=="Owned"||cost=="Offline"?null:()=>buy(id),"Leaf");
+    static void StoreView(RectTransform c,int balance,UnityAction video){
+        Pic(c,"Coin",0,220,120,120);
+        Words(c,balance.ToString("N0")+" gold",0,115,44,420,Gold);
+        if(video!=null){
+            var bonus=Button(c,"     +100 gold","Leaf",0,-25,400,110,video,34);
+            HolidayArt.Icon(bonus.transform,8,-128,6,64);
+            Words(c,"Watch a daily video or earn gold by playing levels",0,-150,28,560,Sky);
+        }else{
+            Words(c,"Earn gold by completing levels\nand claiming daily rewards!",0,-45,32,560,Sky);
         }
     }
 }

@@ -6,20 +6,16 @@ using UnityEngine.Events;
 using static YuleUI;
 using static NorthPole;
 
-// The provider owns store verification, transaction deduplication and restoring non-consumables.
 // Completion callbacks must run on the Unity thread. Nothing is granted on cancel or failure.
-public interface IWinterCommerce
+public interface ISantaAds
 {
-    string LocalPrice(string product);
     bool HasVideo(string placement);
     void ShowRewarded(string placement,Action<bool> completed);
-    void BuyVerified(string product,Action<bool> completed);
     void Interstitial(Action closed);
 }
 public static partial class SnowShop
 {
-    public static IWinterCommerce Provider;
-    public static readonly string[] Products={"starter","small","santa","sleigh","north_pole","remove_ads"};
+    public static ISantaAds Provider;
     static bool busy;
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
     static void ResetMarket(){busy=false;Provider=null;}
@@ -29,49 +25,41 @@ public static partial class SnowShop
 #endif
         return Provider!=null && Provider.HasVideo(slot);
     }
-    static string Price(int i){
-        if(i==5 && Data.noAds || i==0 && Data.starterClaimed)return "Owned";
-#if UNITY_EDITOR
-        if(Provider==null)return Prices[i];
-#endif
-        return Provider?.LocalPrice(Products[i])??"Offline";
-    }
-    static void Offer(Component parent,string slot,string details,UnityAction completed,int product=-1){
+    static void Offer(Component parent,string slot,string details,UnityAction completed){
         if(busy || !parent)return;
-        bool buy=product>=0;
-        if(!buy && !Available(slot))return;
-        var panel=Window(parent,buy?"Confirm pack":"Bonus",null,true);
-        Pic(panel,buy?"Gift2":"Present",0,174,210,192);
+
+        if(!Available(slot)){Note(parent.transform,"Video unavailable");return;}
+        var panel=Window(parent,"Bonus",null,true);
+        Pic(panel,"Present",0,174,210,192);
         Words(panel,details,0,13,34,570,Gold);
         bool sandbox=false;
 #if UNITY_EDITOR
         sandbox=Provider==null;
 #endif
-        Words(panel,sandbox?"Editor test only • No charge":buy?"Confirm in your device store":"Complete the video to claim",0,-68,27,560,Sky);
-        Button(panel,sandbox?buy?"Test purchase":"Test reward":buy?"Buy  "+Price(product):"Watch video","Leaf",0,-183,534,123,()=>{
+        Words(panel,sandbox?"Editor preview":"Complete the video to claim",0,-68,27,560,Sky);
+        Button(panel,sandbox?"Test reward":"Watch video","Leaf",0,-183,534,123,()=>{
             if(busy)return;
             busy=true;
             bool called=false;
             void Finish(bool success){
                 if(called)return;
                 called=true;busy=false;
-                if(success && (buy||parent))completed();
-                else if(!success && parent)Note(parent.transform,buy?"Purchase not completed":"No video reward");
+                if(success && parent)completed();
+                else if(!success && parent)Note(parent.transform,"No video reward");
             }
             Hide(panel);
 #if UNITY_EDITOR
             if(sandbox){Finish(true);return;}
 #endif
             try{
-                if(buy)Provider.BuyVerified(Products[product],Finish);
-                else Provider.ShowRewarded(slot,Finish);
+                Provider.ShowRewarded(slot,Finish);
             }catch(Exception e){Debug.LogWarning(e.Message);Finish(false);}
         });
         Button(panel,"Cancel","Ice",0,-323,335,104,()=>Hide(panel));
     }
     public static void AfterWin(int level,UnityAction next){
         if(level<=10||Data==null||Data.noAds||Data.stageWins==0||Data.stageWins%5!=0||
-            Data.lastAdWin==Data.stageWins||GameManager.Instance.CurrentInvoice.doubled){next();return;}
+            Data.lastAdWin==Data.stageWins||!GameManager.Instance||GameManager.Instance.CurrentInvoice==null||GameManager.Instance.CurrentInvoice.doubled){next();return;}
         Data.lastAdWin=Data.stageWins;Save();
         if(Provider==null){next();return;}
         bool ran=false;

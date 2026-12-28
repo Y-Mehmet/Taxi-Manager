@@ -1,143 +1,204 @@
 using System;
 using System.Collections;
+using System.Collections.Concurrent;
+using GoogleMobileAds.Api;
+using GoogleMobileAds.Ump.Api;
 using UnityEngine;
-using Unity.Services.LevelPlay;
 
 [Serializable]
 public class SantaSettings
 {
-    public string iosBundleId, levelPlayAppKey, rewardedAdUnitId, interstitialAdUnitId, adMode;
-    public bool Matches(string bundle) => !string.IsNullOrWhiteSpace(iosBundleId) &&
-        iosBundleId == bundle && !bundle.Contains("unity.template");
+    public bool enabled = true, testAds = true;
+    public string iosBundleId, iosRewarded, iosInterstitial, androidRewarded, androidInterstitial;
+    public const string TestIosRewarded = "ca-app-pub-3940256099942544/1712485313";
+    public const string TestIosBreak = "ca-app-pub-3940256099942544/4411468910";
+    public const string TestAndroidRewarded = "ca-app-pub-3940256099942544/5224354917";
+    public const string TestAndroidBreak = "ca-app-pub-3940256099942544/1033173712";
+
+    public bool Select(bool ios, bool test, out string video, out string pause)
+    {
+        video = ios ? iosRewarded : androidRewarded;
+        pause = ios ? iosInterstitial : androidInterstitial;
+        if(test || testAds) {
+            video = ios ? TestIosRewarded : TestAndroidRewarded;
+            pause = ios ? TestIosBreak : TestAndroidBreak;
+            return enabled;
+        }
+        return enabled && Valid(video) && Valid(pause) && video != pause;
+    }
+    static bool Valid(string value) => value != null &&
+        System.Text.RegularExpressions.Regex.IsMatch(value, @"^ca-app-pub-\d{16}/\d{10}$") &&
+        !value.StartsWith("ca-app-pub-3940256099942544/", StringComparison.Ordinal);
 }
 
-public sealed class SantaCommerce : MonoBehaviour, IWinterCommerce
+public sealed class SantaCommerce : MonoBehaviour, ISantaAds
 {
-    SantaSettings config;
-    bool adsReady, showing;
+    readonly ConcurrentQueue<Action> events = new ConcurrentQueue<Action>();
+    string videoId, breakId;
+    bool started, showing, testing, privacyOpen, earned;
+    RewardedAd video;
+    InterstitialAd pause;
+    Action<bool> reward;
     Action closed;
-    LevelPlayRewardedAd rewarded;
-    LevelPlayInterstitialAd interstitial;
+    float videoExpires, breakExpires, nextConsent;
+    static SantaCommerce current;
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
     static void Install()
     {
-        if(Application.isEditor || Application.platform != RuntimePlatform.IPhonePlayer) return;
+        if(current || (!Application.isEditor && Application.platform != RuntimePlatform.IPhonePlayer &&
+            Application.platform != RuntimePlatform.Android)) return;
         var file = Resources.Load<TextAsset>("SantaCommerce");
         if(!file) return;
-        var settings = JsonUtility.FromJson<SantaSettings>(file.text);
-        if(settings == null || !settings.Matches(Application.identifier)) return;
-        var host = new GameObject("Santa Rush Commerce");
+        var config = JsonUtility.FromJson<SantaSettings>(file.text);
+        bool ios = Application.platform != RuntimePlatform.Android;
+        if(config == null || !config.enabled) return;
+        if(ios && !Application.isEditor && config.iosBundleId != Application.identifier) return;
+        bool test = config.testAds || Debug.isDebugBuild || Application.isEditor;
+        if(!config.Select(ios,test,out var v,out var b)){
+            Debug.LogError("AdMob: missing or invalid unit IDs. No requests sent.");return;
+        }
+        var host = new GameObject("Santa Rush AdMob");
         DontDestroyOnLoad(host);
-        var service = host.AddComponent<SantaCommerce>();
-        service.config = settings;
-        SnowShop.Provider = service;
+        current = host.AddComponent<SantaCommerce>();
+        current.videoId=v;current.breakId=b;current.testing=test;
+        SnowShop.Provider=current;
     }
 
-    IEnumerator Start()
+    void Update()
     {
-        while(NorthPole.Data == null || !ResourceManager.Instance) yield return null;
-        if(NoelDeneme.TestData != null) yield break;
-        if(string.IsNullOrWhiteSpace(config.levelPlayAppKey)) yield break;
-        bool test = config.adMode == "TestSuite" && Debug.isDebugBuild;
-        if(!test && config.adMode != "Live") yield break;
-        LevelPlayPrivacySettings.SetGDPRConsent(false);
-        LevelPlayPrivacySettings.SetCCPA(true);
-        if(test) LevelPlay.SetMetaData("is_test_suite","enable");
-        LevelPlay.OnInitSuccess += OnAdsReady;
-        LevelPlay.OnInitFailed += OnAdsFailed;
-        InitAds();
+        while(events.TryDequeue(out var callback)){
+            try{callback();}catch(Exception e){Debug.LogException(e);}
+        }
+        if(!started && Time.unscaledTime >= nextConsent && nextConsent > 0) Consent();
+        if(!started || showing || privacyOpen) return;
+        if(video!=null && Time.unscaledTime>=videoExpires) LoadVideo();
+        if(pause!=null && Time.unscaledTime>=breakExpires) LoadBreak();
     }
-
-    public string LocalPrice(string id) => null;
-    public void BuyVerified(string id, Action<bool> done) => done?.Invoke(false);
-
-    void InitAds() { if(!adsReady) LevelPlay.Init(config.levelPlayAppKey); }
-    void OnAdsFailed(LevelPlayInitError _) => Invoke(nameof(InitAds), 30);
-    void OnAdsReady(LevelPlayConfiguration _)
+    void Start()
     {
-        if(adsReady) return;
-        adsReady = true;
-        if(config.adMode == "TestSuite") { LevelPlay.LaunchTestSuite(); return; }
-        if(!string.IsNullOrWhiteSpace(config.rewardedAdUnitId)) LoadReward();
-        if(!string.IsNullOrWhiteSpace(config.interstitialAdUnitId)) LoadBreak();
+        MobileAds.SetiOSAppPauseOnBackground(true);
+        if(Application.isEditor) Initialize();
+        else Consent();
     }
-    Action<bool> reward;
-    bool earned;
-    void LoadReward()
+    void Consent()
     {
-        rewarded?.DestroyAd();
-        var ad = rewarded = new LevelPlayRewardedAd(config.rewardedAdUnitId);
-        ad.OnAdLoadFailed += _ => Invoke(nameof(LoadReward), 30);
-        ad.OnAdRewarded += (_, __) => { if(ad == rewarded && reward != null) earned = true; };
-        ad.OnAdClosed += _ => StartCoroutine(WaitForReward(ad));
-        ad.OnAdDisplayFailed += (_, __) => CompleteReward(ad, false);
-        ad.LoadAd();
+        nextConsent=0;
+        ConsentInformation.Update(new ConsentRequestParameters(),error=>events.Enqueue(()=>{
+            if(error!=null){ConsentResult(error);return;}
+            ConsentForm.LoadAndShowConsentFormIfRequired(e=>events.Enqueue(()=>ConsentResult(e)));
+        }));
     }
-    IEnumerator WaitForReward(LevelPlayRewardedAd ad)
+    static bool Allowed => Application.isEditor || ConsentInformation.CanRequestAds();
+    void ConsentResult(FormError error)
     {
-        // The reward callback may arrive after the close event.
-        if(!earned) yield return new WaitForSecondsRealtime(2);
-        CompleteReward(ad, earned);
+        privacyOpen=false;
+        if(error!=null) Debug.LogWarning("AdMob privacy: "+error.Message);
+        if(Allowed) Initialize();
+        else if(!started && error!=null) nextConsent=Time.unscaledTime+60;
     }
-    void CompleteReward(LevelPlayRewardedAd ad, bool ok)
+    public static bool PrivacyRequired => current && !Application.isEditor &&
+        ConsentInformation.PrivacyOptionsRequirementStatus == PrivacyOptionsRequirementStatus.Required;
+    public static void Privacy()
     {
-        if(ad != rewarded || reward == null) return;
-        var cb = reward;
-        reward = null;
-        showing = false;
-        StartCoroutine(Reload(true));
-        cb(ok);
+        var instance=current;
+        if(!instance || instance.privacyOpen || instance.showing)return;
+        instance.privacyOpen=true;
+        ConsentForm.ShowPrivacyOptionsForm(e=>instance.events.Enqueue(()=>instance.ConsentResult(e)));
     }
-    IEnumerator Reload(bool video)
+    void Initialize()
     {
-        yield return null;
-        if(video) LoadReward(); else LoadBreak();
+        if(started || !Allowed)return;
+        started=true;
+        MobileAds.Initialize(status=>events.Enqueue(()=>{
+            if(status==null){started=false;nextConsent=Time.unscaledTime+60;return;}
+            Debug.Log("AdMob initialized: "+(testing?"TEST":"LIVE"));
+            LoadVideo();LoadBreak();
+        }));
     }
-    public bool HasVideo(string placement) => !showing && reward == null && rewarded != null && rewarded.IsAdReady();
-    public void ShowRewarded(string placement, Action<bool> done)
+    IEnumerator Retry(Action load)
     {
-        if(!HasVideo(placement)) { done(false); return; }
-        showing = true;
-        earned = false;
-        reward = done;
-        try { rewarded.ShowAd(); }
-        catch { CompleteReward(rewarded, false); }
+        yield return new WaitForSecondsRealtime(30);
+        while(!Allowed || privacyOpen)yield return new WaitForSecondsRealtime(5);
+        load();
+    }
+    void LoadVideo()
+    {
+        video?.Destroy();video=null;
+        if(!Allowed){StartCoroutine(Retry(LoadVideo));return;}
+        RewardedAd.Load(videoId,new AdRequest(),(ad,error)=>events.Enqueue(()=>{
+            if(error!=null || ad==null){
+                ad?.Destroy();Debug.LogWarning("AdMob rewarded: "+error);
+                StartCoroutine(Retry(LoadVideo));return;
+            }
+            video=ad;videoExpires=Time.unscaledTime+3300;
+            ad.OnAdFullScreenContentFailed+=e=>events.Enqueue(()=>FinishVideo(ad,false));
+            ad.OnAdFullScreenContentClosed+=()=>events.Enqueue(()=>{
+                if(video==ad && reward!=null) StartCoroutine(WaitForEarned(ad));
+            });
+            if(testing)Debug.Log("AdMob rewarded ready");
+        }));
+    }
+    IEnumerator WaitForEarned(RewardedAd ad)
+    {
+        // Do not infer a reward from dismissal. Some adapters report completion later.
+        float limit=Time.realtimeSinceStartup+2;
+        while(video==ad && !earned && Time.realtimeSinceStartup<limit)yield return null;
+        FinishVideo(ad,earned);
+    }
+    void FinishVideo(RewardedAd ad,bool ok)
+    {
+        if(video!=ad || reward==null)return;
+        var cb=reward;reward=null;showing=false;video=null;
+        try{ad.Destroy();}finally{StartCoroutine(Refill(LoadVideo));cb(ok);}
+    }
+    IEnumerator Refill(Action load){yield return null;load();}
+    public bool HasVideo(string slot)=>!showing && !privacyOpen && video!=null &&
+        Time.unscaledTime<videoExpires && Allowed && video.CanShowAd();
+    public void ShowRewarded(string slot,Action<bool> done)
+    {
+        if(!HasVideo(slot)){done(false);return;}
+        var ad=video;reward=done;showing=true;earned=false;
+        try{ad.Show(r=>events.Enqueue(()=>{if(video==ad && reward!=null)earned=true;}));}
+        catch(Exception ex){Debug.LogWarning(ex.Message);FinishVideo(ad,false);}
     }
     void LoadBreak()
     {
-        if(NorthPole.Data == null || NorthPole.Data.noAds) return;
-        interstitial?.DestroyAd();
-        var ad = interstitial = new LevelPlayInterstitialAd(config.interstitialAdUnitId);
-        ad.OnAdLoadFailed += _ => Invoke(nameof(LoadBreak), 30);
-        ad.OnAdClosed += _ => EndBreak(ad);
-        ad.OnAdDisplayFailed += (_, __) => EndBreak(ad);
-        ad.LoadAd();
+        pause?.Destroy();pause=null;
+        if(NorthPole.Data!=null && NorthPole.Data.noAds)return;
+        if(!Allowed){StartCoroutine(Retry(LoadBreak));return;}
+        InterstitialAd.Load(breakId,new AdRequest(),(ad,error)=>events.Enqueue(()=>{
+            if(error!=null || ad==null){
+                ad?.Destroy();Debug.LogWarning("AdMob interstitial: "+error);
+                StartCoroutine(Retry(LoadBreak));return;
+            }
+            pause=ad;breakExpires=Time.unscaledTime+3300;
+            ad.OnAdFullScreenContentClosed+=()=>events.Enqueue(()=>FinishBreak(ad));
+            ad.OnAdFullScreenContentFailed+=e=>events.Enqueue(()=>FinishBreak(ad));
+            if(testing)Debug.Log("AdMob interstitial ready");
+        }));
     }
-    void EndBreak(LevelPlayInterstitialAd ad)
+    void FinishBreak(InterstitialAd ad)
     {
-        if(interstitial != ad || closed == null) return;
-        var cb = closed;
-        closed = null;
-        showing = false;
-        StartCoroutine(Reload(false));
-        cb();
+        if(pause!=ad || closed==null)return;
+        var cb=closed;closed=null;showing=false;pause=null;
+        try{ad.Destroy();}finally{StartCoroutine(Refill(LoadBreak));cb();}
     }
     public void Interstitial(Action done)
     {
-        if(showing || NorthPole.Data.noAds || interstitial == null || !interstitial.IsAdReady())
-        { done(); return; }
-        showing = true;
-        closed = done;
-        try { interstitial.ShowAd(); }
-        catch { EndBreak(interstitial); }
+        if(showing || privacyOpen || NorthPole.Data==null || NorthPole.Data.noAds ||
+            pause==null || Time.unscaledTime>=breakExpires || !Allowed || !pause.CanShowAd()){
+            done();return;
+        }
+        var ad=pause;closed=done;showing=true;
+        try{ad.Show();}catch(Exception ex){Debug.LogWarning(ex.Message);FinishBreak(ad);}
     }
+    bool editorQuitting;
+    void OnApplicationQuit() { editorQuitting = true; }
     void OnDestroy()
     {
-        if(config == null) return;
-        LevelPlay.OnInitSuccess -= OnAdsReady;
-        LevelPlay.OnInitFailed -= OnAdsFailed;
-        rewarded?.DestroyAd();
-        interstitial?.DestroyAd();
+        if(current==this) current=null;
+        if(ReferenceEquals(SnowShop.Provider,this))SnowShop.Provider=null;
+        if (!(Application.isEditor && editorQuitting)) { video?.Destroy(); pause?.Destroy(); }
     }
 }

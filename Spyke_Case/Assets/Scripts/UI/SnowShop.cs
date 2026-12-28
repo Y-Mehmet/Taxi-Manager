@@ -52,9 +52,7 @@ public static partial class SnowShop
         line.color=click!=null?new Color32(125,181,255,255):new Color32(96,151,208,255);
         Pic(line.transform,"Night",-239,3,104,97);
         int frame=System.Array.IndexOf(Names,name);
-        int item=System.Array.IndexOf(Packs,name);
         if(frame>=0)HolidayArt.Icon(line.transform,new[]{15,16,13,17,6}[frame],-239,5,89);
-        else if(item>=0)HolidayArt.Icon(line.transform,new[]{16,12,13,14,5,17}[item],-239,5,89);
         else Pic(line.transform,icon,-239,4,83,83);
         var caption=Words(line.transform,name,-28,23,31,293);
         caption.alignment=TextAnchor.MiddleLeft;
@@ -123,9 +121,5 @@ public static partial class SnowShop
     static readonly string[] Details={"Flying Sleigh costs 10% less","Earn 10% more level gold","Lasso every 20 wins","Shield every 20 wins","Unlock the royal outfit"};
     static readonly string[] Icons={"Rudy","Present","Gift2","Star","House"};
     internal static readonly int[] Costs={10,20,35,50,75};
-    static readonly string[] Packs={"Starter Pack","Small Pack","Santa Pack","Sleigh Pack","North Pole Pack","Ad-free Trails"};
-    static readonly string[] Offers={"500 gold + 3 boosts","1,000 gold","3,000 gold + 5 boosts","7,000 gold + Aurora sled","16,000 gold + Santa suit","No forced ads • videos stay"};
-    static readonly string[] Prices={"$0.99","$1.99","$4.99","$9.99","$19.99","$3.99"};
-    internal static readonly int[] Amounts={500,1000,3000,7000,16000,0};
     internal static readonly int[] DailyGold={50,65,80,100,120,150,200};
 }

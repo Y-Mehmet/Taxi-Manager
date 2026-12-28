@@ -1,7 +1,9 @@
 {
-  "iosBundleId": "",
-  "levelPlayAppKey": "",
-  "rewardedAdUnitId": "",
-  "interstitialAdUnitId": "",
-  "adMode": "Off"
+  "enabled": true,
+  "testAds": true,
+  "iosBundleId": "com.MYGame.com.santa.rush.color.jam",
+  "iosRewarded": "ca-app-pub-9834469505236887/9747103164",
+  "iosInterstitial": "ca-app-pub-9834469505236887/9210394032",
+  "androidRewarded": "",
+  "androidInterstitial": ""
 }

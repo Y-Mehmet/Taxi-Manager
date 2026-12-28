@@ -1,5 +1,6 @@
 {
   "dependencies": {
+    "com.google.ads.mobile": "file:google.tgz",
     "com.unity.external-dependency-manager": "2.2.0",
     "com.unity.services.levelplay": "9.7.1",
     "com.unity.2d.sprite": "1.0.0",

@@ -8,7 +8,6 @@ using UnityEngine;
 [System.Serializable]
 public class SaveGameData
 {
-    public List<string> santaOrders = new List<string>();
     // ResourceManager
     public int coinCount;
     // Winter economy. Legacy saves preserve their existing balance and progress.
@@ -16,7 +15,7 @@ public class SaveGameData
     public int giftDay, giftIndex, goldDay, chestDay;
     public int snowyStamps, snowyVideoDay;
     public int[] winterBoosts = new int[4];
-    public bool snowShield, starterClaimed, noAds, muteVibration, winterMigrated;
+    public bool snowShield, noAds, muteVibration, winterMigrated;
 
     // AbilityManager
     public int abilityUniversalPathfindingCount;

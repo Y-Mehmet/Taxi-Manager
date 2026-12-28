@@ -116,15 +116,4 @@ public static class NorthPole
         if(!remove)Data.worn|=bit;else Data.worn&=~bit;
         Save();return true;
     }
-    public static void GivePack(int id, bool persist = true){
-        var d=Data;
-        if(d==null||id<0||id>=6||id==0&&d.starterClaimed||id==5&&d.noAds)return;
-        Give(SnowShop.Amounts[id]);
-        if(id==0)d.starterClaimed=true;
-        if(id==0||id==2)for(int i=0;i<(id==0?3:5);i++)Grant((AbilityType)(i%4));
-        if(id==3)d.outfits|=4;
-        if(id==4)d.outfits|=8;
-        if(id==5)d.noAds=true;
-        if(persist)Save();
-    }
 }

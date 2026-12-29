@@ -39,6 +39,29 @@ public class SaveGameData
     public float soundFxVolume;
     public float musicVolume;
     public bool isTutorialShown;
+    public int rushBoostHints;
+    // Keep the grant receipt separate from the hand tutorial and remaining inventory.
+    public int rushUnlockRewards;
+
+    public bool GrantUnlockRewards()
+    {
+        int before = rushUnlockRewards;
+        GiveIntro(AbilityType.AddNewStop, abilityAddNewStopUnlockLevel);
+        GiveIntro(AbilityType.UniversalPathfinding, abilityUniversalPathfindingUnlockLevel);
+        GiveIntro(AbilityType.RemoveWagons, abilityRemoveWagonsUnlockLevel);
+        GiveIntro(AbilityType.ShuffleWagonColors, abilityShuffleWagonColorsUnlockLevel);
+        return rushUnlockRewards != before;
+    }
+
+    void GiveIntro(AbilityType type, int unlockIndex)
+    {
+        int bit = 1 << (int)type;
+        if (maxOpenedLevel != unlockIndex || ((rushUnlockRewards | rushBoostHints) & bit) != 0) return;
+        if (winterBoosts == null || winterBoosts.Length != 4)
+            System.Array.Resize(ref winterBoosts, 4);
+        winterBoosts[(int)type]++;
+        rushUnlockRewards |= bit;
+    }
     
     // Ability Tutorial Completion Flags (per unlock level)
     public bool hasSeenAddStopTutorial; // Level 4

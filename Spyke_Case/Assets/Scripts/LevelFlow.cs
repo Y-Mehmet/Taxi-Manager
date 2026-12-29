@@ -158,9 +158,9 @@ public sealed class LevelFlow : MonoBehaviour
         }
         var inv=GameManager.Instance?GameManager.Instance.CurrentInvoice:null;
         if(inv!=null){a.crashes=inv.crashCount;a.deliveries=inv.completedPassengers;}
-        if(a.attempt>0 && MetroManager.Instance && a.endSpeed!=MetroManager.Instance.PlaySpeed){
+        if(a.attempt>0 && MetroManager.Instance){
             a.endSpeed=MetroManager.Instance.PlaySpeed;
-            a.speedChanges++;
+            a.speedChanges=MetroManager.Instance.ManualSpeedChanges;
         }
     }
 
@@ -175,7 +175,7 @@ public sealed class LevelFlow : MonoBehaviour
         a.longestGap=Mathf.Max(gap,a.longestGap);
         if(!stalled && gap>=20f){stalled=true;a.stalls++;}
         if(WagonManager.Instance && a.remaining!=WagonManager.Instance.ActiveCount ||
-           MetroManager.Instance && a.endSpeed!=MetroManager.Instance.PlaySpeed)ReadProgress();
+           MetroManager.Instance && (a.endSpeed!=MetroManager.Instance.PlaySpeed || a.speedChanges!=MetroManager.Instance.ManualSpeedChanges))ReadProgress();
         if(a.active>=nextSave)Snapshot("playing");
     }
 

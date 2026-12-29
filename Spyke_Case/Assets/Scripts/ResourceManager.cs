@@ -1,4 +1,4 @@
-﻿using UnityEngine;
+using UnityEngine;
 using System;
 using System.Collections.Generic;
 
@@ -76,6 +76,8 @@ public class ResourceManager : MonoBehaviour
         CurrentCoins = data.coinCount;
         CurrentLevel = data.levelIndex;
         MaxOpenedLevel = data.maxOpenedLevel;
+        // Also cover a save that reached this unlock just before the update.
+        if (data.GrantUnlockRewards()) SaveSystem.Save(data);
         LevelStars = data.levelStarsCount;
         soundFxVolume=data.soundFxVolume;
         musicVolume=data.musicVolume;
@@ -95,6 +97,8 @@ public class ResourceManager : MonoBehaviour
         data.coinCount = CurrentCoins;
         data.levelIndex = CurrentLevel;
         data.maxOpenedLevel = MaxOpenedLevel;
+        // Save the receipt together with the newly reached level, before the lesson.
+        data.GrantUnlockRewards();
         data.levelStarsCount = LevelStars;
         data.soundFxVolume=soundFxVolume;
         data.musicVolume=musicVolume;

@@ -62,7 +62,8 @@ public class InputManager : MonoBehaviour
             
             // UI element'lara dokunulup dokunulmadÄ±ÄŸÄ±nÄ± kontrol et. 
             // UI'ya dokunulduysa oyun dÃ¼nyasÄ±ndaki objelere tÄ±klamayÄ± engelle (istenirse).
-            if (EventSystem.current.IsPointerOverGameObject())
+            if (AbilityManager.Instance && AbilityManager.Instance.LassoActive) return; // Park targets receive UI clicks.
+            if (EventSystem.current && EventSystem.current.IsPointerOverGameObject(Input.touchCount>0 ? Input.GetTouch(0).fingerId : -1))
             {
                 // UI objesi Ã¼zerine tÄ±klandÄ±/dokunuldu. Raycast iÅŸlemini atla.
                 return;
@@ -80,10 +81,12 @@ public class InputManager : MonoBehaviour
             Ray ray = Camera.main.ScreenPointToRay(screenPosition);
             if (Physics.Raycast(ray, out RaycastHit hit))
             {
-                PassengerGroup tappedGroup = hit.transform.GetComponent<PassengerGroup>();
+                PassengerGroup tappedGroup = hit.collider.GetComponentInParent<PassengerGroup>();
                 if (tappedGroup != null && !tappedGroup.Moving)
                 {
                     /* Debug.Log($"[InputManager] Tapped on {tappedGroup.name}"); */
+                    if(StopManager.Instance && StopManager.Instance.GetOccupiedStops().ContainsValue(tappedGroup))return;
+                    RushTouch.Sleigh();
                     OnPassengerGroupTapped?.Invoke(tappedGroup);
                 }
             }

@@ -71,6 +71,148 @@ public class SleighGuide : MonoBehaviour {
         }
         return best;
     }
+    AbilityButton[] boosts;
+    RectTransform glove;
+    float coachTime;
+    AbilityButton teaching;
+    PassengerGroup flightHint;
+    readonly System.Collections.Generic.List<BayTarget> targets=new();
+    class BayTarget{
+        public PassengerGroup sled;
+        public Image hit;
+        public RectTransform[] corners=new RectTransform[4];
+    }
+    BayTarget MakeTarget(){
+        var target=new BayTarget();
+        var hit=target.hit=Pic(area,null,0,0,122,120);
+        hit.name="Lasso target";
+        hit.color=new Color(0,1,.8f,.06f);
+        hit.raycastTarget=true;
+        var b=hit.gameObject.AddComponent<Button>();
+        b.transition=Selectable.Transition.None;
+        b.onClick.AddListener(()=>{
+            if(AbilityManager.Instance && target.sled)AbilityManager.Instance.PickParked(target.sled);
+        });
+        for(int i=0;i<4;i++){
+            var p=target.corners[i]=Rect(hit.transform,"Corner",0,0,0,0);
+            p.localRotation=Quaternion.Euler(0,0,90*i);
+            Pic(p,null,12,0,29,6).color=new Color32(105,255,223,255);
+            Pic(p,null,0,12,6,29).color=new Color32(105,255,223,255);
+            Pic(p,"Star",0,0,20,20);
+        }
+        targets.Add(target);
+        return target;
+    }
+    Vector2 Body(PassengerGroup p){
+        var s=p.modelTransform?p.modelTransform.Find("Gift sleigh"):null;
+        return Point(s?s.TransformPoint(new Vector3(0,.31f,.32f)):p.transform.position+Vector3.up*.24f);
+    }
+    void MarkBays(bool active){
+        int n=0;
+        if(active){
+            foreach(var entry in StopManager.Instance.GetOccupiedStops()){
+                var g=entry.Value;
+                if(!AbilityManager.CanPull(g))continue;
+                var mark=n<targets.Count?targets[n]:MakeTarget();
+                n++;
+                if(mark.sled!=g){
+                    mark.hit.gameObject.SetActive(false);
+                    mark.sled=g;
+                }
+                mark.hit.gameObject.SetActive(true);
+                var r=mark.hit.rectTransform;
+                r.anchoredPosition=Body(g);
+                float half=54+4*Mathf.Sin(Time.unscaledTime*6);
+                for(int i=0;i<4;i++)mark.corners[i].anchoredPosition=new Vector2(i==0||i==3?-half:half,i<2?-half:half);
+            }
+        }
+        for(int i=n;i<targets.Count;i++){targets[i].sled=null;targets[i].hit.gameObject.SetActive(false);}
+    }
+    void PointHand(Vector2 pos){
+        if(!glove){
+            glove=Pic(area,"GuideHand",0,0,102,102).rectTransform;
+            glove.GetComponent<Image>().preserveAspect=true;
+        }
+        glove.SetAsLastSibling();
+        glove.gameObject.SetActive(true);
+        float wave=.5f+.5f*Mathf.Cos(Time.unscaledTime*6);
+        float sign=pos.x<0?-1:1;
+        glove.localScale=new Vector3(sign,1,1)*(.9f+.1f*wave);
+        glove.anchoredPosition=pos+new Vector2(-sign*(42+9*wave),27+13*wave);
+    }
+    static readonly string[] Lessons={
+        "Tap Extra Bay to open a loading space",
+        "Tap Flying Sleigh to fly over blockers",
+        "Tap Lasso to bring a parked sleigh back",
+        "Tap Shuffle to mix the gift colors"
+    };
+    float nextGiftCheck;
+    bool GiftsVisible(){
+        if(Time.time<nextGiftCheck)return false;
+        nextGiftCheck=Time.time+.25f;
+        int visible=0;
+        foreach(var w in WagonManager.Instance.GetActiveWagons()){
+            if(!w || !w.isActiveAndEnabled)continue;
+            var parcel=w.GetComponentInChildren<CargoGlide>();
+            if(parcel && parcel.transform.lossyScale.x>.1f && ++visible>=2)return true;
+        }
+        return false;
+    }
+    PassengerGroup parkHint;
+    float nextParkCheck;
+    string Coach(bool play,bool lasso,bool flight){
+        if(glove)glove.gameObject.SetActive(false);
+        MarkBays(play && lasso);
+        if(!play)return "";
+        if(lasso && targets.Count>0 && targets[0].sled){
+            PointHand(targets[0].hit.rectTransform.anchoredPosition);
+            return "Tap a glowing sleigh to free its bay";
+        }
+        if(flight){
+            if(!flightHint || flightHint.Moving || PassengerGrid.Instance.GetOccupant(flightHint.gridPos)!=flightHint){
+                flightHint=null;
+                foreach(var g in Object.FindObjectsByType<PassengerGroup>(FindObjectsSortMode.None)){
+                    if(!g.Moving && g.GroupSize>0 && !g.onConveyorBelt && PassengerGrid.Instance.GetOccupant(g.gridPos)==g && !WinterCover.Hidden(g)){
+                        flightHint=g;if(!Open(g))break;
+                    }
+                }
+            }
+            if(flightHint)PointHand(Body(flightHint));
+            return "Tap a sleigh to fly it to a free bay";
+        }
+        if(intro<1.35f || NorthPole.Data==null || !AbilityUnlockManager.Instance)return "";
+        var save=NorthPole.Data;
+        const int ropeBit = 1 << (int)AbilityType.RemoveWagons;
+        if(level==save.abilityRemoveWagonsUnlockLevel+1 && (save.rushBoostHints & ropeBit)==0 &&
+           (save.rushUnlockRewards & ropeBit)!=0 && taps==0 && intro<9f &&
+           StopManager.Instance.GetOccupiedStops().Count==0 && StopManager.Instance.HasAvailableStops()){
+            if((!parkHint || !Open(parkHint)) && Time.time>=nextParkCheck){
+                nextParkCheck=Time.time+.4f;
+                parkHint=Choose();
+                if(!parkHint)foreach(var g in Object.FindObjectsByType<PassengerGroup>(FindObjectsSortMode.None)){
+                    if(Open(g) && !WinterCover.Hidden(g)){parkHint=g;break;}
+                }
+            }
+            if(parkHint && Open(parkHint)){
+                PointHand(Body(parkHint));
+                return "First, tap this sleigh to park it";
+            }
+        }
+        if(boosts==null || boosts.Length==0)boosts=GetComponentsInChildren<AbilityButton>(true);
+        if(!teaching || !teaching.CanTeach){
+            teaching=null;
+            foreach(var b in boosts){
+                if(!b || !b.CanTeach || AbilityUnlockManager.Instance.GetAbilityUnlockLevel(b.Kind)+1!=level)continue;
+                // Explain Shuffle only once the player can see the colors change.
+                if(b.Kind==AbilityType.ShuffleWagonColors && !GiftsVisible())continue;
+                teaching=b;coachTime=0;break;
+            }
+        }
+        if(!teaching || (coachTime+=Time.deltaTime)>8f)return "";
+        PointHand(area.InverseTransformPoint(teaching.transform.position));
+        if(teaching.NeedsVideo)return "Out of coins? A video gives one use";
+        return Lessons[(int)teaching.Kind];
+    }
     void LateUpdate(){
         if(!area || !lens || !GameManager.Instance || !StopManager.Instance || !PassengerGrid.Instance || !WagonManager.Instance)return;
         bool playing=GameManager.Instance.CurrentState==GameManager.GameState.Playing && Time.timeScale>0;
@@ -89,7 +231,9 @@ public class SleighGuide : MonoBehaviour {
         int now=StopManager.Instance.GetOccupiedStops().Count;
         if(occupied!=now){scan=0;occupied=now;}
         bool lasso=AbilityManager.Instance && AbilityManager.Instance.LassoSelecting;
-        bool show=playing && room && (first||idle>=Mathf.Lerp(12f,23f,Mathf.Clamp01((level-1)/99f))) && !lasso && intro>.6f;
+        bool flight=AbilityManager.Instance && AbilityManager.Instance.FlightSelecting;
+        string coach=Coach(playing,lasso,flight);
+        bool show=coach=="" && playing && room && (first||idle>=Mathf.Lerp(12f,23f,Mathf.Clamp01((level-1)/99f))) && !lasso && intro>.6f;
         if(!show){hint=null;scan=0;}
         else if((scan-=Time.deltaTime)<=0){scan=.65f;hint=Choose();}
         bool visible=show && hint && Open(hint) && !WinterCover.Hidden(hint);
@@ -106,7 +250,7 @@ public class SleighGuide : MonoBehaviour {
         }
         string msg="";
         if(playing && intro>.6f){
-            if(lasso)msg="Tap a parked sleigh to pull it back";
+            if(coach!="")msg=coach;
             else if(first)msg=!room?"Watch matching gifts fill the sleigh!":taps==0?"Tap the sparkling sleigh": "Match the next gift color";
             else if(taps==0 && intro<6){
                 if(level==2)msg="Clear the path in front of the arrow";
@@ -149,7 +293,7 @@ public class SleighGuide : MonoBehaviour {
         void LateUpdate(){
             age+=Time.deltaTime;
             if(!target||!target.isActiveAndEnabled||age>1.3f){Destroy(gameObject);return;}
-            var body=target.modelTransform.Find("Gift sleigh");
+            var body=target.modelTransform?target.modelTransform.Find("Gift sleigh"):null;
             var end=ui.Point(body?body.TransformPoint(new Vector3(0,.31f,.32f)):target.transform.position);
             if(age>.34f && Vector2.Distance(end,anchor)<55){Destroy(gameObject);return;}
             float t=Mathf.Clamp01(age/.32f),fade=Mathf.Clamp01((1.3f-age)/.23f);

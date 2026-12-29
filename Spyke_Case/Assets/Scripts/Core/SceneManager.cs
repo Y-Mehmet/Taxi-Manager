@@ -92,10 +92,9 @@ public class SceneManager : Singleton<SceneManager>
             /* Debug.Log($"[SceneManager] Set CurrentLevel to {levelIndex}"); */
         }
 
-        // Always load the same scene (AllLevel - build index 1)
-        // The level data will be loaded based on ResourceManager.CurrentLevel
-        /* Debug.Log($"[SceneManager] Loading AllLevel scene (build index {_allLevelIndex}) for level {levelIndex}"); */
-        LoadSceneByIndex(_allLevelIndex);
+        // The Next button and the map must both honor the first unlock lesson.
+        if (ResourceManager.Instance) LoadLevelSceene();
+        else LoadSceneByIndex(_allLevelIndex);
     }
 
     /// <summary>

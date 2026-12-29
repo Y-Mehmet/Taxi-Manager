@@ -109,7 +109,10 @@ public static partial class SnowShop
             Paint();Tap(pill,()=>{active=!active;Paint();on(active);});
         }
         Switch("Vibration",5,haptic,vibration);Switch("Notifications",-111,notifications,push);
-        Button(c,"Continue","Leaf",0,-241,551,115,()=>{Hide(c);close?.Invoke();},42);
+        if(SantaCommerce.PrivacyRequired){
+            Button(c,"Ad Privacy","Ice",-140,-241,265,104,SantaCommerce.Privacy,31);
+            Button(c,"Continue","Leaf",140,-241,265,104,()=>{Hide(c);close?.Invoke();},33);
+        }else Button(c,"Continue","Leaf",0,-241,551,115,()=>{Hide(c);close?.Invoke();},42);
         if(restart!=null) {
             var again=Button(c,"Restart","Berry",-140,-354,265,98,restart);
             again.color=new Color(1,.79f,.36f);

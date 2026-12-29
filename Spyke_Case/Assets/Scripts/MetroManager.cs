@@ -30,6 +30,15 @@ public class MetroManager : MonoBehaviour
     private float currentSpeedMultiplier = 1f;
     public float PlaySpeed => currentSpeedMultiplier;
     private bool priming;
+    public bool OpeningBoost { get; private set; }
+    public int ManualSpeedChanges { get; private set; }
+
+    public void GiftReachedCenter()
+    {
+        if (!OpeningBoost || priming || Time.timeScale <= 0f) return;
+        OpeningBoost = false;
+        ChangeSpeed(1f);
+    }
 
     public static MetroManager Instance { get; private set; }
 
@@ -46,6 +55,11 @@ public class MetroManager : MonoBehaviour
         if (Instance == null) Instance = this;
         else Destroy(gameObject);
 
+        if(gameObject.scene.name=="AllLevel"){
+            OpeningBoost=true;
+            currentSpeedMultiplier=2f;
+            priming=true;
+        }
         WagonManager.Instance.OnWagonRemoved += HandleWagonRemoval;
     }
 
@@ -77,7 +91,15 @@ public class MetroManager : MonoBehaviour
 
     public void SetSpeedMultiplier(float newMultiplier)
     {
-        if (Mathf.Approximately(currentSpeedMultiplier, newMultiplier)) return;
+        // A player's choice wins, including choosing 2x again before the midpoint.
+        OpeningBoost=false;
+        if (Mathf.Approximately(currentSpeedMultiplier,newMultiplier)) return;
+        ManualSpeedChanges++;
+        ChangeSpeed(newMultiplier);
+    }
+
+    void ChangeSpeed(float newMultiplier)
+    {
 
         currentSpeedMultiplier = newMultiplier;
         ApplySpeedMultiplier();
@@ -148,12 +170,7 @@ public class MetroManager : MonoBehaviour
             return;
         }
 
-        if (gameObject.scene.name == "AllLevel")
-        {
-            var level = FindFirstObjectByType<LevelSpawner>()?.levelToSpawn;
-            currentSpeedMultiplier = 1f;
-            priming = true;
-        }
+
 
         // Reset adjustment state
         isAdjusting = false;

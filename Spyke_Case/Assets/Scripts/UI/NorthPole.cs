@@ -78,7 +78,7 @@ public static class NorthPole
             }
         }
         Give(bill.CalculateNetEarnings());
-        if(!d.muteVibration && Application.isMobilePlatform) Handheld.Vibrate();
+        RushTouch.Sleigh();
     }
     public static void Double(LevelInvoiceData bill){
         if(bill==null||!bill.paid||bill.doubled)return;

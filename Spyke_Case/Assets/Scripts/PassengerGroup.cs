@@ -768,7 +768,7 @@ public class PassengerGroup : MonoBehaviour
 //                 Debug.LogWarning($"[ContinuousPath] Path at {step} is blocked by non-jumpable obstacle '{obstacle.name}'. Returning to origin.");
                 if(obstacle != null)
                 { 
-                    if(SoundManager.instance)SoundManager.instance.AntlerBump();
+                    RushTouch.Bump(); if(SoundManager.instance)SoundManager.instance.AntlerBump();
                     obstacle.Bump();
                     if (GameManager.Instance != null && GameManager.Instance.CurrentInvoice != null)
                         {

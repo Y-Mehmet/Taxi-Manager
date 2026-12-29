@@ -105,3 +105,9 @@ ios-cert/
 *.pem
 *.mobileprovision
 ios/
+
+# Keep Unity native iOS haptics sources in version control
+!/Assets/Plugins/iOS/
+/Assets/Plugins/iOS/*
+!/Assets/Plugins/iOS/RushImpact.mm
+!/Assets/Plugins/iOS/RushImpact.mm.meta

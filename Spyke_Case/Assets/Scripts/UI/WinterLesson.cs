@@ -8,10 +8,10 @@ public sealed class WinterLesson : MonoBehaviour
     static readonly string[] Names={"Extra Bay","Flying Sleigh","Lasso","Shuffle"};
     static readonly string[] Keys={"AddPark","Flasher","Tow","Shuffle"};
     static readonly string[] Before={
-        "All bays full? Open one more loading bay for a sleigh.",
-        "Pick a sleigh and watch it fly to a free loading bay!",
-        "Throw a lasso at a parked sleigh to pull it back and free its bay.",
-        "Mix the gift colors on the belt to find a better match."
+        "Tap Extra Bay to open another space for a sleigh.",
+        "Tap Flying Sleigh, then tap a blocked sleigh to fly it to a free bay!",
+        "Park a sleigh. Tap Lasso, then tap the glowing sleigh to pull it back.",
+        "Tap Shuffle to mix the colors of the gifts on the belt."
     };
     static readonly string[] After={
         "One more sleigh can load gifts now!",
@@ -74,7 +74,9 @@ public sealed class WinterLesson : MonoBehaviour
         id=index;
         HolidayArt.Cheer(transform,3,0,420,198);
         var banner=Pic(transform,"Berry",0,298,547,126);
-        Label(banner.transform,id==4?"New Challenge!":"New Boost!",0,6,id==4?43:57,480);
+        bool gift=id<4 && NorthPole.Data!=null && (NorthPole.Data.rushUnlockRewards & (1<<id))!=0 &&
+            NorthPole.Stock((AbilityType)id)>0;
+        Label(banner.transform,id==4?"New Challenge!":gift?"1 Free Boost!":"New Boost!",0,6,id==4?43:gift?48:57,480);
         Pic(banner.transform,"Star",-242,2,70,70);
         Pic(banner.transform,"Star",242,2,70,70);
         var card=HolidayArt.Panel(transform,-24,630,542);
@@ -107,7 +109,20 @@ public sealed class WinterLesson : MonoBehaviour
         demo=Tap(Pic(transform,"Ice",0,-369,300,105),()=>StartCoroutine(Demonstrate()));
         action=Label(demo.transform,"Try it",0,5,40,260);
         var play=Pic(transform,"Leaf",0,-493,390,117);
-        Tap(play,next);Label(play.transform,"Continue",0,5,48,346);
+        continueTarget=play.rectTransform;Tap(play,next);Label(play.transform,"Continue",0,5,48,346);
+    }
+    RectTransform hand,continueTarget;
+    void Update(){
+        if(!demo || id==4)return;
+        if(!hand){
+            hand=Pic(transform,"GuideHand",0,0,108,108).rectTransform;
+            hand.GetComponent<Image>().preserveAspect=true;
+        }
+        var target=demo.interactable?(action.text=="Replay"?continueTarget:demo.transform):sled;
+        hand.gameObject.SetActive(target!=null);
+        if(!target)return;
+        float f=.5f+.5f*Mathf.Cos(Time.unscaledTime*6);
+        hand.anchoredPosition=(Vector2)transform.InverseTransformPoint(target.position)+new Vector2((demo.interactable?-134:-75)-f*12,39+12*f);
     }
     IEnumerator Demonstrate()
     {

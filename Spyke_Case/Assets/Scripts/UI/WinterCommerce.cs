@@ -77,7 +77,7 @@ public static partial class SnowShop
         SettingsView(owner,Resume,inGame?()=>Leave(false):null,()=>Leave(true),ResourceManager.Instance.musicVolume,ResourceManager.Instance.soundFxVolume,!d.muteVibration,d.isPushNotificationEnabled,
             x=>{ResourceManager.Instance.soundFxVolume=x;if(SoundManager.instance)SoundManager.instance.SetSfxVolume(x);Save();},
             x=>{ResourceManager.Instance.musicVolume=x;if(SoundManager.instance)SoundManager.instance.SetBgmVolume(x);Save();},
-            x=>{d.muteVibration=!x;Save();if(x && Application.isMobilePlatform)Handheld.Vibrate();},
+            x=>{d.muteVibration=!x;Save();if(x)RushTouch.Sleigh();},
             x=>{d.isPushNotificationEnabled=x;Save();});
     }
     static void Celebrate(Component owner,string title,string art,string name,string detail,UnityAction back){

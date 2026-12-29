@@ -57,7 +57,7 @@ public static class YuleUI
     {
         image.raycastTarget=true;
         var b=image.gameObject.AddComponent<Button>();
-        b.targetGraphic=image;b.onClick.AddListener(click);
+        RushTouch.Attach(b);b.targetGraphic=image;b.onClick.AddListener(click);
         return b;
     }
     public static RectTransform ScreenArt(RectTransform host,string name, bool map=false)

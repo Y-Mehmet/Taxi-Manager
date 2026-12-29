@@ -216,10 +216,11 @@ public sealed class FactoryHud : MonoBehaviour
         Fit(pause.transform,0,.5f,89,0,140,130);
         Skin(pause.transform,steel);
         Fit(pause.transform.Find("Image"),.5f,.5f,0,4,78,78);
-        Fit(speed,0,.5f,235,0,114,104);Skin(speed,steel);
+        Fit(speed,0,.5f,297,0,202,112);Skin(speed,steel);
         if(speed){
             var value=speed.GetComponentInChildren<TMP_Text>();
-            if(value){Fit(value.transform,.5f,.5f,0,4,115,76);Type(value.transform,55);}
+            if(value){Fit(value.transform,.5f,.5f,0,4,144,84);Type(value.transform,64);}
+            if(speed.TryGetComponent<SpeedToggleButton>(out var toggle))toggle.Style(steel,gold);
         }
         var plate=NewPlate(bar,"Factory level",title);
         plate.pixelsPerUnitMultiplier=.87f;
@@ -258,6 +259,7 @@ public sealed class FactoryHud : MonoBehaviour
             Fit(money.Find("Button_Add"),1,.5f,-49,4,65,65);
             var token=money.Find("Energe");
             Fit(token,0,.5f,31,3,106,106);
+            if(token && CoinAnimationManager.Instance)CoinAnimationManager.Instance.SetCoinUITarget((RectTransform)token);
             if(token && token.TryGetComponent<Image>(out var icon)){
                 icon.sprite=coin;icon.type=Image.Type.Simple;icon.color=Color.white;
             }
@@ -265,12 +267,7 @@ public sealed class FactoryHud : MonoBehaviour
             Type(money.Find("Text_Value"),57);
         }
         var bag=bar.Find("CoinBagImage");
-        if(bag){
-            var inset=NewPlate(bar,"Reward pocket",steel);
-            Fit(inset.transform,0,.5f,372,0,98,94);
-            inset.transform.SetSiblingIndex(bag.GetSiblingIndex());
-            Fit(bag,0,.5f,372,2,72,72);
-        }
+        if(bag)bag.gameObject.SetActive(false);
         var bottom=root.Find("AbilityPanel");
         if(!bottom)yield break;
         var row=bottom.Find("Panel");
@@ -300,16 +297,7 @@ public sealed class FactoryHud : MonoBehaviour
                 symbol.preserveAspect=true;
                 Fit(symbol.transform,.5f,.5f,0,21,150,150);
                 symbol.transform.SetAsFirstSibling();
-                // Keep the live lock graphic and its native unlock state.
-                if(icon.TryGetComponent<Image>(out var image)){
-                    bool locked=AbilityUnlockManager.Instance && image.sprite &&
-                        image.sprite==AbilityUnlockManager.Instance.GetLockedIconSprite();
-                    if(locked){
-                        Fit(icon,.5f,.5f,-77,55,58,64);
-                        image.preserveAspect=true;
-                        symbol.color=new Color(.97f,.97f,.97f,.94f);
-                    }else image.enabled=false;
-                }
+                icon.gameObject.SetActive(false);
             }
             var badge=btn.Find("countImage");
             Fit(badge,1,1,-18,-19,61,61);
@@ -331,6 +319,7 @@ public sealed class FactoryHud : MonoBehaviour
                 Fit(cost,.5f,.5f,0,-118,181,50);
                 Type(cost,36,false);
             }
+            if(btn.TryGetComponent<AbilityButton>(out var boost))boost.ResetState();
         }
     }
 }

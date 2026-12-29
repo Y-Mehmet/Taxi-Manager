@@ -1,4 +1,4 @@
-﻿using UnityEngine;
+using UnityEngine;
 using TMPro;
 using System.Collections;
 using DG.Tweening;
@@ -274,6 +274,7 @@ public class CoinAnimationManager : MonoBehaviour
     public void SetCoinUITarget(RectTransform target)
     {
         coinUITarget = target;
+        coinBagImage = target;
     }
     
     /// <summary>

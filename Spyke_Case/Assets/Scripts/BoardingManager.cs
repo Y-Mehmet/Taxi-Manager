@@ -225,6 +225,7 @@ public class BoardingManager : MonoBehaviour
                         sequence.Join(DOVirtual.Float(0f, 1f, .5f, gift.Progress).SetEase(Ease.Linear));
                     }
                     sequence.OnComplete(() => {
+                        RushTouch.Gift();
                         availableWagon.gameObject.SetActive(false);
                         /* Debug.Log($"<color=yellow>YÜK ALINDI:</color> {availableWagon.name} yükü animasyon sonunda kaldırıldı."); */
                     });

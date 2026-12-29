@@ -17,6 +17,13 @@ public class AbilityManager : MonoBehaviour
     private Dictionary<AbilityType, int> abilityInventory = new Dictionary<AbilityType, int>();
 
     private bool IsUniversalPathfindingModeActive = false;
+    public bool FlightSelecting => IsUniversalPathfindingModeActive;
+    public void PickParked(PassengerGroup group){
+        if(!IsCraneModeActive || Time.timeScale<=0 || !GameManager.Instance ||
+            GameManager.Instance.CurrentState!=GameManager.GameState.Playing || !CanPull(group))return;
+        RushTouch.Sleigh();
+        OnPassengerSelectedForCrane(group);
+    }
     private bool IsCraneModeActive = false;
     public bool IsAbilityModeActive => IsUniversalPathfindingModeActive || IsCraneModeActive;
 
@@ -44,6 +51,7 @@ public class AbilityManager : MonoBehaviour
 
     private void OnDestroy()
     {
+        CancelAbilityMode();
         if (GameDataManager.Instance != null)
         {
             GameDataManager.Instance.OnDataLoaded -= LoadData;
@@ -209,6 +217,11 @@ public class AbilityManager : MonoBehaviour
         }
     }
 
+    bool chargeFlight;
+    public void SelectPaidFlight(){
+        EnterUniversalPathfindingMode();
+        chargeFlight=IsUniversalPathfindingModeActive;
+    }
     private void EnterUniversalPathfindingMode()
     {
         if (StopManager.Instance == null || !StopManager.Instance.HasAvailableStops())
@@ -228,6 +241,16 @@ public class AbilityManager : MonoBehaviour
     private void OnPassengerSelectedForUniversalPathfinding(PassengerGroup selectedPassenger)
     {
         /* Debug.Log($"Passenger '{selectedPassenger.name}' selected for Universal Pathfinding."); */
+        if(chargeFlight){
+            if(!selectedPassenger || selectedPassenger.Moving || selectedPassenger.onConveyorBelt ||
+               !StopManager.Instance || StopManager.Instance.GetOccupiedStops().ContainsValue(selectedPassenger))return;
+            const AbilityType flight=AbilityType.UniversalPathfinding;
+            int price=NorthPole.Stock(flight)>0?0:NorthPole.Cost(flight);
+            if(!StopManager.Instance.HasAvailableStops() || !NorthPole.Use(flight)){CancelAbilityMode();return;}
+            if(price>0)GameManager.Instance?.CurrentInvoice?.OnBoosterUsed(price);
+            if(AbilityUsageTracker.Instance)AbilityUsageTracker.Instance.OnAbilityUsed(flight);
+            AbilityButton.Learned(flight);
+        }
         // Deactivate the mode first so listeners know we're leaving the selection state
         CancelAbilityMode();
         // Notify listeners that the ability was used on this passenger
@@ -275,10 +298,13 @@ public class AbilityManager : MonoBehaviour
         try{
             var line=SleighGuide.Cast(selectedPassenger);
             yield return new WaitForSeconds(.32f);
+            int price=NorthPole.Stock(AbilityType.RemoveWagons)>0?0:NorthPole.Cost(AbilityType.RemoveWagons);
             if(!CanPull(selectedPassenger)||!GameManager.Instance||GameManager.Instance.CurrentState!=GameManager.GameState.Playing||!NorthPole.Use(AbilityType.RemoveWagons)){
                 if(line)Destroy(line);
                 yield break;
             }
+            if(price>0)GameManager.Instance.CurrentInvoice?.OnBoosterUsed(price);
+            AbilityButton.Learned(AbilityType.RemoveWagons);
             if(AbilityUsageTracker.Instance)AbilityUsageTracker.Instance.OnAbilityUsed(AbilityType.RemoveWagons);
             if(selectedPassenger.OriginUnderpass || selectedPassenger.fromConveyor){
                 StopManager.Instance.EvictPassenger(selectedPassenger);
@@ -349,6 +375,7 @@ public class AbilityManager : MonoBehaviour
     {
         if (IsUniversalPathfindingModeActive)
         {
+            chargeFlight=false;
             IsUniversalPathfindingModeActive = false;
             InputManager.OnPassengerGroupTapped -= OnPassengerSelectedForUniversalPathfinding;
             /* Debug.Log("[AbilityManager] Universal Pathfinding mode CANCELED."); */
@@ -399,8 +426,11 @@ public class AbilityManager : MonoBehaviour
 
     public bool IsAbilityAvailable(AbilityType type)
     {
-        if(casting && type==AbilityType.RemoveWagons)return false;
+        if(casting)return false;
+        if(type==AbilityType.UniversalPathfinding)return IsUniversalPathfindingModeActive || (StopManager.Instance && StopManager.Instance.HasAvailableStops());
         if(type==AbilityType.RemoveWagons)return HasTarget();
+        if(type==AbilityType.ShuffleWagonColors)return MetroManager.Instance && !MetroManager.Instance.IsAdjusting() &&
+            WagonManager.Instance && WagonManager.Instance.GetActiveWagons().Count>=2;
         switch (type)
         {
             case AbilityType.AddNewStop:

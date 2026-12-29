@@ -10,6 +10,8 @@ public sealed class CargoGlide : MonoBehaviour
     MetroCheckpointPath route;
     float lift, heading;
     bool flying;
+    // The parent moves in Update; only the projected belt position is stable between frames.
+    internal float BeltX { get; private set; } = float.PositiveInfinity;
 
     public void Setup(Transform contact)
     {
@@ -54,6 +56,7 @@ public sealed class CargoGlide : MonoBehaviour
     // No change to the wagon, queue, color or boarding test.
     internal float Present(float limit)
     {
+        BeltX=float.PositiveInfinity;
         if(flying || !wagon || !route || route.checkpoints.Count<3 || !ResourceManager.Instance)return limit;
         var path=route.checkpoints;
         int last=path.Count-1;
@@ -84,6 +87,7 @@ public sealed class CargoGlide : MonoBehaviour
         distance=Mathf.Min(limit,distance);
         float reveal=Mathf.SmoothStep(0,1,(distance-entry+.94f)/.90f);
         float x=3.34f-pitch*Mathf.Max(-1,distance-entry);
+        if(reveal>0f)BeltX=x;
         const float z=5.96f;
         transform.localScale=restScale*(Mathf.Min(.945f,pitch/.54f)*reveal);
         float bounce=Mathf.Max(0,carrier.position.y-path[end].position.y);
